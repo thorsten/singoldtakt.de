@@ -185,7 +185,7 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
 - [ ] Platzhalterseite live auf `singoldtakt.de`, Deployment aus der Action
 
 ### Phase 1: Sammler (so früh wie möglich live)
-- [ ] ~~`TimetableParser` aus `starter/` übernehmen~~ Parser für OpenBoards (`BoardParser`), mit echten JSON-Antworten als Fixtures testen
+- [x] ~~`TimetableParser` aus `starter/` übernehmen~~ Parser für OpenBoards (`BoardParser`), mit echten JSON-Antworten als Fixtures testen
 - [x] Entities und Migrationen für `stops`, `fetch_log`, `raw_changes`
 - [x] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`); statt Plan und Änderungen
       Abfahrts- und Ankunftstafel von OpenBoards für drei Stunden zurück bis drei voraus
@@ -261,7 +261,7 @@ Wie in der `CLAUDE.md` von Singoldstrom, soweit übertragbar. Besonders:
 ## 10. Offene Punkte
 
 - ~~Feldnamen und Basisadresse der Timetables-Schnittstelle gegen die Dokumentation prüfen (3.1).~~ Ersetzt: OpenBoards
-  gegen echte Antworten prüfen (Bahnhofsnummer mit oder ohne führende Null, `transport.category` für RE und BRB).
+  gegen echte Antworten prüfen. Geklärt am 21.12.2026: Nummer `8005444` ohne Null, Zugarten `RE` und `BRB`.
 - Lizenz und Quellenangabe für OpenBoards klären.
 - Kürzestes Cron-Intervall im KAS klären; Singoldstrom nutzt zehn Minuten.
 - Stabilität der Zugnummern über das Jahr prüfen (5.3).

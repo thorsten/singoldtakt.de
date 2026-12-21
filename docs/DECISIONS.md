@@ -110,11 +110,21 @@ Dafür fragt `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` ab und
 veraltet ist; GitHub meldet fehlgeschlagene Läufe per Mail. Kein zusätzliches Secret nötig, weil `/api/meta`
 öffentlich ist und nur Zeitpunkt und Status nennt. Aktiv erst mit der Repository-Variable `WATCHDOG=on`.
 
-## Bahnhofsnummer: `08005444` aus dem Archiv, Form noch offen (Phase 1)
+## Bahnhofsnummer: `8005444` ohne führende Null (Phase 1)
 
-Die Nummer stammt aus `bahn.duckdb` (`SELECT DISTINCT eva FROM smue`). Üblich ist die siebenstellige Form ohne
-führende Null (`8005444`). Konfiguriert ist vorerst der Wert aus dem Archiv; der erste echte Abruf (`make samples`,
-zum Vergleich `bin/console app:timetable:fetch-samples var/samples 8005444`) zeigt, welche Form OpenBoards annimmt.
+Die Nummer stammt aus `bahn.duckdb` (`SELECT DISTINCT eva FROM smue`) und steht dort als `08005444`. Der erste echte
+Abruf am 21.12.2026 zeigte: OpenBoards nimmt `08005444` an, antwortet aber mit `8005444` (`meta.consideredStopPlaces`,
+`evaNumber` jedes Zugs). Konfiguriert und gespeichert wird deshalb `8005444`. Der Archiv-Import (Phase 2) muss die
+führende Null entfernen.
+
+## Erster echter Abruf (Phase 1)
+
+Abruf am 21.12.2026, 19:13 Uhr, Fenster eine Stunde zurück bis eine voraus: je neun Züge auf Abfahrts- und
+Ankunftstafel, keine Kürzung. `transport.category` ist `RE` bzw. `BRB` (wie im Archiv), Linien `RE79` und `RB77`,
+Betreiber (`operatorCode`) `DB` und `BRB`. Echte Zeiten (`timeType=REAL`) kommen mit Sekunden (z. B. 18:27:29);
+gespeichert wird sekundengenau. Für die Pünktlichkeit (Abschnitt 5.1, „weniger als sechs Minuten“) heißt das: 5:59
+Minuten gilt als pünktlich, 6:00 als zu spät. Ob die Auswertung (Phase 3) auf ganze Minuten abschneidet wie das
+Archiv, ist dort zu entscheiden. Gekürzte Antworten liegen als `tests/Fixtures/openboards/real-*.json` im Repository.
 
 ## Parallele Läufe: keine Sperre (Phase 1)
 
