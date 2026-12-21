@@ -104,7 +104,7 @@ final class CollectorTest extends WebTestCase
         static::assertSame(['/departures', '/arrivals'], array_column($this->requested, 'path'));
         static::assertSame(
             [
-                'stopPlaceOrStation' => ['evaNumbers' => ['08005444'], 'boardConfigurations' => ['NONE']],
+                'stopPlaceOrStation' => ['evaNumbers' => ['8005444'], 'boardConfigurations' => ['NONE']],
                 'timeWindow' => ['timeStart' => '2026-12-21T03:05:00+00:00', 'timeEnd' => '2026-12-21T09:05:00+00:00'],
                 'maxEntriesPerTransportType' => 50,
                 'maxViaStops' => 0,

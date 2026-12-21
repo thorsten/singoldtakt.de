@@ -1,9 +1,9 @@
 # Fachliche Konfiguration von Singoldtakt
 parameters:
     app.station.name: 'Schwabmünchen'
-    # Bahnhofsnummer (EVA) aus dem Archiv (bahn.duckdb, Tabelle smue). Ob OpenBoards die führende Null annimmt,
-    # zeigt der erste echte Abruf (docs/DECISIONS.md).
-    app.station.eva: '08005444'
+    # Bahnhofsnummer (EVA). Im Archiv (bahn.duckdb) mit führender Null: 08005444. OpenBoards nimmt beide Formen an,
+    # antwortet aber ohne Null; gespeichert wird deshalb 8005444 (docs/DECISIONS.md).
+    app.station.eva: '8005444'
     # Ortszeit der Schnittstelle; gespeichert wird in UTC
     app.timezone: 'Europe/Berlin'
     # OpenBoards löst die Timetables-API ab (docs/DECISIONS.md); Spezifikation in docs/OpenBoards-1.0.3.json
