@@ -1,0 +1,74 @@
+name: Import Archiv
+
+# Monatlich: den Vormonat aus piebro/deutsche-bahn-data (Hugging Face) lesen, auf Schwabmünchen filtern und an die
+# Produktion schicken. DuckDB liest nur die nötigen Spalten der Parquet-Datei. Live-Daten haben Vorrang (StopHistory),
+# ein erneuter Import desselben Monats aktualisiert die Zeilen statt sie zu verdoppeln.
+on:
+  schedule:
+    - cron: '30 3 5 * *' # am 5. jedes Monats, 03:30 UTC
+  workflow_dispatch:
+    inputs:
+      months:
+        description: 'Monate (YYYY-MM, mehrere mit Leerzeichen); leer = Vormonat'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: import-archive
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: production
+    env:
+      APP_URL: ${{ vars.APP_URL || 'https://singoldtakt.de' }}
+      MONTHS: ${{ inputs.months }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - run: pip install duckdb
+
+      - name: Monate bestimmen
+        run: |
+          if [ -z "${MONTHS}" ]; then
+            MONTHS=$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m)
+          fi
+          echo "MONTHS=${MONTHS}" >> "$GITHUB_ENV"
+          echo "Monate: ${MONTHS}"
+
+      - name: Archiv lesen und filtern
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          args=()
+          for month in ${MONTHS}; do args+=(--month "${month}"); done
+          python3 scripts/archive_export.py export "${args[@]}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: archive-schwabmuenchen
+          path: export/
+          retention-days: 30
+
+      - name: An die Produktion senden
+        env:
+          IMPORT_TOKEN: ${{ secrets.IMPORT_TOKEN }}
+        run: |
+          for file in export/archive-*.json; do
+            echo "${file}"
+            curl --fail-with-body -sS -X POST \
+              -H "Authorization: Bearer ${IMPORT_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data-binary "@${file}" \
+              "${APP_URL}/api/internal/import/archive"
+            echo
+          done
