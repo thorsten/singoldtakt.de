@@ -1,0 +1,466 @@
+{
+ "administrations": [
+  {
+   "administrationId": "8007D5",
+   "operatorCode": "DB",
+   "operatorName": "DB Regio AG Bayern",
+   "transportCompanies": [
+    {
+     "language": "deu",
+     "name": "DB Regio AG",
+     "phoneNumber": "+49 30 2970",
+     "shortName": "DB Regio AG",
+     "website": "https://www.bahn.de"
+    }
+   ]
+  }
+ ],
+ "departures": [
+  {
+   "departureId": "8005444_D_1",
+   "evaNumber": "8005444",
+   "journeyId": "20261221-12109e27-d4d0-3a96-a952-2917e9e63c55",
+   "journeyInfo": {
+    "destination": {
+     "evaNumber": "8000013"
+    },
+    "headerAdministrationId": "8007D5",
+    "headerJourneyNumber": 57519,
+    "origin": {
+     "evaNumber": "8000249"
+    },
+    "scheduledStartTime": "2026-12-21T21:07:00+01:00",
+    "transportAtStart": {
+     "administrationId": "8007D5",
+     "category": "RE",
+     "categoryInternal": "NRE",
+     "dfid": "de:beg:RE71::57519|2107",
+     "dtid": "de:beg:RE71:",
+     "journeyDescription": "RE71",
+     "journeyNumber": 57519,
+     "line": {
+      "name": "RE71"
+     },
+     "operationalJourneyNumber": "57519",
+     "type": "REGIONAL_TRAIN"
+    },
+    "type": "REGULAR"
+   },
+   "messages": [
+    1,
+    2,
+    3
+   ],
+   "platform": {
+    "ifopt": "de:09772:7200:12:3",
+    "name": "3"
+   },
+   "platformSchedule": {
+    "ifopt": "de:09772:7200:12:3",
+    "name": "3"
+   },
+   "time": "2026-12-21T22:06:32+01:00",
+   "timeSchedule": "2026-12-21T22:06:00+01:00",
+   "timeType": "REAL",
+   "transport": {
+    "administrationId": "8007D5",
+    "category": "RE",
+    "categoryInternal": "NRE",
+    "dfid": "de:beg:RE71::57519|2107",
+    "direction": {
+     "stopPlaces": [
+      {
+       "evaNumber": "8000013"
+      }
+     ]
+    },
+    "dtid": "de:beg:RE71:",
+    "journeyDescription": "RE71",
+    "journeyNumber": 57519,
+    "line": {
+     "name": "RE71"
+    },
+    "operationalJourneyNumber": "57519",
+    "type": "REGIONAL_TRAIN",
+    "via": [
+     {
+      "displayPriority": 1,
+      "evaNumber": "8001033"
+     }
+    ]
+   },
+   "vehicleSequenceAvailable": true
+  },
+  {
+   "departureId": "8005444_D_1",
+   "evaNumber": "8005444",
+   "futureDisruptions": true,
+   "journeyId": "20261221-078ce884-c941-3337-82ff-6ac3eba40733",
+   "journeyInfo": {
+    "destination": {
+     "evaNumber": "8003693"
+    },
+    "headerAdministrationId": "8007D5",
+    "headerJourneyNumber": 3292,
+    "origin": {
+     "evaNumber": "8000013"
+    },
+    "scheduledStartTime": "2026-12-21T22:32:00+01:00",
+    "transportAtStart": {
+     "administrationId": "8007D5",
+     "category": "RE",
+     "categoryInternal": "NRE",
+     "dfid": "de:beg:RE7::3292|2232",
+     "dtid": "de:beg:RE7:",
+     "journeyDescription": "RE7",
+     "journeyNumber": 3292,
+     "line": {
+      "name": "RE7"
+     },
+     "operationalJourneyNumber": "3292",
+     "type": "REGIONAL_TRAIN"
+    },
+    "type": "REGULAR"
+   },
+   "messages": [
+    1,
+    2,
+    3
+   ],
+   "platform": {
+    "ifopt": "de:09772:7200:11:1",
+    "name": "1"
+   },
+   "platformSchedule": {
+    "ifopt": "de:09772:7200:11:1",
+    "name": "1"
+   },
+   "time": "2026-12-21T22:55:00+01:00",
+   "timeSchedule": "2026-12-21T22:54:00+01:00",
+   "timeType": "PREVIEW",
+   "transport": {
+    "administrationId": "8007D5",
+    "category": "RE",
+    "categoryInternal": "NRE",
+    "dfid": "de:beg:RE7::3292|2232",
+    "direction": {
+     "stopPlaces": [
+      {
+       "evaNumber": "8003693"
+      }
+     ]
+    },
+    "dtid": "de:beg:RE7:",
+    "journeyDescription": "RE7",
+    "journeyNumber": 3292,
+    "line": {
+     "name": "RE7"
+    },
+    "operationalJourneyNumber": "3292",
+    "type": "REGIONAL_TRAIN",
+    "via": [
+     {
+      "displayPriority": 1,
+      "evaNumber": "8000057"
+     },
+     {
+      "displayPriority": 4,
+      "evaNumber": "8000194"
+     },
+     {
+      "displayPriority": 6,
+      "evaNumber": "8000962"
+     },
+     {
+      "displayPriority": 7,
+      "evaNumber": "8002458"
+     },
+     {
+      "displayPriority": 2,
+      "evaNumber": "8000197"
+     },
+     {
+      "displayPriority": 8,
+      "evaNumber": "8003901"
+     },
+     {
+      "displayPriority": 5,
+      "evaNumber": "8003065"
+     },
+     {
+      "displayPriority": 9,
+      "evaNumber": "8004584"
+     },
+     {
+      "displayPriority": 10,
+      "evaNumber": "8005138"
+     },
+     {
+      "displayPriority": 11,
+      "evaNumber": "8002710"
+     },
+     {
+      "displayPriority": 12,
+      "evaNumber": "8000387"
+     },
+     {
+      "displayPriority": 3,
+      "evaNumber": "8000230"
+     }
+    ]
+   },
+   "vehicleSequenceAvailable": true
+  }
+ ],
+ "messages": {
+  "attributes": [
+   {
+    "code": "RO",
+    "descriptions": [
+     {
+      "language": "deu",
+      "text": "Rollstuhlstellplatz"
+     }
+    ],
+    "messageID": 1
+   },
+   {
+    "code": "FK",
+    "descriptions": [
+     {
+      "language": "deu",
+      "text": "Fahrradmitnahme begrenzt möglich"
+     }
+    ],
+    "messageID": 2
+   },
+   {
+    "code": "EH",
+    "descriptions": [
+     {
+      "language": "deu",
+      "text": "Rollstuhl: Einstieg mit Bahnhofs-/Zugpersonal - Anmeldung empfohlen"
+     }
+    ],
+    "messageID": 3
+   }
+  ],
+  "risCauseCodes": [
+   {
+    "code": "21",
+    "descriptions": [
+     {
+      "language": "deu",
+      "text": "Warten auf Anschlussreisende"
+     }
+    ],
+    "messageID": 4
+   }
+  ]
+ },
+ "meta": {
+  "consideredStopPlaces": [
+   "8005444"
+  ]
+ },
+ "stations": [
+  {
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Schwabmünchen"
+    }
+   ],
+   "stada": "5702"
+  }
+ ],
+ "stopPlaces": [
+  {
+   "evaNumber": "8005444",
+   "ifopt": "de:09772:7200",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Schwabmünchen"
+    }
+   ],
+   "stada": "5702"
+  },
+  {
+   "evaNumber": "8000013",
+   "ifopt": "de:09761:100",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Augsburg Hbf"
+    }
+   ],
+   "stada": "220"
+  },
+  {
+   "evaNumber": "8000249",
+   "ifopt": "de:09764:3100",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Memmingen"
+    }
+   ],
+   "stada": "4051"
+  },
+  {
+   "evaNumber": "8000057",
+   "ifopt": "de:09777:1000",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Buchloe"
+    }
+   ],
+   "stada": "944"
+  },
+  {
+   "evaNumber": "8001033",
+   "ifopt": "de:09772:7100",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Bobingen"
+    }
+   ],
+   "stada": "717"
+  },
+  {
+   "evaNumber": "8003693",
+   "ifopt": "de:09776:1592",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Lindau-Reutin"
+    }
+   ],
+   "stada": "3729"
+  },
+  {
+   "evaNumber": "8000194",
+   "ifopt": "de:09762:950",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Kaufbeuren"
+    }
+   ],
+   "stada": "3141"
+  },
+  {
+   "evaNumber": "8000962",
+   "ifopt": "de:09777:1289",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Biessenhofen"
+    }
+   ],
+   "stada": "634"
+  },
+  {
+   "evaNumber": "8002458",
+   "ifopt": "de:09777:1235",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Günzach"
+    }
+   ],
+   "stada": "2421"
+  },
+  {
+   "evaNumber": "8000197",
+   "ifopt": "de:09763:99",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Kempten(Allgäu)Hbf"
+    }
+   ],
+   "stada": "3155"
+  },
+  {
+   "evaNumber": "8003901",
+   "ifopt": "de:09780:9016",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Martinszell(Allgäu)"
+    }
+   ],
+   "stada": "3993"
+  },
+  {
+   "evaNumber": "8003065",
+   "ifopt": "de:09780:750",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Immenstadt"
+    }
+   ],
+   "stada": "2986"
+  },
+  {
+   "evaNumber": "8004584",
+   "ifopt": "de:09780:1783",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Oberstaufen"
+    }
+   ],
+   "stada": "4693"
+  },
+  {
+   "evaNumber": "8005138",
+   "ifopt": "de:09776:1420",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Röthenbach(Allgäu)"
+    }
+   ],
+   "stada": "5387"
+  },
+  {
+   "evaNumber": "8002710",
+   "ifopt": "de:09776:1515",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Heimenkirch"
+    }
+   ],
+   "stada": "2659"
+  },
+  {
+   "evaNumber": "8000387",
+   "ifopt": "de:09776:1860",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Hergatz"
+    }
+   ],
+   "stada": "2709"
+  },
+  {
+   "evaNumber": "8000230",
+   "ifopt": "de:09776:1546",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Lindau-Insel"
+    }
+   ],
+   "stada": "3727"
+  }
+ ]
+}
