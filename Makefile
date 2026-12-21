@@ -50,8 +50,13 @@ collect: ## Sammler einmal laufen lassen (Plan und Änderungen in die Dev-DB, wi
 samples: ## Echte Antworten von OpenBoards nach var/samples speichern (Rohmaterial für Fixtures)
 	$(PHP) bin/console app:timetable:fetch-samples
 
-archive-export: ## Archiv aus var/archive/bahn.duckdb nach var/archive/export (JSON je Monat, braucht python3 und duckdb)
-	python3 scripts/archive_export.py var/archive/export --duckdb var/archive/bahn.duckdb
+archive-export: var/venv/bin/python ## Archiv aus var/archive/bahn.duckdb nach var/archive/export (JSON je Monat)
+	var/venv/bin/python scripts/archive_export.py var/archive/export --duckdb var/archive/bahn.duckdb
+
+# Python-Umgebung nur für das Exportskript, damit duckdb nicht ins System-Python muss
+var/venv/bin/python:
+	python3 -m venv var/venv
+	var/venv/bin/python -m pip install --quiet duckdb
 
 archive-import: ## Exporte aus var/archive/export in die Dev-DB importieren
 	$(PHP) php -d memory_limit=1G bin/console app:archive:import var/archive/export/archive-*.json

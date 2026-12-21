@@ -38,7 +38,7 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
    `piebro/deutsche-bahn-data` und schickt ihn an `/api/internal/import/archive` (Bearer `IMPORT_TOKEN`). Manuell
    mit „Run workflow“ und einer Liste von Monaten, z. B. `2025-11 2025-12`. Optional als Secret `HF_TOKEN`
    (Lesezugriff auf Hugging Face), ohne Token gilt die Drosselung für anonyme Zugriffe.
-   Erstbefüllung vom eigenen Rechner aus `bahn.duckdb` (braucht `pip install duckdb`):
+   Erstbefüllung vom eigenen Rechner aus `bahn.duckdb` (`make archive-export` legt beim ersten Aufruf `var/venv` mit duckdb an):
    `make archive-export`, danach jede Datei aus `var/archive/export/` per `curl` an den Endpunkt schicken oder die
    Monate über den Workflow holen. Lokal: `make archive-import` und `make history-check`.
 8. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
