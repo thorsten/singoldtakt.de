@@ -25,6 +25,9 @@
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
+    {% for path in preloads %}
+    <link rel="preload" href="{{ path }}" as="fetch" crossorigin="anonymous">
+    {% endfor %}
     {{ vite_entry_link_tags('app') }}
     {{ vite_entry_script_tags('app', { dependency: 'react' }) }}
 </head>

@@ -16,6 +16,12 @@ use Symfony\Component\Routing\RouterInterface;
  */
 final class FrontendController extends AbstractController
 {
+    /**
+     * API answers the start page needs before it shows anything (frontend/src/pages/HomePage.tsx). The browser loads
+     * them in parallel with the JavaScript; paths exactly as the frontend asks for them.
+     */
+    public const array HOME_PRELOADS = ['/api/hero', '/api/station/months', '/api/compare', '/api/ranking?limit=6'];
+
     private const array PAGES = [
         'home' => [
             'title' => 'Singoldtakt – Pendeln ab Schwabmünchen',
@@ -43,6 +49,7 @@ final class FrontendController extends AbstractController
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+            'preloads' => 'home' === $name ? self::HOME_PRELOADS : [],
         ]);
         $response->setPublic();
         $response->setMaxAge(300);

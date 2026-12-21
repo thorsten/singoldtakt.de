@@ -35,6 +35,8 @@ final class FrontendControllerTest extends WebTestCase
         // Inline script sets the theme before first paint
         static::assertStringContainsString('singoldtakt-theme', (string) $client->getResponse()->getContent());
         static::assertStringContainsString('public', (string) $client->getResponse()->headers->get('Cache-Control'));
+        // Only the start page preloads its API answers
+        static::assertCount('/' === $path ? 4 : 0, $crawler->filter('link[rel="preload"][as="fetch"]'));
     }
 
     public function testSitemapListsTheIndexablePages(): void
