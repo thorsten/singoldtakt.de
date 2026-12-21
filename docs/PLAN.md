@@ -43,7 +43,7 @@ CI, Hooks und Deployment; was dort gelöst ist, wird übernommen und nicht neu e
 | Datenbank      | MariaDB                                                                 |
 | Frontend       | React 19, TypeScript (strict), Tailwind CSS 4, Vite in `frontend/`      |
 | Integration    | `pentatrion/vite-bundle`                                                |
-| Charts         | Recharts (wie Singoldstrom)                                             |
+| Charts         | reines CSS (Recharts entfernt, siehe `docs/DECISIONS.md`)               |
 | Tests Backend  | PHPUnit 13, Mago, Abdeckung ≥ 80 %                                      |
 | Tests Frontend | Vitest und Testing Library, Abdeckung ≥ 80 %, Playwright, Lighthouse    |
 | Lokal          | Docker Compose, `make help` zeigt alle Befehle                          |
@@ -220,11 +220,11 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - [x] Stundenwerte für das ganze Jahr neu berechnen
 
 ### Phase 4: Startseite
-- [ ] `docs/DESIGN.md` aus dem Referenz-Entwurf und den Tokens von Singoldstrom
-- [ ] Startseite nach Abschnitt 7, alle Zahlen aus der API, keine fest verdrahteten Werte
-- [ ] Texte im Kopf als Vorlagen mit Schwellen: Die freche Zeile erscheint nur, wenn die Zahl sie
+- [x] `docs/DESIGN.md` aus dem Referenz-Entwurf und den Tokens von Singoldstrom
+- [x] Startseite nach Abschnitt 7, alle Zahlen aus der API, keine fest verdrahteten Werte
+- [x] Texte im Kopf als Vorlagen mit Schwellen: Die freche Zeile erscheint nur, wenn die Zahl sie
       trägt, sonst eine neutrale Fassung
-- [ ] Hell- und Dunkelmodus, Tastaturbedienung, Kontraste, Lighthouse-Budget
+- [x] Hell- und Dunkelmodus, Tastaturbedienung, Kontraste, Lighthouse-Budget
 
 ### Phase 5: Weitere Seiten
 - [ ] Zugdetail `/zug/{id}`

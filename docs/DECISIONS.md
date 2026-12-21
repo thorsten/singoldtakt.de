@@ -233,3 +233,25 @@ Verspätungen und die Zahl der gefahrenen (nicht ausgefallenen) Fahrten; die API
 einer Nachkommastelle. Ausgefallene Fahrten zählen nicht mit, verfrühte mit negativem Wert. 07:00 RE: 9,3 Minuten
 im Schnitt, mittwochs 11,6.
 
+## Diagramme ohne Recharts (Phase 4)
+
+Der Plan nennt Recharts wie bei Singoldstrom. Der Entwurf zeigt aber nur einfache Balken und Säulen ohne Achsen,
+Tooltips oder Zoom; das geht mit ein paar Zeilen CSS. Recharts hätte rund 100 KB JavaScript gekostet, und die
+Startseite liegt mit LCP 2,4 s schon knapp unter dem Budget von 2,5 s. Deshalb ist Recharts entfernt.
+
+## Kerndaten vorladen, Kopf zuerst zeichnen (Phase 4)
+
+Erste Messung der Startseite: CLS 0,51, LCP 3,5 s. Abschnitte, die nacheinander erscheinen, verschoben die Seite, und
+die Kopfzeile wurde höher, sobald der Stand des Sammlers kam. Jetzt: Die vier Antworten für den Kopf stehen als
+`preload` im HTML, die Seite erscheint erst mit ihnen, der Rest einen Frame nach dem Kopf; die Statuszeile hält ihren
+Platz frei und ist auf schmalen Bildschirmen ausgeblendet. Ergebnis im Testserver: CLS 0, LCP 2,4 s, Performance 0,98.
+Dabei fiel auf, dass `public/.htaccess` JavaScript nur als `application/javascript` komprimiert; neuere Apache-Versionen
+liefern `.js` als `text/javascript`. Beide Typen stehen jetzt in der Liste, und der Testserver komprimiert wie die
+Produktion.
+
+## Testdaten der Oberfläche (Phase 4)
+
+Vitest, Playwright und Lighthouse nutzen dieselben festen API-Antworten in `frontend/e2e/fixtures`. Sie sind echte
+Antworten der eigenen API aus einer lokalen Datenbank mit den 13 Archivmonaten und der echten Abfahrtstafel vom
+21.12.2026, 19:13 Uhr, keine erfundenen Werte (README dort).
+
