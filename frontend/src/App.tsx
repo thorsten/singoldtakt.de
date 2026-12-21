@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { PageShell } from './components/layout/PageShell';
+import { ConnectionPage } from './pages/ConnectionPage';
 import { HomePage } from './pages/HomePage';
 import { ImprintPage } from './pages/ImprintPage';
 import { MethodologyPage } from './pages/MethodologyPage';
@@ -15,6 +16,7 @@ interface Route {
 
 const ROUTES: Record<string, Route> = {
   '/': { title: 'Singoldtakt – Pendeln ab Schwabmünchen', render: () => <HomePage /> },
+  '/anschluss': { title: 'Anschluss in Augsburg – Singoldtakt', render: () => <ConnectionPage /> },
   '/methodik': { title: 'Methodik – Singoldtakt', render: () => <MethodologyPage /> },
   '/impressum': { title: 'Impressum – Singoldtakt', render: () => <ImprintPage /> },
   '/datenschutz': { title: 'Datenschutz – Singoldtakt', render: () => <PrivacyPage /> },

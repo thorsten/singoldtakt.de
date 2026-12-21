@@ -114,3 +114,32 @@ export interface StatusResponse {
   archiveUntil: string | null;
   period: Period;
 }
+
+export interface ConnectionTrain {
+  time: string;
+  type: string | null;
+  line: string | null;
+  number: string | null;
+  origin: string | null;
+  destination: string | null;
+}
+
+export interface ConnectionRow {
+  feeder: ConnectionTrain;
+  arrival: string;
+  connection: ConnectionTrain | null;
+  days: number;
+  reached: number;
+  missed: number;
+  feederCanceled: number;
+  noConnection: number;
+  reachedRate: number | null;
+  avgWait: number | null;
+}
+
+export interface ConnectionsResponse {
+  from: string;
+  until: string;
+  changeMinutes: number;
+  directions: { hin: ConnectionRow[]; rueck: ConnectionRow[] };
+}

@@ -23,6 +23,7 @@ final class FrontendControllerTest extends WebTestCase
         yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldtakt'];
         yield 'methodology' => ['/methodik', 'Methodik – Singoldtakt'];
         yield 'status' => ['/status', 'Status – Singoldtakt'];
+        yield 'connection' => ['/anschluss', 'Anschluss in Augsburg – Singoldtakt'];
     }
 
     #[DataProvider('pages')]
@@ -101,6 +102,7 @@ final class FrontendControllerTest extends WebTestCase
         static::assertSame(
             [
                 'http://localhost/',
+                'http://localhost/anschluss',
                 'http://localhost/datenschutz',
                 'http://localhost/impressum',
                 'http://localhost/methodik',

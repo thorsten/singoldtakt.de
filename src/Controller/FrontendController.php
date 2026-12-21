@@ -44,6 +44,10 @@ final class FrontendController extends AbstractController
             'title' => 'Datenschutz – Singoldtakt',
             'description' => 'Datenschutzerklärung von Singoldtakt: keine Cookies, kein Tracking.',
         ],
+        'connection' => [
+            'title' => 'Anschluss in Augsburg – Singoldtakt',
+            'description' => 'Wie oft klappt der Umstieg in Augsburg Hbf nach und aus München? Nahverkehr, mindestens fünf Minuten Umstieg.',
+        ],
         'status' => [
             'title' => 'Status – Singoldtakt',
             'description' => 'Zustand der Daten von Singoldtakt: letzter Abruf, Abrufe je Tag, Lücken im Sammler und Reichweite des Archivs.',
@@ -59,6 +63,7 @@ final class FrontendController extends AbstractController
     #[Route('/datenschutz', name: 'privacy', methods: ['GET'])]
     #[Route('/methodik', name: 'methodology', methods: ['GET'])]
     #[Route('/status', name: 'status', methods: ['GET'])]
+    #[Route('/anschluss', name: 'connection', methods: ['GET'])]
     public function page(Request $request): Response
     {
         $name = (string) $request->attributes->get('_route');

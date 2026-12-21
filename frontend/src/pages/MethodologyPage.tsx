@@ -78,6 +78,15 @@ export function MethodologyPage() {
         </li>
       </ul>
 
+      <h2>Anschluss in Augsburg</h2>
+      <p>
+        Für den Umstieg nach München zählt der erste Nahverkehrszug ab Augsburg Hbf Richtung München, der planmäßig
+        mindestens fünf Minuten nach der planmäßigen Ankunft fährt. Erreicht ist er, wenn er fährt und mindestens fünf
+        Minuten nach der tatsächlichen Ankunft abfährt; sonst zählt der nächste Zug, der noch klappt, und die Wartezeit bis
+        zu ihm. Der Rückweg zählt genauso, mit den Zügen, die in Schwabmünchen halten. Ausgewertet werden Umstiege, die
+        mindestens eine Stunde zurückliegen. Nachtzüge zählen nicht zum Nahverkehr.
+      </p>
+
       <h2>Woher die Daten kommen</h2>
       <p>
         <strong>Live:</strong> Alle fünf Minuten fragt der Server die Abfahrts- und Ankunftstafel von Schwabmünchen bei der

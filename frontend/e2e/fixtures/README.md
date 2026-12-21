@@ -10,3 +10,8 @@ Echte Antworten der eigenen API, keine erfundenen Werte. Erzeugt am 21.12.2026 a
 `trains-worst.json` ist `/api/trains/{id}` des ersten Zugs der Rangliste (RE 07:00 nach Augsburg, lokale ID 388).
 Vitest (`src/test/api.ts`) und der Testserver (`e2e/server.mjs`) lesen dieselben Dateien. Ändert sich die Form einer
 Antwort, die Dateien neu erzeugen statt sie von Hand anzupassen.
+
+`connections.json` ist `/api/connections` mit den echten Abfahrts- und Ankunftstafeln von Schwabmünchen und Augsburg
+Hbf vom 21.12.2026, 22:51 Uhr (`var/samples`), abgefragt mit der Uhr auf 22.12.2026, 01:30 Uhr. Die Proben enden um
+23:51 Uhr; den späten Zügen aus München fehlt deshalb der Anschluss („kein Zug“), im Betrieb reicht der Sammler weiter.
+

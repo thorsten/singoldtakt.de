@@ -18,6 +18,7 @@ const FILES: Record<string, string> = {
   '/api/meta': 'meta.json',
   '/api/trains/388': 'trains-worst.json',
   '/api/status': 'status.json',
+  '/api/connections': 'connections.json',
 };
 
 export function fixture<T>(path: string): T {

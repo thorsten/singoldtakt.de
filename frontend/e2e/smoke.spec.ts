@@ -57,6 +57,16 @@ test.describe('Startseite', () => {
     await expect(page.getByText('29.564 Fahrten')).toBeVisible();
   });
 
+  test('zeigt den Anschluss in Augsburg', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('banner').getByRole('link', { name: 'Anschluss' }).click();
+
+    await expect(page).toHaveURL(/\/anschluss$/);
+    await expect(page.getByRole('table')).toContainText('RE9 22:37');
+    await page.getByRole('button', { name: 'Aus München' }).click();
+    await expect(page.getByRole('columnheader', { name: 'Aus München' })).toBeVisible();
+  });
+
   test('meldet eine unbekannte Adresse als nicht gefunden', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
 
