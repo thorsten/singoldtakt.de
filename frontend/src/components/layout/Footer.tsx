@@ -1,12 +1,33 @@
-const LINK = 'underline underline-offset-2 hover:text-white';
+const LINK = 'underline underline-offset-2 hover:text-text';
 
+/** Fußzeile: wie gezählt wird, woher die Daten kommen, wer das macht. Quellen stehen immer hier (CLAUDE.md). */
 export function Footer() {
   return (
-    <footer className="mt-16 bg-hero pb-[env(safe-area-inset-bottom)] text-sm text-hero-muted">
-      <div className="container-page space-y-4 py-12">
-        <p className="font-display text-xl font-semibold text-white">Singoldtakt</p>
-        <p>Ein privates Projekt aus Schwabmünchen – kein Angebot der Bahn, der BRB oder der Stadt Schwabmünchen.</p>
-        <nav aria-label="Rechtliches">
+    <footer id="methode" className="mt-8 pb-[env(safe-area-inset-bottom)] text-sm text-muted">
+      <div className="container-page">
+        <div className="grid gap-8 border-t-2 border-hero py-10 md:grid-cols-3 dark:border-line">
+          <p>
+            <strong className="text-text">Wie wir zählen.</strong> Pünktlich heißt: weniger als sechs Minuten zu spät, so
+            rechnet auch die Bahn. Ausgefallen ist ein Zug, wenn Ankunft oder Abfahrt gestrichen wurde. Zugteile, die
+            gemeinsam fahren, zählen als eine Fahrt.
+          </p>
+          <p>
+            <strong className="text-text">Woher die Daten kommen.</strong> Deutsche Bahn, Schnittstelle OpenBoards (Lizenz
+            noch offen). Rückblick aus dem offenen Archiv{' '}
+            <a className={LINK} href="https://huggingface.co/datasets/piebro/deutsche-bahn-data">
+              piebro/deutsche-bahn-data
+            </a>{' '}
+            (Deutsche Bahn, CC BY 4.0).
+          </p>
+          <p>
+            <strong className="text-text">Wer das macht.</strong> Ein privates Projekt aus Schwabmünchen, Schwester von{' '}
+            <a className={LINK} href="https://singoldstrom.de">
+              Singoldstrom
+            </a>
+            . Kein Angebot der Bahn, der BRB oder der Stadt.
+          </p>
+        </div>
+        <nav aria-label="Rechtliches" className="pb-10">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
               <a className={LINK} href="/impressum">
@@ -16,11 +37,6 @@ export function Footer() {
             <li>
               <a className={LINK} href="/datenschutz">
                 Datenschutz
-              </a>
-            </li>
-            <li>
-              <a className={LINK} href="https://singoldstrom.de">
-                Schwesterprojekt Singoldstrom
               </a>
             </li>
           </ul>

@@ -1,7 +1,8 @@
 import { expect, test as base } from '@playwright/test';
 
 /** Feste Uhr für reproduzierbare Tests */
-export const NOW = new Date('2026-12-17T12:00:00+01:00');
+// Zeitpunkt der Antworten in e2e/fixtures
+export const NOW = new Date('2026-12-21T19:13:00+01:00');
 
 /**
  * Jede Seite läuft mit fester Uhr und sammelt Fehler: Ausnahmen im Skript, console.error und fehlgeschlagene Anfragen

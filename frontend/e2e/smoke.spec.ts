@@ -1,17 +1,31 @@
 import { expect, test } from './support';
 
-test.describe('Platzhalter', () => {
-  test('zeigt die Startseite mit Hinweis im Footer', async ({ page }) => {
+test.describe('Startseite', () => {
+  test('zeigt Kopf, Abfahrten, Rangliste und Hinweis im Footer', async ({ page }) => {
     await page.goto('/');
 
     await expect(page).toHaveTitle('Singoldtakt – Pendeln ab Schwabmünchen');
-    await expect(page.getByRole('heading', { level: 1, name: 'Singoldtakt' })).toBeVisible();
-    await expect(page.getByRole('contentinfo')).toContainText('kein Angebot der Bahn, der BRB oder der Stadt');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Neun-Uhr-Zug nach Augsburg ist ein Münzwurf.');
+    await expect(page.getByRole('table')).toContainText('19:26');
+    await expect(page.getByRole('list', { name: 'Rangliste' }).getByRole('listitem')).toHaveCount(6);
+    await expect(page.getByRole('contentinfo')).toContainText('Kein Angebot der Bahn, der BRB oder der Stadt');
+  });
+
+  test('wechselt Tageszeit und Richtung per Tastatur', async ({ page }) => {
+    await page.goto('/');
+    const morning = page.getByRole('button', { name: 'Morgens' });
+    await morning.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Siebener nach Augsburg kommt. Nur selten um sieben.');
+
+    await page.getByRole('button', { name: 'Ins Allgäu' }).click();
+    await expect(page.getByRole('list', { name: 'Rangliste' }).getByRole('listitem').first()).toContainText('23:53');
   });
 
   test('passt ohne waagerechtes Scrollen in die Breite', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Rangliste' })).toBeVisible();
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);

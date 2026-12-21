@@ -1,10 +1,20 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mockApi } from './test/api';
 import { App, normalizePath } from './App';
 
 describe('App', () => {
+  beforeEach(() => {
+    mockApi();
+  });
+
+  it('renders the start page from the API', async () => {
+    render(<App path="/" />);
+    expect(document.title).toBe('Singoldtakt – Pendeln ab Schwabmünchen');
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+
   it.each([
-    ['/', 'Singoldtakt – Pendeln ab Schwabmünchen', 'Singoldtakt'],
     ['/impressum', 'Impressum – Singoldtakt', 'Impressum'],
     ['/datenschutz/', 'Datenschutz – Singoldtakt', 'Datenschutz'],
     ['/gibt-es-nicht', 'Seite nicht gefunden – Singoldtakt', 'Seite nicht gefunden'],
@@ -14,9 +24,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
   });
 
-  it('shows the disclaimer and the legal links in the footer', () => {
-    render(<App path="/" />);
-    expect(screen.getByText(/kein Angebot der Bahn, der BRB oder der Stadt/)).toBeInTheDocument();
+  it('shows the disclaimer, the sources and the legal links in the footer', () => {
+    render(<App path="/impressum" />);
+    expect(screen.getByText(/OpenBoards/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'piebro/deutsche-bahn-data' })).toBeInTheDocument();
+    expect(screen.getByText(/kein Angebot der Bahn, der BRB oder der Stadt/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '/impressum');
     expect(screen.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute('href', '/datenschutz');
   });
