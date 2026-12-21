@@ -255,3 +255,23 @@ Vitest, Playwright und Lighthouse nutzen dieselben festen API-Antworten in `fron
 Antworten der eigenen API aus einer lokalen Datenbank mit den 13 Archivmonaten und der echten Abfahrtstafel vom
 21.12.2026, 19:13 Uhr, keine erfundenen Werte (README dort).
 
+## Zugseiten mit echtem Titel und in der Sitemap (Phase 5)
+
+`/zug/{id}` liefert der Server mit dem Namen des Zugs im Titel und in der Beschreibung („RE 07:00 nach Augsburg Hbf“),
+damit geteilte Links und Suchergebnisse sagen, um welchen Zug es geht; unbekannte IDs antworten mit 404. Die Sitemap
+listet die Züge der Rangliste (genug Fahrten, in den letzten 60 Tagen gefahren). Die Antwort `/api/trains/{id}` wird
+wie auf der Startseite vorgeladen.
+
+## Textschriften vorladen (Phase 5)
+
+Auf der Methodik-Seite verschob der Wechsel von der Ersatzschrift zu Nunito Sans den langen Text (CLS 0,18): Die
+Zeilen brechen trotz `size-adjust` an anderer Stelle um. Nunito Sans 400 und 700 sowie Prompt 700 stehen jetzt als
+`preload` im HTML, die Pfade liest `App\Frontend\FontPreloads` aus dem Vite-Manifest. Danach CLS 0 auf allen Seiten,
+und die Startseite kam von LCP 2,4 auf 2,0 s. Prompt 500 und 600 sind entfernt; Überschriften nutzen nur noch 700.
+
+## Methodik als eigene Seite (Phase 5)
+
+Die Methodik fasst `docs/PLAN.md` Abschnitt 5 und die Entscheidungen hier zusammen, in der Form, wie sie gerade gelten
+(Zug als Uhrzeit, Schwellen, Lücken), und nennt Zeitraum und Zahl der Fahrten aus der API. Ändert sich eine Regel,
+gehört die Seite mit in denselben Commit.
+

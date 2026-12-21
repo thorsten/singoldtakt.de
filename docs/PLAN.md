@@ -227,9 +227,9 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - [x] Hell- und Dunkelmodus, Tastaturbedienung, Kontraste, Lighthouse-Budget
 
 ### Phase 5: Weitere Seiten
-- [ ] Zugdetail `/zug/{id}`
-- [ ] Methodik, Impressum, Datenschutz
-- [ ] Footer mit Quellen und dem Hinweis „kein Angebot der Bahn, der BRB oder der Stadt“
+- [x] Zugdetail `/zug/{id}`
+- [x] Methodik, Impressum, Datenschutz
+- [x] Footer mit Quellen und dem Hinweis „kein Angebot der Bahn, der BRB oder der Stadt“
 
 ### Phase 6: Betrieb
 - [ ] Aufräumregel für `raw_changes` (z. B. älter als 30 Tage löschen)
