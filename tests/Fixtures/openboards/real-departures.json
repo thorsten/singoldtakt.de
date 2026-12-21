@@ -1,0 +1,429 @@
+{
+  "administrations": [
+    {
+      "administrationId": "8007D4",
+      "operatorCode": "DB",
+      "operatorName": "DB Regio AG Bayern",
+      "transportCompanies": [
+        {
+          "language": "deu",
+          "name": "DB Regio AG",
+          "phoneNumber": "+49 30 2970",
+          "shortName": "DB Regio AG",
+          "website": "https://www.bahn.de"
+        }
+      ]
+    },
+    {
+      "administrationId": "Y8",
+      "operatorCode": "BRB",
+      "operatorName": "Bayerische Regiobahn",
+      "transportCompanies": [
+        {
+          "email": "info@brb.de",
+          "language": "deu",
+          "name": "Bayerische Regiobahn GmbH",
+          "phoneNumber": "+49 8024 997171",
+          "shortName": "Bayerische Regiobahn GmbH",
+          "website": "https://www.brb.de/"
+        }
+      ]
+    }
+  ],
+  "departures": [
+    {
+      "departureId": "8005444_D_1",
+      "evaNumber": "8005444",
+      "journeyId": "20261221-50999f0a-d9a2-3e61-ae41-4325f845cf9c",
+      "journeyInfo": {
+        "destination": {
+          "evaNumber": "8000197"
+        },
+        "headerAdministrationId": "8007D4",
+        "headerJourneyNumber": 57426,
+        "origin": {
+          "evaNumber": "8000013"
+        },
+        "scheduledStartTime": "2026-12-21T18:08:00+01:00",
+        "transportAtStart": {
+          "administrationId": "8007D4",
+          "category": "RE",
+          "categoryInternal": "NRE",
+          "dfid": "de:beg:RE79::57426|1808",
+          "dtid": "de:beg:RE79:",
+          "journeyDescription": "RE79",
+          "journeyNumber": 57426,
+          "line": {
+            "name": "RE79"
+          },
+          "operationalJourneyNumber": "57426",
+          "type": "REGIONAL_TRAIN"
+        },
+        "type": "REGULAR"
+      },
+      "messages": [
+        1,
+        2,
+        3
+      ],
+      "platform": {
+        "ifopt": "de:09772:7200:11:1",
+        "name": "1"
+      },
+      "platformSchedule": {
+        "ifopt": "de:09772:7200:11:1",
+        "name": "1"
+      },
+      "time": "2026-12-21T18:27:29+01:00",
+      "timeSchedule": "2026-12-21T18:26:00+01:00",
+      "timeType": "REAL",
+      "transport": {
+        "administrationId": "8007D4",
+        "category": "RE",
+        "categoryInternal": "NRE",
+        "dfid": "de:beg:RE79::57426|1808",
+        "direction": {
+          "stopPlaces": [
+            {
+              "evaNumber": "8000197"
+            }
+          ]
+        },
+        "dtid": "de:beg:RE79:",
+        "journeyDescription": "RE79",
+        "journeyNumber": 57426,
+        "line": {
+          "name": "RE79"
+        },
+        "operationalJourneyNumber": "57426",
+        "type": "REGIONAL_TRAIN",
+        "via": [
+          {
+            "displayPriority": 1,
+            "evaNumber": "8000057"
+          },
+          {
+            "displayPriority": 2,
+            "evaNumber": "8000194"
+          }
+        ]
+      },
+      "vehicleSequenceAvailable": true
+    },
+    {
+      "departureId": "8005444_D_1",
+      "evaNumber": "8005444",
+      "journeyId": "20261221-c38718b1-f093-379e-a167-a40e9aa7fe6a",
+      "journeyInfo": {
+        "destination": {
+          "evaNumber": "8000013"
+        },
+        "headerAdministrationId": "Y8",
+        "headerJourneyNumber": 62789,
+        "origin": {
+          "evaNumber": "8005444"
+        },
+        "scheduledStartTime": "2026-12-21T19:06:00+01:00",
+        "transportAtStart": {
+          "administrationId": "Y8",
+          "category": "BRB",
+          "categoryInternal": "DRB",
+          "journeyDescription": "RB77",
+          "journeyNumber": 62789,
+          "line": {
+            "name": "RB77"
+          },
+          "operationalJourneyNumber": "62789",
+          "type": "REGIONAL_TRAIN"
+        },
+        "type": "REGULAR"
+      },
+      "messages": [
+        2
+      ],
+      "platform": {
+        "ifopt": "de:09772:7200:12:2",
+        "name": "2"
+      },
+      "platformSchedule": {
+        "ifopt": "de:09772:7200:12:2",
+        "name": "2"
+      },
+      "time": "2026-12-21T19:07:19+01:00",
+      "timeSchedule": "2026-12-21T19:06:00+01:00",
+      "timeType": "REAL",
+      "transport": {
+        "administrationId": "Y8",
+        "category": "BRB",
+        "categoryInternal": "DRB",
+        "direction": {
+          "stopPlaces": [
+            {
+              "evaNumber": "8000013"
+            }
+          ]
+        },
+        "journeyDescription": "RB77",
+        "journeyNumber": 62789,
+        "line": {
+          "name": "RB77"
+        },
+        "operationalJourneyNumber": "62789",
+        "type": "REGIONAL_TRAIN",
+        "via": [
+          {
+            "displayPriority": 1,
+            "evaNumber": "8001033"
+          },
+          {
+            "displayPriority": 3,
+            "evaNumber": "8003079"
+          },
+          {
+            "displayPriority": 2,
+            "evaNumber": "8000659"
+          }
+        ]
+      },
+      "vehicleSequenceAvailable": true
+    },
+    {
+      "departureId": "8005444_D_1",
+      "evaNumber": "8005444",
+      "journeyId": "20261221-fb11e43c-62fb-3a5c-80d9-e82107d48bf1",
+      "journeyInfo": {
+        "destination": {
+          "evaNumber": "8000013"
+        },
+        "headerAdministrationId": "8007D4",
+        "headerJourneyNumber": 57431,
+        "origin": {
+          "evaNumber": "8000197"
+        },
+        "scheduledStartTime": "2026-12-21T18:37:00+01:00",
+        "transportAtStart": {
+          "administrationId": "8007D4",
+          "category": "RE",
+          "categoryInternal": "NRE",
+          "dfid": "de:beg:RE79::57431|1837",
+          "dtid": "de:beg:RE79:",
+          "journeyDescription": "RE79",
+          "journeyNumber": 57431,
+          "line": {
+            "name": "RE79"
+          },
+          "operationalJourneyNumber": "57431",
+          "type": "REGIONAL_TRAIN"
+        },
+        "type": "REGULAR"
+      },
+      "messages": [
+        1,
+        2
+      ],
+      "platform": {
+        "ifopt": "de:09772:7200:12:3",
+        "name": "3"
+      },
+      "platformSchedule": {
+        "ifopt": "de:09772:7200:12:3",
+        "name": "3"
+      },
+      "time": "2026-12-21T19:30:00+01:00",
+      "timeSchedule": "2026-12-21T19:29:00+01:00",
+      "timeType": "PREVIEW",
+      "transport": {
+        "administrationId": "8007D4",
+        "category": "RE",
+        "categoryInternal": "NRE",
+        "dfid": "de:beg:RE79::57431|1837",
+        "direction": {
+          "stopPlaces": [
+            {
+              "evaNumber": "8000013"
+            }
+          ]
+        },
+        "dtid": "de:beg:RE79:",
+        "journeyDescription": "RE79",
+        "journeyNumber": 57431,
+        "line": {
+          "name": "RE79"
+        },
+        "operationalJourneyNumber": "57431",
+        "type": "REGIONAL_TRAIN",
+        "via": [
+          {
+            "displayPriority": 1,
+            "evaNumber": "8001033"
+          }
+        ]
+      },
+      "vehicleSequenceAvailable": true
+    }
+  ],
+  "messages": {
+    "attributes": [
+      {
+        "code": "RO",
+        "descriptions": [
+          {
+            "language": "deu",
+            "text": "Rollstuhlstellplatz"
+          }
+        ],
+        "messageID": 1
+      },
+      {
+        "code": "FK",
+        "descriptions": [
+          {
+            "language": "deu",
+            "text": "Fahrradmitnahme begrenzt möglich"
+          }
+        ],
+        "messageID": 2
+      }
+    ],
+    "risCauseCodes": [
+      {
+        "code": "31",
+        "descriptions": [
+          {
+            "language": "deu",
+            "text": "Bauarbeiten"
+          }
+        ],
+        "messageID": 4
+      },
+      {
+        "code": "36",
+        "descriptions": [
+          {
+            "language": "deu",
+            "text": "Technische Störung am Zug"
+          }
+        ],
+        "messageID": 5
+      }
+    ],
+    "risQualityDeviations": [
+      {
+        "code": "85",
+        "descriptions": [
+          {
+            "language": "deu",
+            "text": "Ein Wagen fehlt"
+          }
+        ],
+        "messageID": 3
+      }
+    ]
+  },
+  "meta": {
+    "consideredStopPlaces": [
+      "8005444"
+    ]
+  },
+  "stations": [
+    {
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Schwabmünchen"
+        }
+      ],
+      "stada": "5702"
+    }
+  ],
+  "stopPlaces": [
+    {
+      "evaNumber": "8005444",
+      "ifopt": "de:09772:7200",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Schwabmünchen"
+        }
+      ],
+      "stada": "5702"
+    },
+    {
+      "evaNumber": "8000013",
+      "ifopt": "de:09761:100",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Augsburg Hbf"
+        }
+      ],
+      "stada": "220"
+    },
+    {
+      "evaNumber": "8000197",
+      "ifopt": "de:09763:99",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Kempten(Allgäu)Hbf"
+        }
+      ],
+      "stada": "3155"
+    },
+    {
+      "evaNumber": "8000057",
+      "ifopt": "de:09777:1000",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Buchloe"
+        }
+      ],
+      "stada": "944"
+    },
+    {
+      "evaNumber": "8000194",
+      "ifopt": "de:09762:950",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Kaufbeuren"
+        }
+      ],
+      "stada": "3141"
+    },
+    {
+      "evaNumber": "8001033",
+      "ifopt": "de:09772:7100",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Bobingen"
+        }
+      ],
+      "stada": "717"
+    },
+    {
+      "evaNumber": "8003079",
+      "ifopt": "de:09761:700",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Inningen"
+        }
+      ],
+      "stada": "2997"
+    },
+    {
+      "evaNumber": "8000659",
+      "ifopt": "de:09761:600",
+      "localizedNames": [
+        {
+          "language": "deu",
+          "name": "Augsburg Messe"
+        }
+      ],
+      "stada": "7996"
+    }
+  ]
+}

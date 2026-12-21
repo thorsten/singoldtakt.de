@@ -4,5 +4,6 @@
 Spezifikation `docs/OpenBoards-1.0.3.json`; Fahrt-IDs, Zugnummern, Bahnhofsnummern und Zeiten sind erfunden. Sie
 testen nur, dass der Parser das spezifizierte Format liest.
 
-Echte, gekürzte Antworten kommen mit dem ersten Abruf dazu (`make samples`) und heißen `real-*.json`. Weichen sie vom
-Beispiel ab, gilt die echte Antwort, und der Parser wird angepasst.
+`real-*.json` sind **echte Antworten** vom 21.12.2026, 19:13 Uhr (Fenster 18:13 bis 20:13 Uhr), gekürzt auf je drei
+Züge und die Haltestellen, die sie nennen. Sonst unverändert. Weichen echte Antworten vom Beispiel ab, gilt die echte
+Antwort, und der Parser wird angepasst.
