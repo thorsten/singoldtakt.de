@@ -21,6 +21,7 @@ final class MigrationsTest extends TestCase
         yield 'stops' => ['CREATE TABLE stops'];
         yield 'fetch log' => ['CREATE TABLE fetch_log'];
         yield 'raw changes' => ['CREATE TABLE raw_changes'];
+        yield 'archive stops' => ['CREATE TABLE archive_stops'];
     }
 
     #[DataProvider('statements')]
