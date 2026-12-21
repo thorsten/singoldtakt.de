@@ -22,6 +22,8 @@ parameters:
     app.hub.eva: '8000013'
     app.hub.transport_types: ['REGIONAL_TRAIN', 'CITY_TRAIN']
     app.hub.windows: [[-120, -30], [-30, 60]]
+    # Anschlüsse: so viele Tage zurück auswerten
+    app.connection.days: 60
     # Auswertung: Quote eines Zugs erst ab so vielen Fahrten zeigen (Rangliste, Abfahrtstafel)
     app.stats.min_trips: 50
     # Rangliste nur mit Zügen, die in so vielen Tagen zuletzt gefahren sind (alte Fahrpläne fallen heraus)
