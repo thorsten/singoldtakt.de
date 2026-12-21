@@ -20,6 +20,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * current state of each train (schedule, forecast or real time), so a run simply updates `stops`. Every request is
  * logged in `fetch_log`. Running it twice does no harm.
  *
+ * The change station for the connection to München (Augsburg Hbf, docs/PLAN.md phase 7) is collected in the same
+ * run: regional trains only, in shorter windows, because a busy station reaches the limit of 50 entries.
+ *
  * Called by the console command app:timetable:collect and by the cron endpoint /api/internal/cron/timetable.
  */
 final readonly class TimetableCollector
@@ -42,7 +45,44 @@ final readonly class TimetableCollector
         private int $hoursAhead,
         #[Autowire('%app.collector.keep_raw%')]
         private bool $keepRaw,
+        #[Autowire('%app.hub.eva%')]
+        private string $hubEva,
+        /** @var list<string> */
+        #[Autowire('%app.hub.transport_types%')]
+        private array $hubTypes,
+        /** @var list<array{0: int, 1: int}> minutes from now */
+        #[Autowire('%app.hub.windows%')]
+        private array $hubWindows,
     ) {}
+
+    private function home(): BoardTarget
+    {
+        return new BoardTarget($this->eva, keepRaw: $this->keepRaw);
+    }
+
+    /**
+     * Regional trains of the change station in its windows around now; nothing if no change station is configured.
+     *
+     * @return list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>
+     */
+    public function collectHub(): array
+    {
+        if ('' === $this->hubEva) {
+            return [];
+        }
+        $now = $this->clock->now();
+        $target = BoardTarget::hub($this->hubEva, $this->hubTypes);
+        $results = [];
+        foreach ($this->hubWindows as [$from, $until]) {
+            array_push($results, ...$this->collectWindow(
+                $now->modify(sprintf('%+d minutes', $from)),
+                $now->modify(sprintf('%+d minutes', $until)),
+                $target,
+            ));
+        }
+
+        return $results;
+    }
 
     /**
      * Window around now: trains of the last hours come with their real times, the next hours with schedule or forecast.
@@ -64,10 +104,11 @@ final readonly class TimetableCollector
      *
      * @return list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>
      */
-    public function collectWindow(DateTimeImmutable $start, DateTimeImmutable $end): array
+    public function collectWindow(DateTimeImmutable $start, DateTimeImmutable $end, ?BoardTarget $target = null): array
     {
+        $target ??= $this->home();
         $body = [
-            'stopPlaceOrStation' => ['evaNumbers' => [$this->eva], 'boardConfigurations' => ['NONE']],
+            'stopPlaceOrStation' => ['evaNumbers' => [$target->eva], 'boardConfigurations' => ['NONE']],
             'timeWindow' => [
                 'timeStart' => $start->format(DateTimeInterface::ATOM),
                 'timeEnd' => $end->format(DateTimeInterface::ATOM),
@@ -77,10 +118,13 @@ final readonly class TimetableCollector
             'languages' => ['deu'],
             'sortBy' => 'TIME_SCHEDULE',
         ];
+        if ([] !== $target->transportTypes) {
+            $body['transportTypes'] = $target->transportTypes;
+        }
 
         return [
-            $this->fetch('/departures', $body, $this->parser->parseDepartures(...)),
-            $this->fetch('/arrivals', $body, $this->parser->parseArrivals(...)),
+            $this->fetch('/departures', $body, $this->parser->parseDepartures(...), $target),
+            $this->fetch('/arrivals', $body, $this->parser->parseArrivals(...), $target),
         ];
     }
 
@@ -90,7 +134,7 @@ final readonly class TimetableCollector
      *
      * @return array{endpoint: string, status: int, stops: int, truncated: list<string>}
      */
-    private function fetch(string $endpoint, array $body, callable $parse): array
+    private function fetch(string $endpoint, array $body, callable $parse, BoardTarget $target): array
     {
         $answer = $this->client->post($endpoint, $body);
         $now = $this->clock->now();
@@ -98,26 +142,32 @@ final readonly class TimetableCollector
         if ([] !== $board->truncatedTransportTypes) {
             $this->logger->warning(sprintf(
                 'OpenBoards %s truncated at %d entries for %s',
-                $endpoint,
+                $endpoint . $target->logSuffix,
                 self::MAX_ENTRIES,
                 implode(', ', $board->truncatedTransportTypes),
             ));
         }
 
-        $this->store($board->stops, $now);
+        $this->store($board->stops, $now, $target);
         $this->entityManager->persist(
-            new FetchLog($now, $endpoint, $answer['status'], count($board->stops), strlen($answer['body'])),
+            new FetchLog(
+                $now,
+                $endpoint . $target->logSuffix,
+                $answer['status'],
+                count($board->stops),
+                strlen($answer['body']),
+            ),
         );
-        if ($this->keepRaw && 200 === $answer['status']) {
+        if ($target->keepRaw && 200 === $answer['status']) {
             $this->entityManager->persist(
-                new RawChange($now, $this->eva, $endpoint, (string) gzcompress($answer['body'], 9)),
+                new RawChange($now, $target->eva, $endpoint, (string) gzcompress($answer['body'], 9)),
             );
         }
         $this->entityManager->flush();
         $this->entityManager->clear();
 
         return [
-            'endpoint' => $endpoint,
+            'endpoint' => $endpoint . $target->logSuffix,
             'status' => $answer['status'],
             'stops' => count($board->stops),
             'truncated' => $board->truncatedTransportTypes,
@@ -127,16 +177,20 @@ final readonly class TimetableCollector
     /**
      * @param list<ParsedStop> $parsed
      */
-    private function store(array $parsed, DateTimeImmutable $now): void
+    private function store(array $parsed, DateTimeImmutable $now, BoardTarget $target): void
     {
-        $known = $this->stops->findByIds(array_map(static fn(ParsedStop $stop): string => $stop->id, $parsed));
+        $known = $this->stops->findByIds(array_map(
+            static fn(ParsedStop $stop): string => $target->idPrefix . $stop->id,
+            $parsed,
+        ));
 
         foreach ($parsed as $item) {
-            $stop = $known[$item->id] ?? null;
+            $id = $target->idPrefix . $item->id;
+            $stop = $known[$id] ?? null;
             if (null === $stop) {
-                $stop = new Stop($item->id, $item->eva ?? $this->eva, $now);
+                $stop = new Stop($id, $item->eva ?? $target->eva, $now);
                 $this->entityManager->persist($stop);
-                $known[$item->id] = $stop;
+                $known[$id] = $stop;
             }
             $stop->merge($item, $now);
         }

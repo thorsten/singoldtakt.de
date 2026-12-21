@@ -32,7 +32,7 @@ final readonly class CollectorRun
      */
     public function run(): array
     {
-        $results = $this->collector->collect();
+        $results = [...$this->collector->collect(), ...$this->collector->collectHub()];
         $stale = $this->health->isStale();
         if ($stale) {
             $this->notifier->notifyStale($this->health->lastSuccess(), $this->health->staleAfterMinutes());

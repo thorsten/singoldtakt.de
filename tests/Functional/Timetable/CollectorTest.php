@@ -27,6 +27,11 @@ final class CollectorTest extends WebTestCase
 
     private const string FIXTURES = __DIR__ . '/../../Fixtures/openboards/';
 
+    private const string HUB = '8000013';
+
+    /** @var array<string, array{status: int, body: string}> answers of Augsburg Hbf by path, default the real fixture */
+    private array $hubAnswers = [];
+
     private KernelBrowser $client;
 
     /** @var list<array{path: string, body: array<array-key, mixed>}> */
@@ -61,6 +66,13 @@ final class CollectorTest extends WebTestCase
         $stub = $this->createStub(OpenBoardsClient::class);
         $stub->method('post')->willReturnCallback(function (string $path, array $body): array {
             $this->requested[] = ['path' => $path, 'body' => $body];
+            $eva = $body['stopPlaceOrStation']['evaNumbers'][0] ?? null;
+            if (self::HUB === $eva) {
+                // Augsburg Hbf answers with real, shortened answers of 21.12.2026
+                $file = self::FIXTURES . 'real-augsburg' . str_replace('/', '-', $path) . '.json';
+
+                return $this->hubAnswers[$path] ?? ['status' => 200, 'body' => (string) file_get_contents($file)];
+            }
 
             return $this->answers[$path] ?? ['status' => 404, 'body' => ''];
         });
@@ -109,7 +121,20 @@ final class CollectorTest extends WebTestCase
         static::assertFalse($data['stale']);
 
         // Departure and arrival board, three hours back to three hours ahead
-        static::assertSame(['/departures', '/arrivals'], array_column($this->requested, 'path'));
+        static::assertSame(
+            ['/departures', '/arrivals', '/departures', '/arrivals', '/departures', '/arrivals'],
+            array_column($this->requested, 'path'),
+        );
+        // Augsburg Hbf: regional trains only, 120 to 30 minutes back, then 30 back to 60 ahead
+        $hub = $this->requested[2]['body'] ?? [];
+        static::assertSame(['8000013'], $hub['stopPlaceOrStation']['evaNumbers'] ?? null);
+        static::assertSame(['REGIONAL_TRAIN', 'CITY_TRAIN'], $hub['transportTypes'] ?? null);
+        static::assertSame(
+            ['timeStart' => '2026-12-21T04:05:00+00:00', 'timeEnd' => '2026-12-21T05:35:00+00:00'],
+            $hub['timeWindow'] ?? null,
+        );
+        static::assertSame('2026-12-21T07:05:00+00:00', $this->requested[4]['body']['timeWindow']['timeEnd'] ?? null);
+        static::assertArrayNotHasKey('transportTypes', $this->requested[0]['body']);
         static::assertSame(
             [
                 'stopPlaceOrStation' => ['evaNumbers' => ['8005444'], 'boardConfigurations' => ['NONE']],
@@ -134,8 +159,24 @@ final class CollectorTest extends WebTestCase
         static::assertSame('c', $this->stop('syn-journey-2')->depStatus);
         static::assertSame('Schwabmünchen', $this->stop('syn-journey-3')->destination);
 
+        // RE9 57087 Ulm – München in Augsburg, stored with the station prefix
+        $toMunich = $this->stop('8000013:20261221-107f90c6-106d-3441-bf92-629977dccd0a');
+        static::assertSame('8000013', $toMunich->eva);
+        static::assertSame('München Hbf', $toMunich->destination);
+
         $logs = $this->entityManager()->getRepository(FetchLog::class)->findAll();
-        static::assertCount(2, $logs);
+        static::assertSame(
+            [
+                '/departures',
+                '/arrivals',
+                '/departures@8000013',
+                '/arrivals@8000013',
+                '/departures@8000013',
+                '/arrivals@8000013',
+            ],
+            array_map(static fn(FetchLog $log): string => $log->endpoint, $logs),
+        );
+        // Raw answers only for Schwabmünchen
         $raw = $this->entityManager()->getRepository(RawChange::class)->findAll();
         static::assertCount(2, $raw);
         static::assertSame('/departures', $raw[0]->endpoint);
@@ -190,8 +231,9 @@ final class CollectorTest extends WebTestCase
         $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
 
         static::assertResponseIsSuccessful();
-        static::assertCount(4, $this->entityManager()->getRepository(Stop::class)->findAll());
-        static::assertCount(4, $this->entityManager()->getRepository(FetchLog::class)->findAll());
+        // 4 in Schwabmünchen, 10 journeys in Augsburg (RE9 57084 is on both boards there)
+        static::assertCount(14, $this->entityManager()->getRepository(Stop::class)->findAll());
+        static::assertCount(12, $this->entityManager()->getRepository(FetchLog::class)->findAll());
     }
 
     public function testFailingChangesAreLoggedAndTriggerOneWarning(): void
