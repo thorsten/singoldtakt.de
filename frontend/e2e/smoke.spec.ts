@@ -39,6 +39,24 @@ test.describe('Startseite', () => {
     await expect(page).toHaveTitle('Impressum – Singoldtakt');
   });
 
+  test('führt von der Rangliste zum Zugdetail', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('list', { name: 'Rangliste' }).getByRole('link').first().click();
+
+    await expect(page).toHaveURL(/\/zug\/388$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('RE 07:00 nach Augsburg');
+    await expect(page.getByRole('table')).toBeVisible();
+  });
+
+  test('erklärt die Methodik', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('banner').getByRole('link', { name: 'Methode' }).click();
+
+    await expect(page).toHaveURL(/\/methodik$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Methodik');
+    await expect(page.getByText('29.564 Fahrten')).toBeVisible();
+  });
+
   test('meldet eine unbekannte Adresse als nicht gefunden', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
 

@@ -3,13 +3,16 @@ const LINK = 'underline underline-offset-2 hover:text-text';
 /** Fußzeile: wie gezählt wird, woher die Daten kommen, wer das macht. Quellen stehen immer hier (CLAUDE.md). */
 export function Footer() {
   return (
-    <footer id="methode" className="mt-8 pb-[env(safe-area-inset-bottom)] text-sm text-muted">
+    <footer className="mt-8 pb-[env(safe-area-inset-bottom)] text-sm text-muted">
       <div className="container-page">
         <div className="grid gap-8 border-t-2 border-hero py-10 md:grid-cols-3 dark:border-line">
           <p>
             <strong className="text-text">Wie wir zählen.</strong> Pünktlich heißt: weniger als sechs Minuten zu spät, so
             rechnet auch die Bahn. Ausgefallen ist ein Zug, wenn Ankunft oder Abfahrt gestrichen wurde. Zugteile, die
-            gemeinsam fahren, zählen als eine Fahrt.
+            gemeinsam fahren, zählen als eine Fahrt.{' '}
+            <a className={LINK} href="/methodik">
+              Mehr zur Methodik
+            </a>
           </p>
           <p>
             <strong className="text-text">Woher die Daten kommen.</strong> Deutsche Bahn, Schnittstelle OpenBoards (Lizenz

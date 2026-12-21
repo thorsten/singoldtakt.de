@@ -16,6 +16,7 @@ describe('App', () => {
 
   it.each([
     ['/impressum', 'Impressum – Singoldtakt', 'Impressum'],
+    ['/methodik', 'Methodik – Singoldtakt', 'Methodik'],
     ['/datenschutz/', 'Datenschutz – Singoldtakt', 'Datenschutz'],
     ['/gibt-es-nicht', 'Seite nicht gefunden – Singoldtakt', 'Seite nicht gefunden'],
   ])('renders %s', (path, title, heading) => {

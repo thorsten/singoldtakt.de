@@ -7,7 +7,7 @@ const NAV = [
   { href: '/#heute', label: 'Heute' },
   { href: '/#rangliste', label: 'Rangliste' },
   { href: '/#vergleich', label: 'BRB gegen RE' },
-  { href: '/#methode', label: 'Methode' },
+  { href: '/methodik', label: 'Methode' },
 ];
 
 /**

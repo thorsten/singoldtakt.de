@@ -40,6 +40,11 @@ export function TrainDays({ trainId }: { trainId: number | null }) {
           </div>
         ))}
       </dl>
+      <p className="mt-4 text-sm">
+        <a className="text-link underline" href={`/zug/${info.id}`}>
+          Alle Zahlen zu diesem Zug
+        </a>
+      </p>
     </Section>
   );
 }

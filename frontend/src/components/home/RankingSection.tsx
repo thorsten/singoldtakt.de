@@ -68,10 +68,10 @@ export function RankingSection({ all, months }: { all: ApiState<RankingResponse>
               <li key={row.train.id} className="flex items-center gap-4 border-b border-line py-4">
                 <span className={`w-8 font-display text-4xl font-bold ${index === 0 ? 'text-problem' : ''}`}>{index + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-baseline gap-x-2">
+                  <a href={`/zug/${row.train.id}`} className="flex flex-wrap items-baseline gap-x-2 hover:underline">
                     <span className="font-mono text-lg font-medium">{row.train.time}</span>
                     <span className="text-sm">{row.train.destination}</span>
-                  </p>
+                  </a>
                   <p className="mb-1 font-mono text-[11px] text-muted">{row.train.type}</p>
                   <Bar value={row.problemRate} red={red} />
                 </div>

@@ -87,7 +87,13 @@ function Row({ departure, minTrips }: { departure: Departure; minTrips: number }
       <td className="hidden py-4 font-mono text-xs sm:table-cell">{departure.type ?? '?'}</td>
       <td className="py-4 pr-3 font-bold [overflow-wrap:anywhere]">
         <span className="block font-mono text-[11px] font-normal text-muted sm:hidden">{departure.type ?? '?'}</span>
-        {departure.destination ?? '?'}
+        {departure.history === null ? (
+          (departure.destination ?? '?')
+        ) : (
+          <a href={`/zug/${departure.history.id}`} className="hover:underline">
+            {departure.destination ?? '?'}
+          </a>
+        )}
       </td>
       <td className={`py-4 pr-2 text-sm sm:pr-3 ${shown.red ? 'font-bold text-problem' : ''}`}>{shown.text}</td>
       <td className="py-4 text-right sm:text-left">

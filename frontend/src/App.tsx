@@ -2,11 +2,19 @@ import type { ReactElement } from 'react';
 import { PageShell } from './components/layout/PageShell';
 import { HomePage } from './pages/HomePage';
 import { ImprintPage } from './pages/ImprintPage';
+import { MethodologyPage } from './pages/MethodologyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { TrainPage } from './pages/TrainPage';
 
-const ROUTES: Record<string, { title: string; render: () => ReactElement }> = {
+interface Route {
+  title: string;
+  render: () => ReactElement;
+}
+
+const ROUTES: Record<string, Route> = {
   '/': { title: 'Singoldtakt – Pendeln ab Schwabmünchen', render: () => <HomePage /> },
+  '/methodik': { title: 'Methodik – Singoldtakt', render: () => <MethodologyPage /> },
   '/impressum': { title: 'Impressum – Singoldtakt', render: () => <ImprintPage /> },
   '/datenschutz': { title: 'Datenschutz – Singoldtakt', render: () => <PrivacyPage /> },
 };
@@ -16,9 +24,19 @@ export function normalizePath(path: string): string {
   return trimmed === '' ? '/' : trimmed;
 }
 
-export function App({ path }: { path: string }) {
+/** Feste Seiten und /zug/{id}; der Titel einer Zugseite kommt vom Server und wird nachgezogen, sobald die Daten da sind */
+export function resolve(path: string): Route {
   const normalized = normalizePath(path);
-  const route = ROUTES[normalized] ?? { title: 'Seite nicht gefunden – Singoldtakt', render: () => <NotFoundPage /> };
+  const train = /^\/zug\/(\d+)$/.exec(normalized);
+  if (train !== null) {
+    const id = Number(train[1]);
+    return { title: document.title, render: () => <TrainPage id={id} /> };
+  }
+  return ROUTES[normalized] ?? { title: 'Seite nicht gefunden – Singoldtakt', render: () => <NotFoundPage /> };
+}
+
+export function App({ path }: { path: string }) {
+  const route = resolve(path);
   document.title = route.title;
 
   return <PageShell>{route.render()}</PageShell>;
