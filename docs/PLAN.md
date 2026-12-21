@@ -232,10 +232,10 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - [x] Footer mit Quellen und dem Hinweis „kein Angebot der Bahn, der BRB oder der Stadt“
 
 ### Phase 6: Betrieb
-- [ ] Aufräumregel für `raw_changes` (z. B. älter als 30 Tage löschen)
-- [ ] Seite `/status` oder Abschnitt in der Methodik: letzter Abruf, Lücken im Sammler
-- [ ] Vorschaubild und Metadaten für geteilte Links
-- [ ] Verweis von Singoldstrom auf Singoldtakt und zurück
+- [x] Aufräumregel für `raw_changes` (z. B. älter als 30 Tage löschen)
+- [x] Seite `/status` oder Abschnitt in der Methodik: letzter Abruf, Lücken im Sammler
+- [x] Vorschaubild und Metadaten für geteilte Links
+- [ ] Verweis von Singoldstrom auf Singoldtakt und zurück (Rückverweis am 21.12.2026 auf Wunsch entfernt, offen)
 
 ### Phase 7: Später
 - Anschluss in Augsburg (braucht die Abfahrten in Augsburg Hbf und eine Umsteigeregel)

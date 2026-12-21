@@ -281,3 +281,23 @@ Der Entwurf setzte Uhrzeiten, Prozente und kleine Labels in JetBrains Mono. Im B
 Jetzt stehen sie in der Textschrift Nunito Sans mit tabellarischen Ziffern (`tabular-nums`), sodass Zahlen trotzdem
 bündig untereinanderstehen. Zwei Schriftdateien weniger; das Paket `@fontsource/jetbrains-mono` ist entfernt.
 
+## Rohantworten 30 Tage, im ersten Cronlauf des Tages (Phase 6)
+
+`raw_changes` sind ein Sicherheitsnetz für Fehler im Parser; was die Seiten brauchen, steht in `stops` und `trips`.
+Der erste Cronlauf eines Tages löscht nach dem Neuaufbau der Statistik alle Rohantworten, die älter als
+`app.collector.raw_keep_days` (30) sind. `fetch_log` bleibt ganz erhalten: rund 600 Zeilen am Tag, und die
+Statusseite braucht die Abrufe.
+
+## Statusseite statt Abschnitt in der Methodik (Phase 6)
+
+`/status` zeigt den letzten erfolgreichen Abruf, Abrufe und Fehler je Tag der letzten 14 Tage, Lücken über 15 Minuten
+ohne erfolgreiche Abfahrtstafel (der Cron läuft alle fünf Minuten, zwei Ausfälle in Folge sind also noch keine Lücke)
+und wie weit das Archiv reicht. Vor dem ersten Abruf gibt es keine Lücke, der Sammler lief da noch nicht. Verlinkt aus
+dem Footer, nicht aus der Hauptnavigation.
+
+## Vorschaubild ohne Zahlen (Phase 6)
+
+Geteilte Links zeigen `public/og-image.png` (1200 × 630) mit Name und dem Satz der Seite, ohne Zahlen: Ein statisches
+Bild mit Quoten wäre nach einem Monat falsch. Erzeugt mit `make og-image` (Playwright, Schriften aus `@fontsource`),
+keine Marken der Bahn oder der BRB. Zugseiten nutzen dasselbe Bild, ihr Titel nennt den Zug.
+
