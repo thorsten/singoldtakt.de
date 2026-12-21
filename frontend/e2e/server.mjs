@@ -25,6 +25,7 @@ const API = {
   '/api/board': 'board.json',
   '/api/meta': 'meta.json',
   '/api/trains/388': 'trains-worst.json',
+  '/api/status': 'status.json',
 };
 const fixturesDir = join(here, 'fixtures');
 

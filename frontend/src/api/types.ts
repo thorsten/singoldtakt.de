@@ -104,3 +104,13 @@ export interface MetaResponse {
   build: string | null;
   collector: { lastSuccess: string | null; stale: boolean; staleAfterMinutes: number };
 }
+
+export interface StatusResponse {
+  generatedAt: string;
+  collector: { lastSuccess: string | null; stale: boolean; staleAfterMinutes: number };
+  gapMinutes: number;
+  days: Array<{ date: string; requests: number; ok: number; failed: number }>;
+  gaps: Array<{ from: string; until: string | null; minutes: number }>;
+  archiveUntil: string | null;
+  period: Period;
+}

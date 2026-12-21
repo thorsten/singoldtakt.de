@@ -5,6 +5,7 @@ import { ImprintPage } from './pages/ImprintPage';
 import { MethodologyPage } from './pages/MethodologyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { StatusPage } from './pages/StatusPage';
 import { TrainPage } from './pages/TrainPage';
 
 interface Route {
@@ -17,6 +18,7 @@ const ROUTES: Record<string, Route> = {
   '/methodik': { title: 'Methodik – Singoldtakt', render: () => <MethodologyPage /> },
   '/impressum': { title: 'Impressum – Singoldtakt', render: () => <ImprintPage /> },
   '/datenschutz': { title: 'Datenschutz – Singoldtakt', render: () => <PrivacyPage /> },
+  '/status': { title: 'Status – Singoldtakt', render: () => <StatusPage /> },
 };
 
 export function normalizePath(path: string): string {

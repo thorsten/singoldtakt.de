@@ -30,6 +30,11 @@ export function Footer() {
         <nav aria-label="Rechtliches" className="pb-10">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
+              <a className={LINK} href="/status">
+                Status
+              </a>
+            </li>
+            <li>
               <a className={LINK} href="/impressum">
                 Impressum
               </a>

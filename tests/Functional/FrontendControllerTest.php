@@ -22,6 +22,7 @@ final class FrontendControllerTest extends WebTestCase
         yield 'imprint' => ['/impressum', 'Impressum – Singoldtakt'];
         yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldtakt'];
         yield 'methodology' => ['/methodik', 'Methodik – Singoldtakt'];
+        yield 'status' => ['/status', 'Status – Singoldtakt'];
     }
 
     #[DataProvider('pages')]
@@ -97,6 +98,7 @@ final class FrontendControllerTest extends WebTestCase
                 'http://localhost/datenschutz',
                 'http://localhost/impressum',
                 'http://localhost/methodik',
+                'http://localhost/status',
                 'http://localhost/zug/' . (string) $id,
             ],
             $locations,

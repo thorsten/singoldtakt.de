@@ -1,0 +1,101 @@
+{
+    "generatedAt": "2026-12-21T18:13:00+00:00",
+    "collector": {
+        "lastSuccess": "2026-12-21T18:13:00+00:00",
+        "stale": false,
+        "staleAfterMinutes": 30
+    },
+    "gapMinutes": 15,
+    "days": [
+        {
+            "date": "2026-12-21",
+            "requests": 2,
+            "ok": 2,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-20",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-19",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-18",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-17",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-16",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-15",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-14",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-13",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-12",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-11",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-10",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-09",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        },
+        {
+            "date": "2026-12-08",
+            "requests": 0,
+            "ok": 0,
+            "failed": 0
+        }
+    ],
+    "gaps": [],
+    "archiveUntil": "2026-11-30",
+    "period": {
+        "from": "2025-11-03",
+        "until": "2026-11-30"
+    }
+}

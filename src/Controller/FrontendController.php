@@ -44,6 +44,10 @@ final class FrontendController extends AbstractController
             'title' => 'Datenschutz – Singoldtakt',
             'description' => 'Datenschutzerklärung von Singoldtakt: keine Cookies, kein Tracking.',
         ],
+        'status' => [
+            'title' => 'Status – Singoldtakt',
+            'description' => 'Zustand der Daten von Singoldtakt: letzter Abruf, Abrufe je Tag, Lücken im Sammler und Reichweite des Archivs.',
+        ],
         'methodology' => [
             'title' => 'Methodik – Singoldtakt',
             'description' => 'Wie Singoldtakt Verspätungen und Ausfälle ab Schwabmünchen zählt, woher die Daten kommen und wo sie Lücken haben.',
@@ -54,6 +58,7 @@ final class FrontendController extends AbstractController
     #[Route('/impressum', name: 'imprint', methods: ['GET'])]
     #[Route('/datenschutz', name: 'privacy', methods: ['GET'])]
     #[Route('/methodik', name: 'methodology', methods: ['GET'])]
+    #[Route('/status', name: 'status', methods: ['GET'])]
     public function page(Request $request): Response
     {
         $name = (string) $request->attributes->get('_route');
