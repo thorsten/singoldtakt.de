@@ -182,7 +182,7 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
       Mago, PHPUnit, Vite, Hooks, commitlint, CI- und Deploy-Workflow), alles Fachliche entfernen
 - [x] `CLAUDE.md` nach dem Vorbild von Singoldstrom, mit den Scopes dieses Projekts
 - [x] `make check` läuft grün auf dem leeren Gerüst (in der Sandbox mit SQLite statt MariaDB, siehe `docs/DECISIONS.md`)
-- [ ] Platzhalterseite live auf `singoldtakt.de`, Deployment aus der Action
+- [x] Platzhalterseite live auf `singoldtakt.de`, Deployment aus der Action
 
 ### Phase 1: Sammler (so früh wie möglich live)
 - [x] ~~`TimetableParser` aus `starter/` übernehmen~~ Parser für OpenBoards (`BoardParser`), mit echten JSON-Antworten als Fixtures testen
