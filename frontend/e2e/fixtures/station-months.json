@@ -1,0 +1,133 @@
+{
+    "period": {
+        "from": "2025-11-03",
+        "until": "2026-11-30"
+    },
+    "total": {
+        "trips": 29564,
+        "problems": 4551,
+        "canceled": 294,
+        "problemRate": 15.4,
+        "cancelRate": 1,
+        "avgDelay": 2.9
+    },
+    "rows": [
+        {
+            "month": "2025-11",
+            "trips": 2198,
+            "problems": 473,
+            "canceled": 16,
+            "problemRate": 21.5,
+            "cancelRate": 0.7,
+            "avgDelay": 3.7
+        },
+        {
+            "month": "2025-12",
+            "trips": 2336,
+            "problems": 372,
+            "canceled": 11,
+            "problemRate": 15.9,
+            "cancelRate": 0.5,
+            "avgDelay": 2.8
+        },
+        {
+            "month": "2026-01",
+            "trips": 2362,
+            "problems": 492,
+            "canceled": 26,
+            "problemRate": 20.8,
+            "cancelRate": 1.1,
+            "avgDelay": 3.8
+        },
+        {
+            "month": "2026-02",
+            "trips": 2171,
+            "problems": 360,
+            "canceled": 21,
+            "problemRate": 16.6,
+            "cancelRate": 1,
+            "avgDelay": 2.9
+        },
+        {
+            "month": "2026-03",
+            "trips": 2336,
+            "problems": 438,
+            "canceled": 36,
+            "problemRate": 18.8,
+            "cancelRate": 1.5,
+            "avgDelay": 3.3
+        },
+        {
+            "month": "2026-04",
+            "trips": 2177,
+            "problems": 260,
+            "canceled": 17,
+            "problemRate": 11.9,
+            "cancelRate": 0.8,
+            "avgDelay": 2.4
+        },
+        {
+            "month": "2026-05",
+            "trips": 2189,
+            "problems": 307,
+            "canceled": 36,
+            "problemRate": 14,
+            "cancelRate": 1.6,
+            "avgDelay": 3
+        },
+        {
+            "month": "2026-06",
+            "trips": 2234,
+            "problems": 257,
+            "canceled": 15,
+            "problemRate": 11.5,
+            "cancelRate": 0.7,
+            "avgDelay": 2.8
+        },
+        {
+            "month": "2026-07",
+            "trips": 2307,
+            "problems": 389,
+            "canceled": 20,
+            "problemRate": 16.9,
+            "cancelRate": 0.9,
+            "avgDelay": 3.2
+        },
+        {
+            "month": "2026-08",
+            "trips": 2308,
+            "problems": 262,
+            "canceled": 14,
+            "problemRate": 11.4,
+            "cancelRate": 0.6,
+            "avgDelay": 2.4
+        },
+        {
+            "month": "2026-09",
+            "trips": 2316,
+            "problems": 395,
+            "canceled": 50,
+            "problemRate": 17.1,
+            "cancelRate": 2.2,
+            "avgDelay": 3.1
+        },
+        {
+            "month": "2026-10",
+            "trips": 2365,
+            "problems": 299,
+            "canceled": 19,
+            "problemRate": 12.6,
+            "cancelRate": 0.8,
+            "avgDelay": 2.7
+        },
+        {
+            "month": "2026-11",
+            "trips": 2265,
+            "problems": 247,
+            "canceled": 13,
+            "problemRate": 10.9,
+            "cancelRate": 0.6,
+            "avgDelay": 2.2
+        }
+    ]
+}

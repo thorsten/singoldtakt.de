@@ -1,0 +1,182 @@
+{
+    "period": {
+        "from": "2025-11-03",
+        "until": "2026-11-30"
+    },
+    "minTrips": 50,
+    "current": "evening",
+    "periods": {
+        "morning": {
+            "from": 5,
+            "until": 10,
+            "train": {
+                "train": {
+                    "id": 388,
+                    "time": "07:00",
+                    "type": "RE",
+                    "destination": "Augsburg Hbf",
+                    "direction": "augsburg",
+                    "lastSeen": "2026-11-30T06:00:00+00:00"
+                },
+                "trips": 385,
+                "problems": 236,
+                "canceled": 5,
+                "problemRate": 61.3,
+                "cancelRate": 1.3,
+                "avgDelay": 9.3
+            },
+            "worstWeekday": {
+                "weekday": 3,
+                "trips": 54,
+                "problems": 43,
+                "canceled": 1,
+                "problemRate": 79.6,
+                "cancelRate": 1.9,
+                "avgDelay": 11.6
+            }
+        },
+        "midday": {
+            "from": 10,
+            "until": 16,
+            "hours": [
+                {
+                    "hour": 10,
+                    "trips": 1445,
+                    "problems": 171,
+                    "canceled": 19,
+                    "problemRate": 11.8,
+                    "cancelRate": 1.3,
+                    "avgDelay": 2.3
+                },
+                {
+                    "hour": 11,
+                    "trips": 1450,
+                    "problems": 164,
+                    "canceled": 10,
+                    "problemRate": 11.3,
+                    "cancelRate": 0.7,
+                    "avgDelay": 2.3
+                },
+                {
+                    "hour": 12,
+                    "trips": 1181,
+                    "problems": 62,
+                    "canceled": 10,
+                    "problemRate": 5.2,
+                    "cancelRate": 0.8,
+                    "avgDelay": 1.3
+                },
+                {
+                    "hour": 13,
+                    "trips": 1714,
+                    "problems": 235,
+                    "canceled": 30,
+                    "problemRate": 13.7,
+                    "cancelRate": 1.8,
+                    "avgDelay": 2.3
+                },
+                {
+                    "hour": 14,
+                    "trips": 1178,
+                    "problems": 65,
+                    "canceled": 5,
+                    "problemRate": 5.5,
+                    "cancelRate": 0.4,
+                    "avgDelay": 1.7
+                },
+                {
+                    "hour": 15,
+                    "trips": 1446,
+                    "problems": 213,
+                    "canceled": 9,
+                    "problemRate": 14.7,
+                    "cancelRate": 0.6,
+                    "avgDelay": 3
+                }
+            ],
+            "bestHour": {
+                "hour": 12,
+                "trips": 1181,
+                "problems": 62,
+                "canceled": 10,
+                "problemRate": 5.2,
+                "cancelRate": 0.8,
+                "avgDelay": 1.3
+            }
+        },
+        "evening": {
+            "from": 16,
+            "until": 22,
+            "train": {
+                "train": {
+                    "id": 454,
+                    "time": "21:04",
+                    "type": "RE",
+                    "destination": "Augsburg Hbf",
+                    "direction": "augsburg",
+                    "lastSeen": "2026-11-30T20:04:00+00:00"
+                },
+                "trips": 388,
+                "problems": 194,
+                "canceled": 6,
+                "problemRate": 50,
+                "cancelRate": 1.5,
+                "avgDelay": 8.5
+            },
+            "alternative": {
+                "train": {
+                    "id": 451,
+                    "time": "20:48",
+                    "type": "BRB",
+                    "destination": "Augsburg Hbf",
+                    "direction": "augsburg",
+                    "lastSeen": "2026-11-29T19:48:00+00:00"
+                },
+                "trips": 389,
+                "problems": 38,
+                "canceled": 2,
+                "problemRate": 9.8,
+                "cancelRate": 0.5,
+                "avgDelay": 2.2
+            }
+        },
+        "night": {
+            "from": 22,
+            "until": 5,
+            "trains": [
+                {
+                    "train": {
+                        "id": 460,
+                        "time": "23:04",
+                        "type": "RE",
+                        "destination": "Augsburg Hbf",
+                        "direction": "augsburg",
+                        "lastSeen": "2026-11-30T22:04:00+00:00"
+                    },
+                    "trips": 382,
+                    "problems": 206,
+                    "canceled": 3,
+                    "problemRate": 53.9,
+                    "cancelRate": 0.8,
+                    "avgDelay": 8.6
+                },
+                {
+                    "train": {
+                        "id": 461,
+                        "time": "23:53",
+                        "type": "RE",
+                        "destination": "Memmingen",
+                        "direction": "sued",
+                        "lastSeen": "2026-11-30T22:53:00+00:00"
+                    },
+                    "trips": 383,
+                    "problems": 184,
+                    "canceled": 3,
+                    "problemRate": 48,
+                    "cancelRate": 0.8,
+                    "avgDelay": 8.9
+                }
+            ]
+        }
+    }
+}

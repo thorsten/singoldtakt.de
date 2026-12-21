@@ -1,0 +1,102 @@
+{
+    "period": {
+        "from": "2025-11-03",
+        "until": "2026-11-30"
+    },
+    "directions": {
+        "augsburg": [
+            {
+                "type": "BRB",
+                "trips": 8483,
+                "problems": 804,
+                "canceled": 69,
+                "problemRate": 9.5,
+                "cancelRate": 0.8,
+                "avgDelay": 2
+            },
+            {
+                "type": "Bus",
+                "trips": 33,
+                "problems": 0,
+                "canceled": 0,
+                "problemRate": 0,
+                "cancelRate": 0,
+                "avgDelay": 0
+            },
+            {
+                "type": "DZ",
+                "trips": 1,
+                "problems": 0,
+                "canceled": 0,
+                "problemRate": 0,
+                "cancelRate": 0,
+                "avgDelay": 4
+            },
+            {
+                "type": "RB",
+                "trips": 9,
+                "problems": 2,
+                "canceled": 0,
+                "problemRate": 22.2,
+                "cancelRate": 0,
+                "avgDelay": 7.7
+            },
+            {
+                "type": "RE",
+                "trips": 6444,
+                "problems": 1928,
+                "canceled": 66,
+                "problemRate": 29.9,
+                "cancelRate": 1,
+                "avgDelay": 4.9
+            }
+        ],
+        "sued": [
+            {
+                "type": "BRB",
+                "trips": 7025,
+                "problems": 730,
+                "canceled": 51,
+                "problemRate": 10.4,
+                "cancelRate": 0.7,
+                "avgDelay": 2.3
+            },
+            {
+                "type": "Bus",
+                "trips": 49,
+                "problems": 1,
+                "canceled": 0,
+                "problemRate": 2,
+                "cancelRate": 0,
+                "avgDelay": 1.2
+            },
+            {
+                "type": "DZ",
+                "trips": 1,
+                "problems": 1,
+                "canceled": 0,
+                "problemRate": 100,
+                "cancelRate": 0,
+                "avgDelay": 38
+            },
+            {
+                "type": "RB",
+                "trips": 1,
+                "problems": 1,
+                "canceled": 0,
+                "problemRate": 100,
+                "cancelRate": 0,
+                "avgDelay": 64
+            },
+            {
+                "type": "RE",
+                "trips": 7518,
+                "problems": 1084,
+                "canceled": 108,
+                "problemRate": 14.4,
+                "cancelRate": 1.4,
+                "avgDelay": 3
+            }
+        ]
+    }
+}

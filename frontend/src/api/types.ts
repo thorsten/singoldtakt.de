@@ -1,0 +1,106 @@
+/** Antworten der JSON-API (src/Controller/Api). Quoten in Prozent mit einer Nachkommastelle, null ohne Fahrten. */
+
+export type Direction = 'augsburg' | 'sued';
+export type PeriodName = 'morning' | 'midday' | 'evening' | 'night';
+
+export interface Period {
+  from: string | null;
+  until: string | null;
+}
+
+export interface Counts {
+  trips: number;
+  problems: number;
+  canceled: number;
+  problemRate: number | null;
+  cancelRate: number | null;
+  avgDelay: number | null;
+}
+
+export interface TrainInfo {
+  id: number;
+  time: string;
+  type: string;
+  destination: string | null;
+  direction: Direction;
+  lastSeen: string;
+}
+
+export interface RankedTrain extends Counts {
+  train: TrainInfo;
+}
+
+export interface RankingResponse {
+  period: Period;
+  minTrips: number;
+  trains: RankedTrain[];
+}
+
+export interface CompareResponse {
+  period: Period;
+  directions: Record<Direction, Array<Counts & { type: string }>>;
+}
+
+export interface StationResponse<K extends 'month' | 'hour'> {
+  period: Period;
+  total: Counts;
+  rows: Array<Counts & Record<K, K extends 'hour' ? number : string>>;
+}
+
+export interface TrainResponse {
+  period: Period;
+  train: TrainInfo & { numbers: string[] };
+  total: Counts;
+  weekdays: Array<Counts & { weekday: number }>;
+  months: Array<Counts & { month: string }>;
+  recent: Array<{
+    date: string;
+    planned: string;
+    delayMin: number;
+    canceled: boolean;
+    problem: boolean;
+    parts: number;
+    source: 'live' | 'archive';
+  }>;
+}
+
+export interface Departure {
+  time: string;
+  planned: string;
+  expected: string | null;
+  delayMin: number | null;
+  timeType: string | null;
+  canceled: boolean;
+  platform: string | null;
+  platformChanged: string | null;
+  type: string | null;
+  number: string | null;
+  line: string | null;
+  destination: string | null;
+  direction: Direction;
+  history: (Counts & TrainInfo) | null;
+}
+
+export interface BoardResponse {
+  generatedAt: string;
+  minTrips: number;
+  departures: Departure[];
+}
+
+export interface HeroResponse {
+  period: Period;
+  minTrips: number;
+  current: PeriodName;
+  periods: {
+    morning: { from: number; until: number; train: RankedTrain | null; worstWeekday: (Counts & { weekday: number }) | null };
+    midday: { from: number; until: number; hours: Array<Counts & { hour: number }>; bestHour: (Counts & { hour: number }) | null };
+    evening: { from: number; until: number; train: RankedTrain | null; alternative: RankedTrain | null };
+    night: { from: number; until: number; trains: RankedTrain[] };
+  };
+}
+
+export interface MetaResponse {
+  name: string;
+  build: string | null;
+  collector: { lastSuccess: string | null; stale: boolean; staleAfterMinutes: number };
+}
