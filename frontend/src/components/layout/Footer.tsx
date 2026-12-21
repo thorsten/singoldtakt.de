@@ -20,11 +20,8 @@ export function Footer() {
             (Deutsche Bahn, CC BY 4.0).
           </p>
           <p>
-            <strong className="text-text">Wer das macht.</strong> Ein privates Projekt aus Schwabmünchen, Schwester von{' '}
-            <a className={LINK} href="https://singoldstrom.de">
-              Singoldstrom
-            </a>
-            . Kein Angebot der Bahn, der BRB oder der Stadt.
+            <strong className="text-text">Wer das macht.</strong> Ein privates Projekt aus Schwabmünchen. Kein Angebot der
+            Bahn, der BRB oder der Stadt.
           </p>
         </div>
         <nav aria-label="Rechtliches" className="pb-10">
