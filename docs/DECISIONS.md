@@ -321,3 +321,21 @@ Vorschlag für die Zählung, vor dem Bau an echten Daten zu prüfen:
 
 `app:timetable:fetch-samples` kann dafür Zugarten (`--types`) und Zwischenhalte (`--via`) mitgeben.
 
+## Augsburg Hbf: erste echte Antworten (Phase 7)
+
+Abgefragt am 21.12.2026 um 22:51 Uhr, Augsburg und Schwabmünchen in derselben Minute:
+
+- Augsburg Hbf ist `8000013`.
+- Dieselbe Fahrt hat in beiden Bahnhöfen dieselbe `journeyId` (RE 57519, BRB 62797, RE 3292, RE 3295). Die `dfid`
+  fehlt bei den meisten Zügen und wird nicht gebraucht.
+- Die Züge Richtung München fahren als `ARV` (Arverio) mit den Linien RE9 (Ulm – München), RE80, RE89 und RB87; Ziel
+  oder Herkunft ist „München Hbf“. Die Zwischenhalte stehen in `transport.via`, für die Richtung reichen Ziel und
+  Herkunft.
+- OpenBoards führt Nachtzüge (EN 50237, EN 40237) als `INTER_REGIONAL_TRAIN`. Der Sammler fragt deshalb nur
+  `REGIONAL_TRAIN` und `CITY_TRAIN` ab.
+- Spätabends kamen 16 Nahverkehrsabfahrten in zwei Stunden. Zur Hauptverkehrszeit würde ein Fenster von sechs Stunden
+  die Grenze von 50 Zügen reißen; Augsburg wird deshalb in zwei Fenstern abgefragt (120 bis 30 Minuten zurück, 30 zurück
+  bis 60 voraus). Damit sind es sechs Anfragen je Lauf statt zwei, rund 1.700 am Tag.
+- Rohantworten von Augsburg werden nicht gespeichert (rund 50 KB je Antwort). `fetch_log` führt sie als
+  `/departures@8000013`; die Warnung bei veraltetem Sammler schaut weiter nur auf Schwabmünchen.
+
