@@ -13,6 +13,8 @@ parameters:
     app.collector.hours_ahead: 3
     # Rohantworten mitspeichern (Sicherheitsnetz, Aufräumregel in Phase 6)
     app.collector.keep_raw: true
+    # Rohantworten älter als so viele Tage löscht der erste Cronlauf des Tages
+    app.collector.raw_keep_days: 30
     # Warnmail, wenn der letzte erfolgreiche Abruf älter ist
     app.collector.stale_after_minutes: 30
     # Auswertung: Quote eines Zugs erst ab so vielen Fahrten zeigen (Rangliste, Abfahrtstafel)
@@ -22,6 +24,9 @@ parameters:
     # Abfahrtstafel: so viele Stunden voraus, höchstens so viele Einträge
     app.board.hours_ahead: 3
     app.board.limit: 12
+    # Statusseite: so viele Tage zurück, und ab so vielen Minuten ohne erfolgreichen Abruf zählt es als Lücke
+    app.status.days: 14
+    app.status.gap_minutes: 15
 
 when@test:
     parameters:

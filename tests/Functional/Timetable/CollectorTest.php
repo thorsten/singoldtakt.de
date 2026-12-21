@@ -135,6 +135,47 @@ final class CollectorTest extends WebTestCase
         static::assertEmailCount(0);
     }
 
+    public function testFirstRunOfTheDayDeletesOldRawAnswers(): void
+    {
+        $entityManager = $this->entityManager();
+        $utc = new \DateTimeZone('UTC');
+        // 30 days are kept: 21.11.2026, 06:05 is the limit
+        $entityManager->persist(
+            new RawChange(
+                new \DateTimeImmutable('2026-11-21 06:04', $utc),
+                '8005444',
+                '/departures',
+                (string) gzcompress('alt'),
+            ),
+        );
+        $entityManager->persist(
+            new RawChange(
+                new \DateTimeImmutable('2026-11-21 06:06', $utc),
+                '8005444',
+                '/departures',
+                (string) gzcompress('neu'),
+            ),
+        );
+        $entityManager->flush();
+
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+        $first = json_decode((string) $this->client->getResponse()->getContent(), true);
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+        $second = json_decode((string) $this->client->getResponse()->getContent(), true);
+
+        static::assertSame(1, $first['stats']['pruned']);
+        static::assertNull($second['stats']);
+        $entityManager->clear();
+        $bodies = array_map(
+            static fn(RawChange $raw): string => $raw->body(),
+            $entityManager->getRepository(RawChange::class)->findAll(),
+        );
+        static::assertContains('neu', $bodies);
+        static::assertNotContains('alt', $bodies);
+        // The kept answer and four new ones: two runs with two boards each
+        static::assertCount(5, $bodies);
+    }
+
     public function testRunningTwiceKeepsOneRowPerStop(): void
     {
         $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
