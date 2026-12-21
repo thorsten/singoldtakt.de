@@ -301,3 +301,23 @@ Geteilte Links zeigen `public/og-image.png` (1200 × 630) mit Name und dem Satz 
 Bild mit Quoten wäre nach einem Monat falsch. Erzeugt mit `make og-image` (Playwright, Schriften aus `@fontsource`),
 keine Marken der Bahn oder der BRB. Zugseiten nutzen dasselbe Bild, ihr Titel nennt den Zug.
 
+## Anschluss in Augsburg: Regeln (Phase 7)
+
+Festgelegt am 21.12.2026: Es zählen nur Anschlüsse nach München (Hinweg) und aus München (Rückweg), nur Nahverkehr
+(OpenBoards `REGIONAL_TRAIN`, `INTER_REGIONAL_TRAIN`, `CITY_TRAIN`), und ein Umstieg braucht mindestens 5 Minuten.
+
+Vorschlag für die Zählung, vor dem Bau an echten Daten zu prüfen:
+
+- **Hinweg:** Zug ab Schwabmünchen nach Augsburg. Geplanter Anschluss ist der erste Nahverkehrszug ab Augsburg Hbf
+  Richtung München, der planmäßig mindestens 5 Minuten nach der planmäßigen Ankunft fährt. Erreicht, wenn er nicht
+  ausfällt und mindestens 5 Minuten nach der tatsächlichen Ankunft tatsächlich abfährt. Sonst zählt der nächste
+  erreichbare Zug; die Wartezeit ist dessen tatsächliche Abfahrt minus die geplante Abfahrt des verpassten.
+- **Rückweg:** Nahverkehrszug aus München, Ankunft Augsburg Hbf. Geplanter Anschluss ist der erste Zug ab Augsburg,
+  der in Schwabmünchen hält, mit derselben Regel.
+- „Richtung München“ heißt: Ziel München oder München Hbf unter den Zwischenhalten; „aus München“ entsprechend die
+  Herkunft. Die eigenen Züge werden in Augsburg über ihre Fahrt wiedererkannt (`journeyId`, sonst `dfid`).
+- Gespeichert wird in `stops` mit der Bahnhofsnummer von Augsburg; die ID bekommt die Nummer vorangestellt, weil
+  dieselbe Fahrt in beiden Bahnhöfen hält und sonst in einer Zeile landen würde.
+
+`app:timetable:fetch-samples` kann dafür Zugarten (`--types`) und Zwischenhalte (`--via`) mitgeben.
+

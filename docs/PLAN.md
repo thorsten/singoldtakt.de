@@ -238,7 +238,15 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - [ ] Verweis von Singoldstrom auf Singoldtakt und zurück (Rückverweis am 21.12.2026 auf Wunsch entfernt, offen)
 
 ### Phase 7: Später
-- Anschluss in Augsburg (braucht die Abfahrten in Augsburg Hbf und eine Umsteigeregel)
+- Anschluss in Augsburg (braucht die Abfahrten in Augsburg Hbf und eine Umsteigeregel), begonnen am 21.12.2026:
+  - [x] Regeln festgelegt: nur Anschlüsse nach und aus München, nur Nahverkehr, mindestens 5 Minuten Umstieg,
+        Hin- und Rückweg (`docs/DECISIONS.md`)
+  - [ ] Echte Antworten für Augsburg Hbf: Bahnhofsnummer, `journeyId` und `dfid` gegen Schwabmünchen, Zahl der
+        Nahverkehrszüge je Stunde, Ziele und Zwischenhalte Richtung München
+  - [ ] Zweiter Sammler für Augsburg Hbf (Abfahrten Richtung München, Ankünfte aus München, die eigenen Züge)
+  - [ ] Auswertung: geplanter Anschluss, erreicht oder nicht, Wartezeit bis zum nächsten Zug
+  - [ ] Rückblick aus dem Archiv für Augsburg Hbf (optional, gleiche Fahrt über `train_line_ride_id`)
+  - [ ] API und Seite
 - Weitere Bahnhöfe als Konfiguration, nach dem Muster „Singoldstrom für jeden Ort“
 - Benachrichtigung für den eigenen Zug
 - Kachel für die Startseite von Singoldstrom
