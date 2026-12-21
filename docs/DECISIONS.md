@@ -34,7 +34,7 @@ schützt Migration und Import. Getrennte Werte begrenzen den Schaden, falls die 
 
 Der Plan sieht beide Seiten in Phase 5 vor. Weil die Platzhalterseite schon in Phase 0 öffentlich erreichbar ist,
 braucht sie ein Impressum (§ 5 DDG) und eine Datenschutzerklärung. Übernommen aus Singoldstrom und angepasst.
-Offen: Die Kontaktadresse ist vorerst die von Singoldstrom, bis es ein Postfach für `singoldtakt.de` gibt.
+Kontaktadresse: `thorsten@singoldtakt.de`.
 
 ## Prüfen ohne Docker (Sandbox)
 
