@@ -14,6 +14,9 @@ final class Trip
 {
     public int $parts = 1;
 
+    /** @var list<string> train numbers of all parts */
+    public array $numbers = [];
+
     public function __construct(
         public readonly DateTimeImmutable $planned,
         public readonly ?string $trainType,
@@ -25,7 +28,7 @@ final class Trip
 
     public static function fromStop(HistoricStop $stop): self
     {
-        return new self(
+        $trip = new self(
             $stop->planned,
             $stop->trainType,
             $stop->destination,
@@ -33,6 +36,9 @@ final class Trip
             $stop->canceled,
             HistoricStop::LIVE === $stop->source,
         );
+        $trip->addNumber($stop->trainNumber);
+
+        return $trip;
     }
 
     public function add(HistoricStop $stop): void
@@ -41,6 +47,14 @@ final class Trip
         $this->delayMin = max($this->delayMin, $stop->delayMin);
         $this->canceled = $this->canceled && $stop->canceled;
         $this->live = $this->live || HistoricStop::LIVE === $stop->source;
+        $this->addNumber($stop->trainNumber);
+    }
+
+    private function addNumber(?string $number): void
+    {
+        if (null !== $number && !in_array($number, $this->numbers, true)) {
+            $this->numbers[] = $number;
+        }
     }
 
     /**

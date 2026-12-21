@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Archive;
 
+use DateTimeImmutable;
+
 /**
  * Outcome of one archive import. Success means at least one row was written.
  */
@@ -15,7 +17,19 @@ final class ImportResult
         public int $updated = 0,
         public readonly int $skipped = 0,
         public ?string $message = null,
+        /** Earliest and latest planned time of the written rows (UTC) */
+        public ?DateTimeImmutable $firstPlanned = null,
+        public ?DateTimeImmutable $lastPlanned = null,
     ) {}
+
+    public function cover(?DateTimeImmutable $planned): void
+    {
+        if (null === $planned) {
+            return;
+        }
+        $this->firstPlanned = null === $this->firstPlanned ? $planned : min($this->firstPlanned, $planned);
+        $this->lastPlanned = null === $this->lastPlanned ? $planned : max($this->lastPlanned, $planned);
+    }
 
     public static function failed(string $message): self
     {

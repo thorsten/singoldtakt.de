@@ -4,19 +4,20 @@ declare(strict_types=1);
 
 namespace App\Controller\Internal;
 
-use App\Archive\ArchiveImporter;
+use App\Archive\ArchiveImportRun;
 use JsonException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Receives one month of the archive from the GitHub Actions workflow import-archive.yml (bearer IMPORT_TOKEN).
+ * Receives one month of the archive from the GitHub Actions workflow import-archive.yml (bearer IMPORT_TOKEN) and
+ * rebuilds trips and statistics of the days it covers.
  */
 final readonly class ArchiveImportController
 {
     public function __construct(
-        private ArchiveImporter $importer,
+        private ArchiveImportRun $import,
     ) {}
 
     #[Route('/api/internal/import/archive', name: 'internal_import_archive', methods: ['POST'])]
@@ -31,8 +32,8 @@ final readonly class ArchiveImportController
             return new JsonResponse(['status' => 'failed', 'message' => 'Body must be a JSON object.'], 400);
         }
 
-        $result = $this->importer->import($payload);
+        ['result' => $result, 'trips' => $trips] = $this->import->run($payload);
 
-        return new JsonResponse($result->toArray(), $result->isSuccess() ? 200 : 422);
+        return new JsonResponse($result->toArray() + ['trips' => $trips], $result->isSuccess() ? 200 : 422);
     }
 }

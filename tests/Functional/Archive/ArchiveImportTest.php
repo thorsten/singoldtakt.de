@@ -76,7 +76,15 @@ final class ArchiveImportTest extends WebTestCase
 
         static::assertResponseIsSuccessful();
         static::assertSame(
-            ['status' => 'ok', 'month' => 'mixed', 'inserted' => 9, 'updated' => 0, 'skipped' => 0, 'message' => null],
+            [
+                'status' => 'ok',
+                'month' => 'mixed',
+                'inserted' => 9,
+                'updated' => 0,
+                'skipped' => 0,
+                'message' => null,
+                'trips' => 8,
+            ],
             $answer,
         );
 

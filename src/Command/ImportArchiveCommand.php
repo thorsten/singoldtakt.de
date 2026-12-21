@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Archive\ArchiveImporter;
+use App\Archive\ArchiveImportRun;
 use JsonException;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -18,7 +18,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final readonly class ImportArchiveCommand
 {
     public function __construct(
-        private ArchiveImporter $importer,
+        private ArchiveImportRun $import,
     ) {}
 
     /**
@@ -32,7 +32,7 @@ final readonly class ImportArchiveCommand
         $rows = [];
         $failed = false;
         foreach ($files as $file) {
-            $result = $this->importer->import(self::read($file));
+            ['result' => $result, 'trips' => $trips] = $this->import->run(self::read($file));
             $failed = $failed || !$result->isSuccess();
             $rows[] = [
                 basename($file),
@@ -40,10 +40,11 @@ final readonly class ImportArchiveCommand
                 $result->inserted,
                 $result->updated,
                 $result->skipped,
+                $trips,
                 $result->message ?? '',
             ];
         }
-        $io->table(['Datei', 'Monat', 'Neu', 'Aktualisiert', 'Übersprungen', 'Hinweis'], $rows);
+        $io->table(['Datei', 'Monat', 'Neu', 'Aktualisiert', 'Übersprungen', 'Fahrten', 'Hinweis'], $rows);
 
         return $failed ? Command::FAILURE : Command::SUCCESS;
     }

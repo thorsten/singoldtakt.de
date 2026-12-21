@@ -68,6 +68,7 @@ final readonly class ArchiveImporter
                     $this->entityManager->persist($stop);
                 }
                 $this->mapper->apply($stop, $row, $now);
+                $result->cover($stop->depPlanned ?? $stop->arrPlanned);
             }
             $this->entityManager->flush();
             $this->entityManager->clear();
