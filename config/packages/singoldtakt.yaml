@@ -15,3 +15,15 @@ parameters:
     app.collector.keep_raw: true
     # Warnmail, wenn der letzte erfolgreiche Abruf älter ist
     app.collector.stale_after_minutes: 30
+    # Auswertung: Quote eines Zugs erst ab so vielen Fahrten zeigen (Rangliste, Abfahrtstafel)
+    app.stats.min_trips: 50
+    # Rangliste nur mit Zügen, die in so vielen Tagen zuletzt gefahren sind (alte Fahrpläne fallen heraus)
+    app.stats.active_days: 60
+    # Abfahrtstafel: so viele Stunden voraus, höchstens so viele Einträge
+    app.board.hours_ahead: 3
+    app.board.limit: 12
+
+when@test:
+    parameters:
+        # Die Fixtures haben je Zug nur eine Fahrt
+        app.stats.min_trips: 1

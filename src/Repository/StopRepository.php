@@ -59,4 +59,28 @@ final class StopRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Departures that have not left yet: planned before until, actual (or planned) time not before now. Trains that
+     * left late a moment ago still count while their actual time lies ahead; at most two hours back.
+     *
+     * @return list<Stop>
+     */
+    public function upcomingDepartures(string $eva, DateTimeImmutable $now, DateTimeImmutable $until, int $limit): array
+    {
+        /** @var list<Stop> */
+        return $this
+            ->createQueryBuilder('s')
+            ->where('s.eva = :eva')
+            ->andWhere('s.depPlanned >= :earliest AND s.depPlanned < :until')
+            ->andWhere('COALESCE(s.depChanged, s.depPlanned) >= :now')
+            ->setParameter('eva', $eva)
+            ->setParameter('earliest', $now->modify('-2 hours'), 'datetime_immutable')
+            ->setParameter('until', $until, 'datetime_immutable')
+            ->setParameter('now', $now, 'datetime_immutable')
+            ->orderBy('s.depPlanned')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 }
