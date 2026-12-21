@@ -172,10 +172,10 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
 ## 8. Phasen
 
 ### Phase 0: Gerüst
-- [ ] Repository anlegen, Gerüst aus Singoldstrom übernehmen (Symfony, Docker Compose, Makefile,
+- [x] Repository anlegen, Gerüst aus Singoldstrom übernehmen (Symfony, Docker Compose, Makefile,
       Mago, PHPUnit, Vite, Hooks, commitlint, CI- und Deploy-Workflow), alles Fachliche entfernen
-- [ ] `CLAUDE.md` nach dem Vorbild von Singoldstrom, mit den Scopes dieses Projekts
-- [ ] `make check` läuft grün auf dem leeren Gerüst
+- [x] `CLAUDE.md` nach dem Vorbild von Singoldstrom, mit den Scopes dieses Projekts
+- [x] `make check` läuft grün auf dem leeren Gerüst (in der Sandbox mit SQLite statt MariaDB, siehe `docs/DECISIONS.md`)
 - [ ] Platzhalterseite live auf `singoldtakt.de`, Deployment aus der Action
 
 ### Phase 1: Sammler (so früh wie möglich live)
