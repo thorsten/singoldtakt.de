@@ -88,6 +88,7 @@ jobs:
             frontend/**
             docs/**
             starter/**
+            scripts/**
             PROMPT.md
             README.md
             CLAUDE.md

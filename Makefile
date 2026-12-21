@@ -14,7 +14,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 
 .PHONY: help up down build restart logs sh db-reset install test coverage lint fix fmt-check analyze \
-        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks collect samples
+        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks collect samples archive-export archive-import history-check
 
 help: ## Diese Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-14s\033[0m %s\n", $$1, $$2}'
@@ -49,6 +49,15 @@ collect: ## Sammler einmal laufen lassen (Plan und Änderungen in die Dev-DB, wi
 
 samples: ## Echte Antworten von OpenBoards nach var/samples speichern (Rohmaterial für Fixtures)
 	$(PHP) bin/console app:timetable:fetch-samples
+
+archive-export: ## Archiv aus var/archive/bahn.duckdb nach var/archive/export (JSON je Monat, braucht python3 und duckdb)
+	python3 scripts/archive_export.py var/archive/export --duckdb var/archive/bahn.duckdb
+
+archive-import: ## Exporte aus var/archive/export in die Dev-DB importieren
+	$(PHP) php -d memory_limit=1G bin/console app:archive:import var/archive/export/archive-*.json
+
+history-check: ## Zahlen aus Abschnitt 6 des Plans aus der Datenbank nachrechnen
+	$(PHP) php -d memory_limit=1G bin/console app:history:check
 
 test: ## PHPUnit ausführen
 	$(PHP) bin/phpunit
