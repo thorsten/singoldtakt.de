@@ -25,6 +25,9 @@
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
+    {% for href in fonts %}
+    <link rel="preload" href="{{ href }}" as="font" type="font/woff2" crossorigin="anonymous">
+    {% endfor %}
     {% for path in preloads %}
     <link rel="preload" href="{{ path }}" as="fetch" crossorigin="anonymous">
     {% endfor %}

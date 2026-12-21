@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Train;
+use App\Frontend\FontPreloads;
+use App\Repository\TrainRepository;
+use App\Stats\Ranking;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Routing\RouterInterface;
 
 /**
@@ -16,6 +21,10 @@ use Symfony\Component\Routing\RouterInterface;
  */
 final class FrontendController extends AbstractController
 {
+    public function __construct(
+        private readonly FontPreloads $fonts,
+    ) {}
+
     /**
      * API answers the start page needs before it shows anything (frontend/src/pages/HomePage.tsx). The browser loads
      * them in parallel with the JavaScript; paths exactly as the frontend asks for them.
@@ -35,11 +44,16 @@ final class FrontendController extends AbstractController
             'title' => 'Datenschutz – Singoldtakt',
             'description' => 'Datenschutzerklärung von Singoldtakt: keine Cookies, kein Tracking.',
         ],
+        'methodology' => [
+            'title' => 'Methodik – Singoldtakt',
+            'description' => 'Wie Singoldtakt Verspätungen und Ausfälle ab Schwabmünchen zählt, woher die Daten kommen und wo sie Lücken haben.',
+        ],
     ];
 
     #[Route('/', name: 'home', methods: ['GET'])]
     #[Route('/impressum', name: 'imprint', methods: ['GET'])]
     #[Route('/datenschutz', name: 'privacy', methods: ['GET'])]
+    #[Route('/methodik', name: 'methodology', methods: ['GET'])]
     public function page(Request $request): Response
     {
         $name = (string) $request->attributes->get('_route');
@@ -49,6 +63,7 @@ final class FrontendController extends AbstractController
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+            'fonts' => $this->fonts->hrefs(),
             'preloads' => 'home' === $name ? self::HOME_PRELOADS : [],
         ]);
         $response->setPublic();
@@ -58,10 +73,49 @@ final class FrontendController extends AbstractController
     }
 
     /**
-     * Every page of the shell that may be indexed: no routes with placeholders.
+     * Detail page of one recognised train. The title names the train, so shared links and search results say which one.
+     */
+    #[Route('/zug/{id}', name: 'train', requirements: ['id' => Requirement::DIGITS], methods: ['GET'])]
+    public function train(int $id, Request $request, TrainRepository $trains): Response
+    {
+        $train = $trains->find($id);
+        if (!$train instanceof Train) {
+            $response = $this->render('app.html.twig', [
+                'title' => 'Seite nicht gefunden – Singoldtakt',
+                'description' => 'Diesen Zug kennt Singoldtakt nicht.',
+                'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+                'fonts' => $this->fonts->hrefs(),
+                'preloads' => [],
+            ]);
+            $response->setStatusCode(404);
+
+            return $response;
+        }
+
+        $name = sprintf('%s %s nach %s', $train->trainType, $train->localTime, $train->destination ?? '?');
+        $response = $this->render('app.html.twig', [
+            'title' => $name . ' – Singoldtakt',
+            'description' => sprintf(
+                'Wie oft war der %s um %s ab Schwabmünchen nach %s zu spät oder fiel aus? Nach Wochentag, Monat und die letzten Fahrten.',
+                $train->trainType,
+                $train->localTime,
+                $train->destination ?? '?',
+            ),
+            'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+            'fonts' => $this->fonts->hrefs(),
+            'preloads' => ['/api/trains/' . $id],
+        ]);
+        $response->setPublic();
+        $response->setMaxAge(300);
+
+        return $response;
+    }
+
+    /**
+     * Every page of the shell that may be indexed: the fixed pages and the trains of the ranking.
      */
     #[Route('/sitemap.xml', name: 'sitemap', methods: ['GET'])]
-    public function sitemap(Request $request, RouterInterface $router): Response
+    public function sitemap(Request $request, RouterInterface $router, Ranking $ranking): Response
     {
         $paths = [];
         foreach ($router->getRouteCollection() as $route) {
@@ -70,6 +124,9 @@ final class FrontendController extends AbstractController
                 continue;
             }
             $paths[] = $route->getPath();
+        }
+        foreach ($ranking->rows() as $row) {
+            $paths[] = '/zug/' . (string) $row['train']->id;
         }
 
         $response = $this->render('sitemap.xml.twig', [

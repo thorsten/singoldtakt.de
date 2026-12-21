@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional;
 
+use App\Entity\Train;
+use App\Entity\TrainStat;
+use DateTimeImmutable;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -17,6 +21,7 @@ final class FrontendControllerTest extends WebTestCase
         yield 'home' => ['/', 'Singoldtakt – Pendeln ab Schwabmünchen'];
         yield 'imprint' => ['/impressum', 'Impressum – Singoldtakt'];
         yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldtakt'];
+        yield 'methodology' => ['/methodik', 'Methodik – Singoldtakt'];
     }
 
     #[DataProvider('pages')]
@@ -39,9 +44,41 @@ final class FrontendControllerTest extends WebTestCase
         static::assertCount('/' === $path ? 4 : 0, $crawler->filter('link[rel="preload"][as="fetch"]'));
     }
 
+    private function train(): Train
+    {
+        $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
+        static::assertInstanceOf(EntityManagerInterface::class, $entityManager);
+        $train = new Train('RE', '07:00', 'Augsburg Hbf', new DateTimeImmutable());
+        $entityManager->persist($train);
+        $entityManager->persist(new TrainStat($train, 'all', 'all', 10, 6, 0));
+        $entityManager->flush();
+
+        return $train;
+    }
+
+    public function testTrainPageNamesTheTrainAndPreloadsItsAnswer(): void
+    {
+        $client = static::createClient();
+        $id = $this->train()->id;
+        $crawler = $client->request('GET', '/zug/' . (string) $id);
+
+        self::assertResponseIsSuccessful();
+        static::assertSame('RE 07:00 nach Augsburg Hbf – Singoldtakt', $crawler->filter('title')->text());
+        static::assertStringContainsString(
+            'RE um 07:00 ab Schwabmünchen',
+            (string) $crawler->filter('meta[name="description"]')->attr('content'),
+        );
+        static::assertSame('/api/trains/' . (string) $id, $crawler->filter('link[rel="preload"]')->attr('href'));
+
+        $client->request('GET', '/zug/999999');
+        self::assertResponseStatusCodeSame(404);
+        static::assertSame('Seite nicht gefunden – Singoldtakt', $client->getCrawler()->filter('title')->text());
+    }
+
     public function testSitemapListsTheIndexablePages(): void
     {
         $client = static::createClient();
+        $id = $this->train()->id;
         $client->request('GET', '/sitemap.xml');
         $xml = (string) $client->getResponse()->getContent();
 
@@ -55,7 +92,13 @@ final class FrontendControllerTest extends WebTestCase
         }
         sort($locations);
         static::assertSame(
-            ['http://localhost/', 'http://localhost/datenschutz', 'http://localhost/impressum'],
+            [
+                'http://localhost/',
+                'http://localhost/datenschutz',
+                'http://localhost/impressum',
+                'http://localhost/methodik',
+                'http://localhost/zug/' . (string) $id,
+            ],
             $locations,
         );
     }

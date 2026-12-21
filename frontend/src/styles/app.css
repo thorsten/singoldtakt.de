@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 
 /* Selbst gehostete Schriften (nur latin), keine Requests an Google Fonts */
-@import '@fontsource/prompt/latin-500.css';
-@import '@fontsource/prompt/latin-600.css';
 @import '@fontsource/prompt/latin-700.css';
 @import '@fontsource/nunito-sans/latin-400.css';
 @import '@fontsource/nunito-sans/latin-600.css';
@@ -18,13 +16,7 @@
  */
 @font-face {
   font-family: 'Prompt Fallback';
-  font-weight: 500;
-  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 110.5%;
-}
-@font-face {
-  font-family: 'Prompt Fallback';
-  font-weight: 600 700;
+  font-weight: 700;
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
   size-adjust: 103.8%;
 }

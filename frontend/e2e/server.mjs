@@ -53,13 +53,22 @@ function assetTags() {
   return [...styles, `<script type="module" src="/build/${entry.file}"></script>`, ...preloads].join('\n    ');
 }
 
+/** Wie App\\Frontend\\FontPreloads: die Textschriften aus dem Manifest */
+const FONTS = ['nunito-sans-latin-400-normal', 'nunito-sans-latin-700-normal', 'prompt-latin-700-normal'].flatMap((font) =>
+  Object.entries(manifest)
+    .filter(([source]) => source.endsWith(`/${font}.woff2`))
+    .map(([, value]) => `/build/${value.file}`),
+);
+
 /** Wie FrontendController::HOME_PRELOADS */
 const HOME_PRELOADS = ['/api/hero', '/api/station/months', '/api/compare', '/api/ranking?limit=6'];
 
 function shell(path) {
-  const preloads = path === '/'
-    ? HOME_PRELOADS.map((api) => `<link rel="preload" href="${api}" as="fetch" crossorigin="anonymous">`).join('\n    ')
-    : '';
+  // Wie FrontendController: die Startseite lädt ihre Kerndaten vor, eine Zugseite ihre Antwort
+  const train = /^\/zug\/(\d+)$/.exec(path);
+  const apis = path === '/' ? HOME_PRELOADS : train ? [`/api/trains/${train[1]}`] : [];
+  const fonts = FONTS.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin="anonymous">`);
+  const preloads = [...fonts, ...apis.map((api) => `<link rel="preload" href="${api}" as="fetch" crossorigin="anonymous">`)].join('\n    ');
   const themeScript = `var theme; try { theme = localStorage.getItem('singoldtakt-theme'); } catch (e) {}
       if (theme !== 'light' && theme !== 'dark') { theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }`;
   return `<!DOCTYPE html>
