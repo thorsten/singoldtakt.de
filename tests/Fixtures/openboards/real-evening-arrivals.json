@@ -114,6 +114,93 @@
   {
    "arrivalId": "8005444_A_1",
    "evaNumber": "8005444",
+   "journeyId": "20261221-078ce884-c941-3337-82ff-6ac3eba40733",
+   "journeyInfo": {
+    "destination": {
+     "evaNumber": "8003693"
+    },
+    "headerAdministrationId": "8007D5",
+    "headerJourneyNumber": 3292,
+    "origin": {
+     "evaNumber": "8000013"
+    },
+    "scheduledStartTime": "2026-12-21T22:32:00+01:00",
+    "transportAtStart": {
+     "administrationId": "8007D5",
+     "category": "RE",
+     "categoryInternal": "NRE",
+     "dfid": "de:beg:RE7::3292|2232",
+     "dtid": "de:beg:RE7:",
+     "journeyDescription": "RE7",
+     "journeyNumber": 3292,
+     "line": {
+      "name": "RE7"
+     },
+     "operationalJourneyNumber": "3292",
+     "type": "REGIONAL_TRAIN"
+    },
+    "type": "REGULAR"
+   },
+   "messages": [
+    1,
+    2,
+    3
+   ],
+   "platform": {
+    "ifopt": "de:09772:7200:11:1",
+    "name": "1"
+   },
+   "platformSchedule": {
+    "ifopt": "de:09772:7200:11:1",
+    "name": "1"
+   },
+   "time": "2026-12-21T22:54:00+01:00",
+   "timeSchedule": "2026-12-21T22:54:00+01:00",
+   "timeType": "PREVIEW",
+   "transport": {
+    "administrationId": "8007D5",
+    "category": "RE",
+    "categoryInternal": "NRE",
+    "dfid": "de:beg:RE7::3292|2232",
+    "direction": {
+     "stopPlaces": [
+      {
+       "evaNumber": "8003693"
+      }
+     ]
+    },
+    "dtid": "de:beg:RE7:",
+    "journeyDescription": "RE7",
+    "journeyNumber": 3292,
+    "line": {
+     "name": "RE7"
+    },
+    "operationalJourneyNumber": "3292",
+    "type": "REGIONAL_TRAIN",
+    "via": [
+     {
+      "displayPriority": 1,
+      "evaNumber": "8001033"
+     },
+     {
+      "displayPriority": 3,
+      "evaNumber": "8003079"
+     },
+     {
+      "displayPriority": 2,
+      "evaNumber": "8000659"
+     },
+     {
+      "displayPriority": 4,
+      "evaNumber": "8000660"
+     }
+    ]
+   },
+   "vehicleSequenceAvailable": true
+  },
+  {
+   "arrivalId": "8005444_A_1",
+   "evaNumber": "8005444",
    "journeyId": "20261221-8a07520e-2385-3ce5-935e-7fe83feecbc0",
    "journeyInfo": {
     "destination": {
@@ -328,6 +415,50 @@
     }
    ],
    "stada": "4051"
+  },
+  {
+   "evaNumber": "8001033",
+   "ifopt": "de:09772:7100",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Bobingen"
+    }
+   ],
+   "stada": "717"
+  },
+  {
+   "evaNumber": "8003079",
+   "ifopt": "de:09761:700",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Inningen"
+    }
+   ],
+   "stada": "2997"
+  },
+  {
+   "evaNumber": "8000659",
+   "ifopt": "de:09761:600",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Augsburg Messe"
+    }
+   ],
+   "stada": "7996"
+  },
+  {
+   "evaNumber": "8000660",
+   "ifopt": "de:09761:120",
+   "localizedNames": [
+    {
+     "language": "deu",
+     "name": "Augsburg Morellstr."
+    }
+   ],
+   "stada": "222"
   },
   {
    "evaNumber": "8000057",
