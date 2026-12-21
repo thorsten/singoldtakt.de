@@ -190,7 +190,7 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
 - [x] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`); statt Plan und Änderungen
       Abfahrts- und Ankunftstafel von OpenBoards für drei Stunden zurück bis drei voraus
 - [x] HTTP-Aufrufe in Tests gemockt
-- [ ] Cronjob im KAS, alle fünf bis zehn Minuten
+- [x] Cronjob im KAS, alle fünf bis zehn Minuten
 - [x] Warnmail, wenn der letzte erfolgreiche Abruf älter als 30 Minuten ist
 - **Meilenstein:** Nach 24 Stunden stehen alle Fahrten des Tages in `stops`, `fetch_log` zeigt
   durchgehend Status 200. Stichprobe gegen die Anzeige am Bahnhof oder im Navigator.
