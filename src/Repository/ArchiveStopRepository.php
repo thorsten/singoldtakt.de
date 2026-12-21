@@ -59,4 +59,18 @@ final class ArchiveStopRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Latest planned time in the archive: how far the archive reaches.
+     */
+    public function latestPlanned(): ?DateTimeImmutable
+    {
+        $value = $this
+            ->createQueryBuilder('s')
+            ->select('MAX(COALESCE(s.depPlanned, s.arrPlanned))')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return is_string($value) ? new DateTimeImmutable($value, new \DateTimeZone('UTC')) : null;
+    }
 }
