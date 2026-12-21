@@ -216,7 +216,7 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - [x] API: `/api/board` (nächste Abfahrten mit Live-Status und Quote), `/api/ranking`,
       `/api/compare` (Zugart je Richtung), `/api/trains/{id}`, `/api/station/months`,
       `/api/station/hours`
-- [ ] API: `/api/hero` (Zahl und Text je Tageszeit), wartet auf den Referenz-Entwurf als Datei im Repository
+- [x] API: `/api/hero` (Zahl und Text je Tageszeit): liefert die Zahlen, die Sätze baut Phase 4
 - [x] Stundenwerte für das ganze Jahr neu berechnen
 
 ### Phase 4: Startseite

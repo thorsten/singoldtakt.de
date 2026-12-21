@@ -214,3 +214,22 @@ Neu gerechnet über 11/2025 bis 11/2026 nach dem Zusammenfassen der Zugteile: Sp
 (30,3 %) und 23 Uhr (49,9 %), am wenigsten um 12 und 14 Uhr (5,2 und 5,5 %). Die „1 bis 3 % mittags“ aus Abschnitt 6
 galten nur für 11/2026 vor dem Zusammenfassen.
 
+## `/api/hero` liefert Zahlen, keine Sätze (Phase 3)
+
+Der Referenz-Entwurf (`docs/design/`) zeigt je Tageszeit eine Zahl, eine Überschrift und einen Text. Der Endpunkt
+liefert für alle vier Tageszeiten die Zahlen, aus denen die Sätze gebaut werden, und welche Tageszeit gerade ist;
+die Sätze mit ihren Schwellen sind Phase 4 (Oberfläche). Morgens der schlechteste Zug zwischen 5 und 10 Uhr und
+sein schlechtester Wochentag, mittags die Stundenwerte von 10 bis 16 Uhr und die beste Stunde, abends der
+schlechteste Zug zwischen 16 und 22 Uhr und der letzte bessere Zug in derselben Richtung bis eine Stunde davor
+(„Die BRB davor ist die sichere Wahl“), nachts die zwei schlechtesten Züge. Mit den echten Daten: 07:00 RE 61,3 %,
+mittwochs 79,6 %; mittags 12 Uhr mit 5,2 %; abends 21:04 RE 50,0 %, davor 20:48 BRB 9,8 %; nachts 23:04 RE 53,9 % und
+23:53 RE Memmingen 48,0 %. Der Entwurf zeigt mittags „1 %“ aus dem November 2026; übers Jahr ist die beste Stunde
+5,2 %, die Mittagsfassung im Kopf muss das in Phase 4 tragen.
+
+## Mittlere Verspätung (Phase 3)
+
+Der Entwurf nennt „werktags im Schnitt 9 bis 12 Minuten zu spät“. `train_stats` zählt dafür die Summe der
+Verspätungen und die Zahl der gefahrenen (nicht ausgefallenen) Fahrten; die API gibt `avgDelay` in Minuten mit
+einer Nachkommastelle. Ausgefallene Fahrten zählen nicht mit, verfrühte mit negativem Wert. 07:00 RE: 9,3 Minuten
+im Schnitt, mittwochs 11,6.
+
