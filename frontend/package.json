@@ -12,11 +12,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/nunito-sans": "^5.3.1",
     "@fontsource/prompt": "^5.3.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "recharts": "^3.11.3"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
