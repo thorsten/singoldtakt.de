@@ -244,9 +244,9 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
   - [x] Echte Antworten für Augsburg Hbf: Bahnhofsnummer, `journeyId` und `dfid` gegen Schwabmünchen, Zahl der
         Nahverkehrszüge je Stunde, Ziele und Zwischenhalte Richtung München
   - [x] Zweiter Sammler für Augsburg Hbf (Abfahrten Richtung München, Ankünfte aus München, die eigenen Züge)
-  - [ ] Auswertung: geplanter Anschluss, erreicht oder nicht, Wartezeit bis zum nächsten Zug
+  - [x] Auswertung: geplanter Anschluss, erreicht oder nicht, Wartezeit bis zum nächsten Zug
   - [ ] Rückblick aus dem Archiv für Augsburg Hbf (optional, gleiche Fahrt über `train_line_ride_id`)
-  - [ ] API und Seite
+  - [x] API und Seite (`/api/connections`, `/anschluss`)
 - Weitere Bahnhöfe als Konfiguration, nach dem Muster „Singoldstrom für jeden Ort“
 - Benachrichtigung für den eigenen Zug
 - Kachel für die Startseite von Singoldstrom

@@ -339,3 +339,13 @@ Abgefragt am 21.12.2026 um 22:51 Uhr, Augsburg und Schwabmünchen in derselben M
 - Rohantworten von Augsburg werden nicht gespeichert (rund 50 KB je Antwort). `fetch_log` führt sie als
   `/departures@8000013`; die Warnung bei veraltetem Sammler schaut weiter nur auf Schwabmünchen.
 
+## Anschluss: live gerechnet, ohne Archiv (Phase 7)
+
+Die Umstiege werden bei jeder Anfrage aus `stops` gerechnet (letzte 60 Tage, nur Umstiege, die mindestens eine Stunde
+zurückliegen), nicht vorab verdichtet: Es sind einige hundert Halte am Tag, und die Regel lässt sich so ändern, ohne
+etwas neu aufzubauen. Gruppiert wird nach dem Zubringer (Abfahrtszeit in Schwabmünchen beziehungsweise Ankunft aus
+München, Zugart und Linie), nicht nach der Zugerkennung aus 5.3. Gezeigt wird je Zubringer der geplante Anschluss der
+jüngsten Fahrt, wie oft er geklappt hat und wie viel später man im Schnitt weiterfuhr. Ausgefallene Zubringer und Fahrten
+ohne Anschluss (letzter Zug) zählen nicht in die Quote. Ein Rückblick aus dem Archiv ist möglich (dieselbe Fahrt über
+`train_line_ride_id`), aber noch nicht gebaut; bis dahin wachsen die Zahlen ab dem 21.12.2026.
+
