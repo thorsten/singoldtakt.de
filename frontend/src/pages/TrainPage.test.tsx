@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { StationResponse, TrainResponse } from '../api/types';
 import { App } from '../App';
@@ -12,7 +12,7 @@ describe('TrainPage with the real answer for the RE at 07:00', () => {
     render(<TrainPage id={388} />);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'RE 07:00 nach Augsburg' })).toBeInTheDocument();
-    expect(document.title).toBe('RE 07:00 nach Augsburg Hbf – Singoldtakt');
+    await waitFor(() => expect(document.title).toBe('RE 07:00 nach Augsburg Hbf – Singoldtakt'));
     expect(screen.getByText('61 %', { selector: 'span.block' })).toBeInTheDocument();
     expect(screen.getByText(/in 13 Monaten zu spät oder ganz weg/)).toBeInTheDocument();
     expect(screen.getByText('385')).toBeInTheDocument();
