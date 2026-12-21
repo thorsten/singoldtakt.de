@@ -10,10 +10,9 @@ use App\Repository\TrainRepository;
 use App\Repository\TrainStatRepository;
 use App\Repository\TripRecordRepository;
 use App\Stats\Direction;
+use App\Stats\Ranking;
 use App\Stats\StatsView;
 use DateTimeInterface;
-use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\Cache;
@@ -32,11 +31,7 @@ final readonly class StatsController
         private TrainStatRepository $stats,
         private TrainRepository $trains,
         private TripRecordRepository $trips,
-        private ClockInterface $clock,
-        #[Autowire('%app.stats.min_trips%')]
-        private int $minTrips,
-        #[Autowire('%app.stats.active_days%')]
-        private int $activeDays,
+        private Ranking $ranking,
     ) {}
 
     /**
@@ -46,35 +41,13 @@ final readonly class StatsController
     #[Route('/api/ranking', name: 'api_ranking', methods: ['GET'])]
     public function ranking(Request $request): JsonResponse
     {
-        $direction = $request->query->getString('direction');
         $limit = max(1, min(50, $request->query->getInt('limit', 10)));
-        $activeSince = $this->clock->now()->modify(sprintf('-%d days', $this->activeDays));
-
-        $rows = array_values(array_filter(
-            $this->stats->allTrains(),
-            fn(TrainStat $stat): bool => (
-                null !== $stat->train
-                && $stat->trips >= $this->minTrips
-                && $stat->train->lastSeen >= $activeSince
-                && ('' === $direction || Direction::of($stat->train->destination) === $direction)
-            ),
-        ));
-        usort(
-            $rows,
-            static fn(TrainStat $a, TrainStat $b): int => (
-                [$b->problems * $a->trips, $b->trips] <=> [$a->problems * $b->trips, $a->trips]
-            ),
-        );
+        $rows = $this->ranking->rows($request->query->getString('direction'));
 
         return new JsonResponse([
             'period' => $this->trips->period(),
-            'minTrips' => $this->minTrips,
-            'trains' => array_map(
-                static fn(TrainStat $stat): array => (
-                    ['train' => StatsView::train($stat->train ?? throw new \LogicException())] + StatsView::stat($stat)
-                ),
-                array_slice($rows, 0, $limit),
-            ),
+            'minTrips' => $this->ranking->minTrips,
+            'trains' => array_map(Ranking::view(...), array_slice($rows, 0, $limit)),
         ]);
     }
 
