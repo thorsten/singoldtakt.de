@@ -80,7 +80,8 @@ final class StatsApiTest extends WebTestCase
         $data = $this->get('/api/compare');
 
         static::assertSame(['from' => '2025-11-03', 'until' => '2026-11-08'], $data['period']);
-        // To Augsburg: BRB 62793 (8 min), BRB 62781 (cancelled), BRB 98923 (4 min); RE 21:04 (two parts, 8 min); a bus
+        // To Augsburg: BRB 62793 (8 min), BRB 62781 (cancelled), BRB 98923 (4 min); RE 21:04 (two parts, 8 min); a bus.
+        // avgDelay only counts trips that ran: (8 + 4) / 2 for the BRB
         static::assertSame(
             [
                 'augsburg' => [
@@ -91,6 +92,7 @@ final class StatsApiTest extends WebTestCase
                         'canceled' => 1,
                         'problemRate' => 66.7,
                         'cancelRate' => 33.3,
+                        'avgDelay' => 6,
                     ],
                     [
                         'type' => 'Bus',
@@ -99,6 +101,7 @@ final class StatsApiTest extends WebTestCase
                         'canceled' => 0,
                         'problemRate' => 0,
                         'cancelRate' => 0,
+                        'avgDelay' => 0,
                     ],
                     [
                         'type' => 'RE',
@@ -107,6 +110,7 @@ final class StatsApiTest extends WebTestCase
                         'canceled' => 0,
                         'problemRate' => 100,
                         'cancelRate' => 0,
+                        'avgDelay' => 8,
                     ],
                 ],
                 'sued' => [
@@ -117,6 +121,7 @@ final class StatsApiTest extends WebTestCase
                         'canceled' => 1,
                         'problemRate' => 50,
                         'cancelRate' => 50,
+                        'avgDelay' => 0,
                     ],
                     [
                         'type' => 'RE',
@@ -125,6 +130,7 @@ final class StatsApiTest extends WebTestCase
                         'canceled' => 0,
                         'problemRate' => 0,
                         'cancelRate' => 0,
+                        'avgDelay' => 0,
                     ],
                 ],
             ],
@@ -169,7 +175,15 @@ final class StatsApiTest extends WebTestCase
         static::assertSame(['57661', '3287'], $data['train']['numbers']);
         static::assertSame(1, $data['total']['trips']);
         static::assertSame(
-            [['weekday' => 3, 'trips' => 1, 'problems' => 1, 'canceled' => 0, 'problemRate' => 100, 'cancelRate' => 0]],
+            [[
+                'weekday' => 3,
+                'trips' => 1,
+                'problems' => 1,
+                'canceled' => 0,
+                'problemRate' => 100,
+                'cancelRate' => 0,
+                'avgDelay' => 8,
+            ]],
             $data['weekdays'],
         );
         static::assertSame('2026-11', $data['months'][0]['month']);

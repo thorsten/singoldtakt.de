@@ -37,5 +37,11 @@ class TrainStat
         public int $problems,
         #[ORM\Column(type: Types::INTEGER)]
         public int $canceled,
+        /** Sum of the delays of the trips that ran (not cancelled), for the average delay */
+        #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
+        public int $delaySum = 0,
+        /** Trips that ran (not cancelled) */
+        #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
+        public int $running = 0,
     ) {}
 }

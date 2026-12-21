@@ -14,9 +14,9 @@ use DateTimeInterface;
 final class StatsView
 {
     /**
-     * @return array{trips: int, problems: int, canceled: int, problemRate: ?float, cancelRate: ?float}
+     * @return array{trips: int, problems: int, canceled: int, problemRate: ?float, cancelRate: ?float, avgDelay: ?float}
      */
-    public static function counts(int $trips, int $problems, int $canceled): array
+    public static function counts(int $trips, int $problems, int $canceled, int $delaySum = 0, int $running = 0): array
     {
         return [
             'trips' => $trips,
@@ -24,15 +24,19 @@ final class StatsView
             'canceled' => $canceled,
             'problemRate' => self::rate($problems, $trips),
             'cancelRate' => self::rate($canceled, $trips),
+            // Average delay in minutes of the trips that ran
+            'avgDelay' => 0 === $running ? null : round($delaySum / $running, 1),
         ];
     }
 
     /**
-     * @return array{trips: int, problems: int, canceled: int, problemRate: ?float, cancelRate: ?float}
+     * @return array{trips: int, problems: int, canceled: int, problemRate: ?float, cancelRate: ?float, avgDelay: ?float}
      */
     public static function stat(?TrainStat $stat): array
     {
-        return null === $stat ? self::counts(0, 0, 0) : self::counts($stat->trips, $stat->problems, $stat->canceled);
+        return null === $stat
+            ? self::counts(0, 0, 0)
+            : self::counts($stat->trips, $stat->problems, $stat->canceled, $stat->delaySum, $stat->running);
     }
 
     /**
