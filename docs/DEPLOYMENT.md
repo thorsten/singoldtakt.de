@@ -22,7 +22,7 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
 
    Ohne `CRON_TOKEN`/`IMPORT_TOKEN` in `.env.local` lehnen die internen Endpoints jede Anfrage ab
    (die Defaults in `.env` sind leer, die lokalen Dev-Tokens stehen nur in `.env.dev`).
-   Dazu die Zugangsdaten für DB Timetables aus dem DB API Marketplace:
+   Dazu die Zugangsdaten aus dem DB API Marketplace (Anwendung mit Abo für **OpenBoards**, Plan Free):
 
    ```dotenv
    DB_CLIENT_ID=<Client-ID der Anwendung>
@@ -32,8 +32,8 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
    (gleicher Wert wie in `.env.local`). Optional als Variablen: `APP_URL`, `FTP_SERVER_DIR`.
 6. **Cronjob** im KAS, so oft wie möglich (Ziel: alle 5 Minuten, höchstens alle 10):
    `https://singoldtakt.de/api/internal/cron/timetable?token=<CRON_TOKEN>`
-   Jeder Aufruf holt den Sollfahrplan (eine Stunde zurück bis fünf voraus) und alle Änderungen. Lokal dasselbe mit
-   `make collect`.
+   Jeder Aufruf holt Abfahrts- und Ankunftstafel (drei Stunden zurück bis drei voraus). Lokal dasselbe mit
+   `make collect`. Lücken nachholen (bis 30 Tage): `bin/console app:timetable:collect --from "JJJJ-MM-TT HH:MM"`.
 7. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
    `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` und schlägt fehl, wenn der Sammler veraltet ist.
 

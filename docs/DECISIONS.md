@@ -43,37 +43,67 @@ PHPUnit und `migrations-check` gegen SQLite (`DATABASE_URL=sqlite:///%kernel.pro
 `tests/bootstrap.php` lässt das zu), Playwright und Lighthouse mit dem Chromium des Systems (`CHROME_PATH`).
 Gegen MariaDB prüft die CI.
 
+## OpenBoards statt Timetables (Phase 1, Abweichung vom Plan)
+
+Die DB-Timetables-Schnittstelle (Plan, Abschnitt 3.1) nimmt keine neuen Abos mehr an: DB InfraGO löst sie durch
+**OpenBoards** ab (Kundeninformation KW 47/2026: OpenBoards live seit November 2026, rund sechs Monate Parallelbetrieb,
+Abschaltung von Timetables voraussichtlich Mitte 2027). Im DB API Marketplace war Timetables am 21.12.2026 nicht mehr
+abonnierbar. Entscheidung des Betreibers am 21.12.2026: Der Sammler nutzt OpenBoards.
+
+Grundlage ist die Spezifikation `docs/OpenBoards-1.0.3.json` (aus dem Marketplace). Unterschiede zu Timetables:
+
+- `POST /departures` und `POST /arrivals` mit JSON statt `GET /plan`, `/fchg`, `/rchg` mit XML.
+- Jede Antwort enthält den aktuellen Stand je Zug: Sollzeit (`timeSchedule`), beste bekannte Zeit (`time`) und deren
+  Quelle (`timeType`: SCHEDULE, PREVIEW, REAL). Plan und Änderungen müssen nicht mehr zusammengeführt werden.
+- Ausfall (`cancelled`) und Zusatzhalt (`additional`) je Halt; Herkunft und Ziel der Fahrt in `journeyInfo`.
+- Zeitfenster höchstens 8 Stunden, höchstens 50 Einträge je Verkehrsmittel; Abfragen bis 30 Tage zurück.
+- Halt-ID ist die `journeyId`, gemeinsam für Abfahrt und Ankunft einer Fahrt an diesem Bahnhof.
+
+Folgen für das Datenmodell (Migration noch nicht ausgeliefert, deshalb direkt angepasst): `stops.id` mit 128 Zeichen,
+neue Spalten `arr_time_type` und `dep_time_type`. `platform_changed` enthält das aktuelle Gleis (bei OpenBoards immer
+gesetzt), ein Gleiswechsel ist `platform_changed <> platform_planned`. `train_owner` ist der `operatorCode` der
+Verwaltung. `raw_changes` behält den Namen aus dem Plan, speichert aber die Rohantworten beider Tafeln mit Spalte
+`endpoint`.
+
+Der Status (`c` Ausfall, `a` Zusatzhalt) wird für die Seite, die eine Antwort abdeckt, unverändert übernommen, auch
+wenn er leer ist: So verschwindet ein zurückgenommener Ausfall wieder. Alle anderen Felder gilt weiter: Ein leerer
+Wert überschreibt nie einen bekannten.
+
+Offen: Lizenz von OpenBoards (die Spezifikation nennt keine), Verhalten der Zugarten (`transport.category`, z. B. ob
+die BRB als „BRB“ erscheint), Gültigkeit von `journeyId` über den Tag hinaus, und ob das Archiv
+`piebro/deutsche-bahn-data` nach dem Ende von Timetables weiterläuft.
+
 ## Zeiten in UTC statt Ortszeit (Phase 1)
 
 Der Starter speichert Ortszeit (`DATETIME` in Europe/Berlin). Hier wird wie bei Singoldstrom in UTC gespeichert;
 der Kernel setzt UTC als Standard, die Umrechnung in Ortszeit passiert erst in der API. So ist die doppelte Stunde
-beim Wechsel auf die Winterzeit eindeutig. Der Parser rechnet die Ortszeiten der Schnittstelle (`JJMMTTHHMM`) beim
-Einlesen um. Beim Archiv-Import (Phase 2) muss dieselbe Umrechnung gelten.
+beim Wechsel auf die Winterzeit eindeutig. OpenBoards liefert Zeiten mit Offset, der Parser rechnet sie in UTC um.
+Beim Archiv-Import (Phase 2) muss dieselbe Umrechnung gelten.
 
-## Sollfahrplan: eine Stunde zurück bis fünf voraus (Phase 1)
+## Zeitfenster: drei Stunden zurück bis drei voraus (Phase 1)
 
-Der Plan nennt vier Stunden je Lauf (Starter: −1 bis +2). Fällt der Cron länger als etwa eine Stunde aus, fehlen bei
-diesem Fenster Halte ohne Änderung ganz, und Halte mit Änderung bleiben ohne Zugart und Planzeit. Mit −1 bis +5
-überbrückt der Sammler Ausfälle bis rund fünf Stunden, für sieben statt vier Plan-Anfragen je Lauf (acht mit `fchg`).
-Bei einem Lauf alle fünf Minuten sind das 96 Anfragen je Stunde. Einstellbar in `config/packages/singoldtakt.yaml`.
-Prüfen, sobald das Abruflimit des Abos bekannt ist.
+Jeder Lauf fragt Abfahrts- und Ankunftstafel für `jetzt − 3 h` bis `jetzt + 3 h` ab, zwei Anfragen je Lauf. Die
+zurückliegenden Stunden liefern die echten Zeiten (`REAL`) abgefahrener Züge, also die endgültige Verspätung; das
+klärt den offenen Punkt, ob ein Zug nach der Abfahrt noch abrufbar ist. Sechs Stunden lassen Luft bis zur Grenze von
+50 Einträgen je Verkehrsmittel; wird sie doch erreicht, meldet die Antwort das (`truncatedTransportTypes`), und der
+Sammler schreibt eine Warnung ins Log. Lücken lassen sich bis 30 Tage zurück schließen:
+`bin/console app:timetable:collect --from "2026-12-20 05:00" [--until …]` fragt in Schritten von sechs Stunden ab.
+Einstellbar in `config/packages/singoldtakt.yaml`.
 
-## Rohantworten nur von `fchg` (Phase 1)
+## Rohantworten beider Tafeln (Phase 1)
 
-Wie im Starter: Nur die Änderungsabfrage wird komprimiert in `raw_changes` gespeichert. Der Sollfahrplan lässt sich
-innerhalb des Fensters der Schnittstelle erneut abrufen, die Änderungen nicht.
+Beide Antworten jedes Laufs kommen komprimiert in `raw_changes`. Bei einem Lauf alle fünf Minuten sind das 576
+Einträge am Tag; die Aufräumregel (Phase 6) begrenzt den Platz. Größe nach den ersten Tagen prüfen.
 
-## Ziel und Herkunft bei Zügen, die hier enden oder beginnen (Phase 1, offener Punkt aus Abschnitt 10)
+## Ziel bei Zügen, die hier enden (Phase 1, offener Punkt aus Abschnitt 10)
 
-Im Archiv steht bei Zügen, die in Schwabmünchen enden, das Ziel „Schwabmünchen“; der Starter ließ es leer. Der Parser
-setzt jetzt wie das Archiv den Bahnhofsnamen aus dem Attribut `station` der Antwort ein: als Ziel, wenn ein Halt eine
-Ankunft mit Laufweg, aber keine Abfahrt hat; als Herkunft im umgekehrten Fall. Nur aus Plandaten (mit Laufweg),
-damit eine Änderungsantwort ohne Abfahrt nie fälschlich „endet hier“ behauptet. Ob `station` in echten Antworten
-so heißt, zeigt der erste Abruf.
+Im Archiv steht bei Zügen, die in Schwabmünchen enden, das Ziel „Schwabmünchen“; der Starter ließ es leer. OpenBoards
+liefert Herkunft und Ziel der ganzen Fahrt (`journeyInfo.origin`, `journeyInfo.destination`), für einen Zug, der hier
+endet, also Schwabmünchen. Damit ist die Behandlung einheitlich mit dem Archiv, ohne Sonderregel im Parser.
 
 ## Warnung bei veraltetem Sammler: Mail aus der App und Watchdog in GitHub Actions (Phase 1)
 
-Jeder Lauf prüft, ob der letzte erfolgreiche Abruf von `fchg` älter als 30 Minuten ist, und schickt dann eine
+Jeder Lauf prüft, ob die letzte erfolgreiche Abfahrtstafel älter als 30 Minuten ist, und schickt dann eine
 Warnmail (höchstens alle sechs Stunden, Muster von Singoldstrom). Das deckt Fehler der Schnittstelle ab
 (Zugang abgelaufen, Limit, Ausfall), aber nicht den Ausfall des Cronjobs selbst: Läuft nichts, prüft auch nichts.
 Dafür fragt `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` ab und schlägt fehl, wenn der Sammler
@@ -82,13 +112,12 @@ veraltet ist; GitHub meldet fehlgeschlagene Läufe per Mail. Kein zusätzliches 
 
 ## Bahnhofsnummer: `08005444` aus dem Archiv, Form noch offen (Phase 1)
 
-Die Nummer stammt aus `bahn.duckdb` (`SELECT DISTINCT eva FROM smue`). Die Timetables-Schnittstelle nutzt in ihren
-Beispielen die siebenstellige Form ohne führende Null (`8005444`). Konfiguriert ist vorerst der Wert aus dem Archiv;
-der erste echte Abruf (`make samples`, bzw. `bin/console app:timetable:fetch-samples var/timetables 8005444` zum
-Vergleich) zeigt, welche Form die Schnittstelle annimmt.
+Die Nummer stammt aus `bahn.duckdb` (`SELECT DISTINCT eva FROM smue`). Üblich ist die siebenstellige Form ohne
+führende Null (`8005444`). Konfiguriert ist vorerst der Wert aus dem Archiv; der erste echte Abruf (`make samples`,
+zum Vergleich `bin/console app:timetable:fetch-samples var/samples 8005444`) zeigt, welche Form OpenBoards annimmt.
 
 ## Parallele Läufe: keine Sperre (Phase 1)
 
-Jede Anfrage hat 20 Sekunden Timeout, ein Lauf dauert also höchstens rund drei Minuten und damit weniger als der
+Jede Anfrage hat 20 Sekunden Timeout, ein Lauf dauert also höchstens rund 40 Sekunden und damit weniger als der
 Abstand der Cronjobs. Eine Sperre (symfony/lock) bringt deshalb wenig; überschneiden sich zwei Läufe doch, scheitert
 höchstens das Einfügen eines neuen Halts am Primärschlüssel, und der nächste Lauf holt ihn nach.

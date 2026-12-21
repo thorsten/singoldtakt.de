@@ -6,7 +6,7 @@ Schwesterprojekt von [Singoldstrom](https://singoldstrom.de).
 
 - Backend: Symfony 8 / PHP 8.5, MariaDB, reine JSON-API unter `/api`
 - Frontend: React 19, TypeScript, Tailwind CSS 4, Vite (`frontend/`)
-- Daten: DB Timetables (live) und das Archiv `piebro/deutsche-bahn-data` (Rückblick), beide CC BY 4.0
+- Daten: DB OpenBoards (live) und das Archiv `piebro/deutsche-bahn-data` (Rückblick, CC BY 4.0)
 
 ## Lokal starten
 

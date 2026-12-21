@@ -33,7 +33,7 @@ Referenz-Entwurf der Startseite: https://claude.ai/artifact/SUvhnojXS6z2hctaod2x
 - Kann ein Check in der Umgebung nicht laufen (z. B. MariaDB oder Docker in einer Sandbox), ihn mit dem nächstbesten Ersatz ausführen und im Bericht ausdrücklich nennen, was nicht geprüft wurde. `--no-verify` nur in diesem Fall und nie stillschweigend.
 - Im Frontend kein `any`.
 - Gebaut wird ausschließlich in GitHub Actions (Composer ohne Dev-Pakete, Vite-Build). Deployment per FTP auf all-inkl aus der Action, nie manuell vom Rechner.
-- Externe HTTP-Calls (DB Timetables, Hugging Face, Downloads) in Tests immer mocken. Fixtures der Timetables-Schnittstelle
+- Externe HTTP-Calls (DB OpenBoards, Hugging Face, Downloads) in Tests immer mocken. Fixtures der OpenBoards-Schnittstelle
   stammen aus echten, gekürzten Antworten; selbst gebaute Beispiele sind als solche gekennzeichnet.
 - Keine Daten erfinden. Fehlt eine Zahl oder ein Feld, nachfragen oder als offen markieren. Die Werte in Abschnitt 6
   von `docs/PLAN.md` sind Prüfgrößen für Import und Auswertung, keine Beispieldaten für die Oberfläche.
@@ -46,5 +46,5 @@ Referenz-Entwurf der Startseite: https://claude.ai/artifact/SUvhnojXS6z2hctaod2x
 - Interne Endpoints (`/api/internal/*`) nur mit Token; Tokenvergleich mit `hash_equals`.
 - Zugangsdaten, API-Schlüssel und Tokens nur in `.env.local` und in den Secrets von GitHub. Nie auslesen, nie ausgeben,
   nie in Dateien schreiben, die ins Repository gehen.
-- Quellenangaben (DB Timetables und Archiv `piebro/deutsche-bahn-data`, beide CC BY 4.0) immer im Footer.
+- Quellenangaben (DB OpenBoards, Lizenz noch offen, und Archiv `piebro/deutsche-bahn-data`, CC BY 4.0) immer im Footer.
 - Vor Unumkehrbarem fragen: Repository veröffentlichen, auf `main` pushen, deployen, Daten löschen.

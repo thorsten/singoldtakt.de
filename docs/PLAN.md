@@ -58,7 +58,13 @@ Annahmen, vor dem Start bestätigen: Repository `thorsten/singoldtakt.de`, lokal
 
 ## 3. Datenquellen
 
-### 3.1 DB Timetables (live)
+### 3.1 DB Timetables (live) – abgelöst durch OpenBoards
+
+> **Stand 21.12.2026:** Timetables nimmt keine neuen Abos mehr an und wird Mitte 2027 abgeschaltet. Der Sammler
+> nutzt stattdessen **OpenBoards** (`POST /departures`, `POST /arrivals`, JSON), Spezifikation in
+> `docs/OpenBoards-1.0.3.json`, Begründung und Unterschiede in `docs/DECISIONS.md`. Der folgende Text beschreibt
+> den ursprünglichen Plan.
+
 
 - **Zugang:** DB API Marketplace, Anwendung anlegen, Timetables im kostenlosen Plan abonnieren.
   Jede Anfrage trägt die Kopfzeilen `DB-Client-Id` und `DB-Api-Key`.
@@ -179,10 +185,10 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
 - [ ] Platzhalterseite live auf `singoldtakt.de`, Deployment aus der Action
 
 ### Phase 1: Sammler (so früh wie möglich live)
-- [ ] `TimetableParser` aus `starter/` übernehmen, mit echten XML-Antworten als Fixtures testen
+- [ ] ~~`TimetableParser` aus `starter/` übernehmen~~ Parser für OpenBoards (`BoardParser`), mit echten JSON-Antworten als Fixtures testen
 - [x] Entities und Migrationen für `stops`, `fetch_log`, `raw_changes`
-- [x] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`), Ablauf wie
-      `starter/public/collect.php`: Plan für vier Stunden, dann alle Änderungen
+- [x] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`); statt Plan und Änderungen
+      Abfahrts- und Ankunftstafel von OpenBoards für drei Stunden zurück bis drei voraus
 - [x] HTTP-Aufrufe in Tests gemockt
 - [ ] Cronjob im KAS, alle fünf bis zehn Minuten
 - [x] Warnmail, wenn der letzte erfolgreiche Abruf älter als 30 Minuten ist
@@ -254,11 +260,14 @@ Wie in der `CLAUDE.md` von Singoldstrom, soweit übertragbar. Besonders:
 
 ## 10. Offene Punkte
 
-- Feldnamen und Basisadresse der Timetables-Schnittstelle gegen die Dokumentation prüfen (3.1).
+- ~~Feldnamen und Basisadresse der Timetables-Schnittstelle gegen die Dokumentation prüfen (3.1).~~ Ersetzt: OpenBoards
+  gegen echte Antworten prüfen (Bahnhofsnummer mit oder ohne führende Null, `transport.category` für RE und BRB).
+- Lizenz und Quellenangabe für OpenBoards klären.
 - Kürzestes Cron-Intervall im KAS klären; Singoldstrom nutzt zehn Minuten.
 - Stabilität der Zugnummern über das Jahr prüfen (5.3).
-- Liefert `/fchg` einen Halt auch noch kurz nach der Abfahrt, sodass die letzte Verspätung sicher
-  erfasst wird? Mit den Rohantworten aus der ersten Woche prüfen.
-- Züge, die in Schwabmünchen enden: Im Archiv steht als Ziel „Schwabmünchen“, im Starter-Parser bleibt
-  das Ziel leer. Einheitlich behandeln.
+- ~~Liefert `/fchg` einen Halt auch noch kurz nach der Abfahrt?~~ Geklärt laut Spezifikation: OpenBoards liefert bis
+  30 Tage zurück, abgefahrene Züge mit `timeType=REAL`. Mit den Rohantworten der ersten Woche bestätigen.
+- ~~Züge, die in Schwabmünchen enden: Ziel einheitlich behandeln.~~ Geklärt: OpenBoards liefert das Ziel der Fahrt,
+  also „Schwabmünchen“ wie im Archiv.
+- Läuft das Archiv `piebro/deutsche-bahn-data` nach dem Ende von Timetables (Mitte 2027) weiter?
 - Lizenztext und Namensnennung für das Archiv im Footer final formulieren.
