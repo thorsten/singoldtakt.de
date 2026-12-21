@@ -180,12 +180,12 @@ In Phase 4 als `docs/DESIGN.md` festhalten.
 
 ### Phase 1: Sammler (so früh wie möglich live)
 - [ ] `TimetableParser` aus `starter/` übernehmen, mit echten XML-Antworten als Fixtures testen
-- [ ] Entities und Migrationen für `stops`, `fetch_log`, `raw_changes`
-- [ ] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`), Ablauf wie
+- [x] Entities und Migrationen für `stops`, `fetch_log`, `raw_changes`
+- [x] Interner Endpunkt `/api/internal/cron/timetable` mit Token (`hash_equals`), Ablauf wie
       `starter/public/collect.php`: Plan für vier Stunden, dann alle Änderungen
-- [ ] HTTP-Aufrufe in Tests gemockt
+- [x] HTTP-Aufrufe in Tests gemockt
 - [ ] Cronjob im KAS, alle fünf bis zehn Minuten
-- [ ] Warnmail, wenn der letzte erfolgreiche Abruf älter als 30 Minuten ist
+- [x] Warnmail, wenn der letzte erfolgreiche Abruf älter als 30 Minuten ist
 - **Meilenstein:** Nach 24 Stunden stehen alle Fahrten des Tages in `stops`, `fetch_log` zeigt
   durchgehend Status 200. Stichprobe gegen die Anzeige am Bahnhof oder im Navigator.
 

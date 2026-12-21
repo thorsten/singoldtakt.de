@@ -42,3 +42,53 @@ In der Arbeitsumgebung von Claude gibt es weder Docker noch MariaDB. Die Checks 
 PHPUnit und `migrations-check` gegen SQLite (`DATABASE_URL=sqlite:///%kernel.project_dir%/var/data_test.db`,
 `tests/bootstrap.php` lässt das zu), Playwright und Lighthouse mit dem Chromium des Systems (`CHROME_PATH`).
 Gegen MariaDB prüft die CI.
+
+## Zeiten in UTC statt Ortszeit (Phase 1)
+
+Der Starter speichert Ortszeit (`DATETIME` in Europe/Berlin). Hier wird wie bei Singoldstrom in UTC gespeichert;
+der Kernel setzt UTC als Standard, die Umrechnung in Ortszeit passiert erst in der API. So ist die doppelte Stunde
+beim Wechsel auf die Winterzeit eindeutig. Der Parser rechnet die Ortszeiten der Schnittstelle (`JJMMTTHHMM`) beim
+Einlesen um. Beim Archiv-Import (Phase 2) muss dieselbe Umrechnung gelten.
+
+## Sollfahrplan: eine Stunde zurück bis fünf voraus (Phase 1)
+
+Der Plan nennt vier Stunden je Lauf (Starter: −1 bis +2). Fällt der Cron länger als etwa eine Stunde aus, fehlen bei
+diesem Fenster Halte ohne Änderung ganz, und Halte mit Änderung bleiben ohne Zugart und Planzeit. Mit −1 bis +5
+überbrückt der Sammler Ausfälle bis rund fünf Stunden, für sieben statt vier Plan-Anfragen je Lauf (acht mit `fchg`).
+Bei einem Lauf alle fünf Minuten sind das 96 Anfragen je Stunde. Einstellbar in `config/packages/singoldtakt.yaml`.
+Prüfen, sobald das Abruflimit des Abos bekannt ist.
+
+## Rohantworten nur von `fchg` (Phase 1)
+
+Wie im Starter: Nur die Änderungsabfrage wird komprimiert in `raw_changes` gespeichert. Der Sollfahrplan lässt sich
+innerhalb des Fensters der Schnittstelle erneut abrufen, die Änderungen nicht.
+
+## Ziel und Herkunft bei Zügen, die hier enden oder beginnen (Phase 1, offener Punkt aus Abschnitt 10)
+
+Im Archiv steht bei Zügen, die in Schwabmünchen enden, das Ziel „Schwabmünchen“; der Starter ließ es leer. Der Parser
+setzt jetzt wie das Archiv den Bahnhofsnamen aus dem Attribut `station` der Antwort ein: als Ziel, wenn ein Halt eine
+Ankunft mit Laufweg, aber keine Abfahrt hat; als Herkunft im umgekehrten Fall. Nur aus Plandaten (mit Laufweg),
+damit eine Änderungsantwort ohne Abfahrt nie fälschlich „endet hier“ behauptet. Ob `station` in echten Antworten
+so heißt, zeigt der erste Abruf.
+
+## Warnung bei veraltetem Sammler: Mail aus der App und Watchdog in GitHub Actions (Phase 1)
+
+Jeder Lauf prüft, ob der letzte erfolgreiche Abruf von `fchg` älter als 30 Minuten ist, und schickt dann eine
+Warnmail (höchstens alle sechs Stunden, Muster von Singoldstrom). Das deckt Fehler der Schnittstelle ab
+(Zugang abgelaufen, Limit, Ausfall), aber nicht den Ausfall des Cronjobs selbst: Läuft nichts, prüft auch nichts.
+Dafür fragt `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` ab und schlägt fehl, wenn der Sammler
+veraltet ist; GitHub meldet fehlgeschlagene Läufe per Mail. Kein zusätzliches Secret nötig, weil `/api/meta`
+öffentlich ist und nur Zeitpunkt und Status nennt. Aktiv erst mit der Repository-Variable `WATCHDOG=on`.
+
+## Bahnhofsnummer: `08005444` aus dem Archiv, Form noch offen (Phase 1)
+
+Die Nummer stammt aus `bahn.duckdb` (`SELECT DISTINCT eva FROM smue`). Die Timetables-Schnittstelle nutzt in ihren
+Beispielen die siebenstellige Form ohne führende Null (`8005444`). Konfiguriert ist vorerst der Wert aus dem Archiv;
+der erste echte Abruf (`make samples`, bzw. `bin/console app:timetable:fetch-samples var/timetables 8005444` zum
+Vergleich) zeigt, welche Form die Schnittstelle annimmt.
+
+## Parallele Läufe: keine Sperre (Phase 1)
+
+Jede Anfrage hat 20 Sekunden Timeout, ein Lauf dauert also höchstens rund drei Minuten und damit weniger als der
+Abstand der Cronjobs. Eine Sperre (symfony/lock) bringt deshalb wenig; überschneiden sich zwei Läufe doch, scheitert
+höchstens das Einfügen eines neuen Halts am Primärschlüssel, und der nächste Lauf holt ihn nach.

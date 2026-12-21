@@ -22,10 +22,20 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
 
    Ohne `CRON_TOKEN`/`IMPORT_TOKEN` in `.env.local` lehnen die internen Endpoints jede Anfrage ab
    (die Defaults in `.env` sind leer, die lokalen Dev-Tokens stehen nur in `.env.dev`).
-   Die Zugangsdaten für DB Timetables kommen in Phase 1 dazu.
+   Dazu die Zugangsdaten für DB Timetables aus dem DB API Marketplace:
+
+   ```dotenv
+   DB_CLIENT_ID=<Client-ID der Anwendung>
+   DB_API_KEY=<API-Key der Anwendung>
+   ```
 5. **GitHub Secrets** (Environment `production`): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `IMPORT_TOKEN`
    (gleicher Wert wie in `.env.local`). Optional als Variablen: `APP_URL`, `FTP_SERVER_DIR`.
-6. **Cronjob** im KAS: folgt in Phase 1 (Sammler).
+6. **Cronjob** im KAS, so oft wie möglich (Ziel: alle 5 Minuten, höchstens alle 10):
+   `https://singoldtakt.de/api/internal/cron/timetable?token=<CRON_TOKEN>`
+   Jeder Aufruf holt den Sollfahrplan (eine Stunde zurück bis fünf voraus) und alle Änderungen. Lokal dasselbe mit
+   `make collect`.
+7. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
+   `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` und schlägt fehl, wenn der Sammler veraltet ist.
 
 ## Ablauf eines Deploys
 
