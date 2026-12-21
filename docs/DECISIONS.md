@@ -177,3 +177,40 @@ Alle 13 Monate aus `bahn.duckdb` exportiert, in eine lokale SQLite-Datenbank imp
 Rangliste und 07:00 nach Wochentag wie in Abschnitt 6. Der Umweg über UTC ändert nichts. Gegen MariaDB auf dem Server
 ist die Prüfung noch offen.
 
+## Ein Zug ist eine feste Uhrzeit (Phase 3, Abschnitt 5.3)
+
+Die 13 Monate zeigen: Nummern bleiben über den Fahrplanwechsel meist gleich, die Planzeit rückt um eine bis zwei
+Minuten (RE 57411: 09:29, ab 14.12.2025 09:30). Dieselbe Nummer fährt aber auch parallel zu zwei Zeiten (BRB 62733 um
+07:37 und um 07:48), an manchen Tagen ein kürzeres Ziel (RE 57410 nach Kempten oder Buchloe), und Nummern von
+Ersatzzügen werden für andere Züge wiederverwendet (98923 bei einem RE um 07:00 und einer BRB um 09:48). Ein erster
+Versuch mit „Nummer zuerst, bis 30 Minuten Abstand“ hat 07:37 und 07:48 zu einem Zug verschmolzen (39,7 % fielen auf
+28,7 %). Deshalb: Ein Zug ist eine Uhrzeit, die Planzeit darf höchstens 5 Minuten wandern, die Zugart bleibt gleich.
+Innerhalb davon gewinnt eine bekannte Nummer (auch mit anderem Ziel), sonst das gleiche Ziel, sonst ist es ein neuer
+Zug. Angezeigt werden Zeit und Ziel der letzten Fahrt. Abweichung von 5.3: Die Nummer allein reicht nicht.
+Ergebnis: 193 Züge, davon 92 mit mindestens 50 Fahrten. Die acht auffälligsten Züge sind dieselben wie in
+Abschnitt 6; wo die Planzeit um eine Minute gewandert ist, zählen beide Fahrpläne zusammen (09:30 RE: 42,1 % statt
+39,0 % nur für 09:30).
+
+## trips, trains und train_stats (Phase 3)
+
+`trips` wird je Ortstag neu gebaut (alte Fahrten des Tages löschen, aus `stops` und `archive_stops` neu
+zusammenfassen), `trains` bleibt bestehen, damit die IDs in `/zug/{id}` stabil sind. Neu gebaut wird im ersten
+Cronlauf eines Tages (gestern und vorgestern), nach jedem Archiv-Import (die Tage des Imports) und mit
+`app:stats:rebuild`. `train_stats` wird danach jedes Mal ganz neu gerechnet (reines SQL, für 30.000 Fahrten schnell):
+je Zug gesamt, nach Wochentag und Monat; für den Bahnhof gesamt, nach Wochentag, Monat, Stunde und Zugart je
+Richtung. Quoten beziehen sich auf den ganzen gespeicherten Zeitraum, jede Antwort nennt ihn (`period`).
+
+## Rangliste und Abfahrtstafel (Phase 3)
+
+Die Quote eines Zugs erscheint erst ab 50 Fahrten (`app.stats.min_trips`), damit ein Zug mit drei Fahrten nicht mit
+100 % oben steht. In der Rangliste stehen nur Züge, die in den letzten 60 Tagen gefahren sind
+(`app.stats.active_days`), alte Fahrpläne fallen so heraus. Die Abfahrtstafel zeigt die nächsten drei Stunden, höchstens
+zwölf Abfahrten, auch Züge, die planmäßig schon weg sind, aber verspätet noch nicht. Quoten kommen als Prozent mit
+einer Nachkommastelle, die Zählwerte stehen daneben.
+
+## Stundenwerte für das ganze Jahr (Phase 3)
+
+Neu gerechnet über 11/2025 bis 11/2026 nach dem Zusammenfassen der Zugteile: Spitzen um 7 Uhr (27,7 %), 21 Uhr
+(30,3 %) und 23 Uhr (49,9 %), am wenigsten um 12 und 14 Uhr (5,2 und 5,5 %). Die „1 bis 3 % mittags“ aus Abschnitt 6
+galten nur für 11/2026 vor dem Zusammenfassen.
+

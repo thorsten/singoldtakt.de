@@ -206,16 +206,18 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
       (DuckDB in der Action, Hugging-Face-Token als Secret): `import-archive.yml`, erster echter Lauf noch offen
 - [x] Überschneidung von Archiv und Live-Daten: Live gewinnt, Archiv füllt nur Lücken
 - **Meilenstein:** Zahlen aus Abschnitt 6 lassen sich aus der Datenbank reproduzieren (`make history-check`).
-  Lokal mit SQLite erreicht (siehe `docs/DECISIONS.md`), auf dem Server nach dem Import offen.
+  Lokal mit SQLite erreicht (siehe `docs/DECISIONS.md`); auf dem Server dieselben 29.882 Zeilen importiert.
 
 ### Phase 3: Auswertung und API
-- [ ] Zusammenfassen doppelter Zugteile zu `trips` (5.2)
-- [ ] Wiedererkennen eines Zugs über die Zeit (5.3), mit Tests für Nummernwechsel und Zeitverschiebung
-- [ ] Verdichtung zu `train_stats`, täglich im ersten Cronlauf nach Mitternacht
-- [ ] API: `/api/board` (nächste Abfahrten mit Live-Status und Quote), `/api/ranking`,
+- [x] Zusammenfassen doppelter Zugteile zu `trips` (5.2)
+- [x] Wiedererkennen eines Zugs über die Zeit (5.3), mit Tests für Nummernwechsel und Zeitverschiebung
+      (Regel angepasst: ein Zug ist eine Uhrzeit, siehe `docs/DECISIONS.md`)
+- [x] Verdichtung zu `train_stats`, täglich im ersten Cronlauf nach Mitternacht
+- [x] API: `/api/board` (nächste Abfahrten mit Live-Status und Quote), `/api/ranking`,
       `/api/compare` (Zugart je Richtung), `/api/trains/{id}`, `/api/station/months`,
-      `/api/station/hours`, `/api/hero` (Zahl und Text je Tageszeit)
-- [ ] Stundenwerte für das ganze Jahr neu berechnen
+      `/api/station/hours`
+- [ ] API: `/api/hero` (Zahl und Text je Tageszeit), wartet auf den Referenz-Entwurf als Datei im Repository
+- [x] Stundenwerte für das ganze Jahr neu berechnen
 
 ### Phase 4: Startseite
 - [ ] `docs/DESIGN.md` aus dem Referenz-Entwurf und den Tokens von Singoldstrom
