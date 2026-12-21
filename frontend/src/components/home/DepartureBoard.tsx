@@ -40,7 +40,7 @@ export function DepartureBoard({ period }: { period: PeriodName }) {
       lead="Was die Anzeige sagt, und was der Zug übers Jahr wirklich gemacht hat."
       aside={
         board.status === 'ok' ? (
-          <span className="border-2 border-hero px-2 py-1 font-mono text-xs font-bold dark:border-line">
+          <span className="border-2 border-hero px-2 py-1 font-figures tabular-nums text-xs font-bold dark:border-line">
             Live · Stand {clock(board.data.generatedAt)}
           </span>
         ) : undefined
@@ -54,12 +54,12 @@ export function DepartureBoard({ period }: { period: PeriodName }) {
         <div>
           <table className="w-full border-t-2 border-hero text-left dark:border-line">
             <thead>
-              <tr className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                <th scope="col" className="py-3 font-medium">Ab</th>
-                <th scope="col" className="hidden py-3 font-medium sm:table-cell">Zug</th>
-                <th scope="col" className="py-3 font-medium">Ziel</th>
-                <th scope="col" className="py-3 font-medium">Anzeige</th>
-                <th scope="col" className="py-3 text-right font-medium sm:text-left">
+              <tr className="font-figures tabular-nums text-[11px] uppercase tracking-widest text-muted">
+                <th scope="col" className="py-3 font-semibold">Ab</th>
+                <th scope="col" className="hidden py-3 font-semibold sm:table-cell">Zug</th>
+                <th scope="col" className="py-3 font-semibold">Ziel</th>
+                <th scope="col" className="py-3 font-semibold">Anzeige</th>
+                <th scope="col" className="py-3 text-right font-semibold sm:text-left">
                   <span className="sm:hidden">Jahr</span>
                   <span className="hidden sm:inline">Übers Jahr zu spät oder weg</span>
                 </th>
@@ -83,10 +83,10 @@ function Row({ departure, minTrips }: { departure: Departure; minTrips: number }
   const red = rate !== null && rate >= RED.train;
   return (
     <tr className="border-b border-line">
-      <td className="py-4 pr-2 font-mono text-lg font-medium sm:pr-3 sm:text-2xl">{departure.time}</td>
-      <td className="hidden py-4 font-mono text-xs sm:table-cell">{departure.type ?? '?'}</td>
+      <td className="py-4 pr-2 font-figures tabular-nums text-lg font-semibold sm:pr-3 sm:text-2xl">{departure.time}</td>
+      <td className="hidden py-4 font-figures tabular-nums text-xs sm:table-cell">{departure.type ?? '?'}</td>
       <td className="py-4 pr-3 font-bold [overflow-wrap:anywhere]">
-        <span className="block font-mono text-[11px] font-normal text-muted sm:hidden">{departure.type ?? '?'}</span>
+        <span className="block font-figures tabular-nums text-[11px] font-normal text-muted sm:hidden">{departure.type ?? '?'}</span>
         {departure.history === null ? (
           (departure.destination ?? '?')
         ) : (
@@ -104,7 +104,7 @@ function Row({ departure, minTrips }: { departure: Departure; minTrips: number }
             <div className="hidden w-full sm:block">
               <Bar value={rate} red={red} />
             </div>
-            <span className={`w-12 shrink-0 text-right font-mono font-bold sm:w-14 ${red ? 'text-problem sm:text-text' : ''}`}>
+            <span className={`w-12 shrink-0 text-right font-figures tabular-nums font-bold sm:w-14 ${red ? 'text-problem sm:text-text' : ''}`}>
               {percent(rate)}
             </span>
           </div>

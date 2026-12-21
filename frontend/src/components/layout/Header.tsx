@@ -19,7 +19,7 @@ export function CollectorStatus() {
   const lastSuccess = meta.status === 'ok' ? meta.data.collector.lastSuccess : null;
   const stale = meta.status === 'ok' && meta.data.collector.stale;
   return (
-    <p className="hidden items-center gap-2 font-mono text-xs text-hero-muted sm:flex">
+    <p className="hidden items-center gap-2 font-figures tabular-nums text-xs text-hero-muted sm:flex">
       <span aria-hidden="true" className={`h-2 w-2 rounded-full ${stale ? 'bg-problem' : 'bg-[#4ade80]'} ${lastSuccess === null ? 'invisible' : ''}`} />
       {lastSuccess === null ? (
         <span className="invisible">Schwabmünchen · Stand 00:00</span>

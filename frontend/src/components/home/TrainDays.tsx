@@ -32,10 +32,10 @@ export function TrainDays({ trainId }: { trainId: number | null }) {
       <dl className="border-t-2 border-hero pt-3 dark:border-line">
         {train.data.weekdays.map((day) => (
           <div key={day.weekday} className="flex items-center gap-3 py-1">
-            <dt className="w-8 font-mono text-xs font-bold">{WEEKDAYS[day.weekday - 1]}</dt>
+            <dt className="w-8 font-figures tabular-nums text-xs font-bold">{WEEKDAYS[day.weekday - 1]}</dt>
             <dd className="flex flex-1 items-center gap-3">
               <Bar value={day.problemRate} red={(day.problemRate ?? 0) >= RED.weekday} />
-              <span className="w-14 shrink-0 text-right font-mono text-xs font-bold">{percent(day.problemRate)}</span>
+              <span className="w-14 shrink-0 text-right font-figures tabular-nums text-xs font-bold">{percent(day.problemRate)}</span>
             </dd>
           </div>
         ))}

@@ -69,13 +69,13 @@ export function RankingSection({ all, months }: { all: ApiState<RankingResponse>
                 <span className={`w-8 font-display text-4xl font-bold ${index === 0 ? 'text-problem' : ''}`}>{index + 1}</span>
                 <div className="min-w-0 flex-1">
                   <a href={`/zug/${row.train.id}`} className="flex flex-wrap items-baseline gap-x-2 hover:underline">
-                    <span className="font-mono text-lg font-medium">{row.train.time}</span>
+                    <span className="font-figures tabular-nums text-lg font-semibold">{row.train.time}</span>
                     <span className="text-sm">{row.train.destination}</span>
                   </a>
-                  <p className="mb-1 font-mono text-[11px] text-muted">{row.train.type}</p>
+                  <p className="mb-1 font-figures tabular-nums text-[11px] text-muted">{row.train.type}</p>
                   <Bar value={row.problemRate} red={red} />
                 </div>
-                <span className="w-14 text-right font-mono text-lg font-bold">{percent(row.problemRate)}</span>
+                <span className="w-14 text-right font-figures tabular-nums text-lg font-bold">{percent(row.problemRate)}</span>
               </li>
             );
           })}

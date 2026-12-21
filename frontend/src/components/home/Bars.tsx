@@ -36,7 +36,7 @@ export function Columns({ columns, height, caption }: { columns: Column[]; heigh
         {columns.map((column) => (
           <div key={column.key} className="flex h-full min-w-0 flex-1 flex-col justify-end">
             {column.showValue && (
-              <span className="mb-1 whitespace-nowrap text-center font-mono text-[11px] font-bold">{Math.round(column.value ?? 0)}
+              <span className="mb-1 whitespace-nowrap text-center font-figures tabular-nums text-[11px] font-bold">{Math.round(column.value ?? 0)}
                 {column.unit ?? ''}
               </span>
             )}
@@ -49,7 +49,7 @@ export function Columns({ columns, height, caption }: { columns: Column[]; heigh
       </div>
       <div className="mt-2 flex gap-1 sm:gap-1.5" aria-hidden="true">
         {columns.map((column) => (
-          <span key={column.key} className="min-w-0 flex-1 text-center font-mono text-[11px] text-muted">
+          <span key={column.key} className="min-w-0 flex-1 text-center font-figures tabular-nums text-[11px] text-muted">
             {column.label}
           </span>
         ))}

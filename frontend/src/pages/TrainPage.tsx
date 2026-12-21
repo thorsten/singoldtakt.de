@@ -59,7 +59,7 @@ export function TrainPage({ id }: { id: number }) {
     <>
       <div className="bg-hero pb-14 pt-6 text-white">
         <div className="container-page">
-          <p className="font-mono text-xs uppercase tracking-widest text-sun">
+          <p className="font-figures tabular-nums text-xs uppercase tracking-widest text-sun">
             Ab Schwabmünchen · {info.direction === 'augsburg' ? 'nach Augsburg' : 'Richtung Süden'}
           </p>
           <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
@@ -78,7 +78,7 @@ export function TrainPage({ id }: { id: number }) {
               {facts.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-sm text-hero-muted">{label}</dt>
-                  <dd className="font-mono text-2xl font-bold">{value}</dd>
+                  <dd className="font-figures tabular-nums text-2xl font-bold">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -95,10 +95,10 @@ export function TrainPage({ id }: { id: number }) {
             <dl className="border-t-2 border-hero pt-3 dark:border-line">
               {weekdays.map((day) => (
                 <div key={day.weekday} className="flex items-center gap-3 py-1">
-                  <dt className="w-8 font-mono text-xs font-bold">{WEEKDAYS[day.weekday - 1]}</dt>
+                  <dt className="w-8 font-figures tabular-nums text-xs font-bold">{WEEKDAYS[day.weekday - 1]}</dt>
                   <dd className="flex flex-1 items-center gap-3">
                     <Bar value={day.problemRate} red={(day.problemRate ?? 0) >= RED.weekday} />
-                    <span className="w-14 shrink-0 text-right font-mono text-xs font-bold">{percent(day.problemRate)}</span>
+                    <span className="w-14 shrink-0 text-right font-figures tabular-nums text-xs font-bold">{percent(day.problemRate)}</span>
                   </dd>
                 </div>
               ))}
@@ -123,18 +123,18 @@ export function TrainPage({ id }: { id: number }) {
         <Section title="Die letzten Fahrten" lead="Planmäßige Abfahrt und was daraus wurde. Ab sechs Minuten zählt eine Fahrt als zu spät.">
           <table className="w-full border-t-2 border-hero text-left dark:border-line">
             <thead>
-              <tr className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                <th scope="col" className="py-3 font-medium">Tag</th>
-                <th scope="col" className="py-3 font-medium">Ab</th>
-                <th scope="col" className="py-3 font-medium">Ergebnis</th>
-                <th scope="col" className="hidden py-3 font-medium sm:table-cell">Quelle</th>
+              <tr className="font-figures tabular-nums text-[11px] uppercase tracking-widest text-muted">
+                <th scope="col" className="py-3 font-semibold">Tag</th>
+                <th scope="col" className="py-3 font-semibold">Ab</th>
+                <th scope="col" className="py-3 font-semibold">Ergebnis</th>
+                <th scope="col" className="hidden py-3 font-semibold sm:table-cell">Quelle</th>
               </tr>
             </thead>
             <tbody>
               {recent.map((trip) => (
                 <tr key={trip.planned} className="border-b border-line">
                   <td className="py-3 pr-3">{DATE.format(new Date(trip.planned))}</td>
-                  <td className="py-3 pr-3 font-mono">{clock(trip.planned)}</td>
+                  <td className="py-3 pr-3 font-figures tabular-nums">{clock(trip.planned)}</td>
                   <td className={`py-3 pr-3 ${trip.problem ? 'font-bold text-problem' : ''}`}>
                     {outcome(trip)}
                     {trip.parts > 1 && <span className="ml-2 text-xs font-normal text-muted">{trip.parts} Zugteile</span>}

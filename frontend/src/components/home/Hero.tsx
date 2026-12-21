@@ -12,7 +12,7 @@ export function Hero({ hero, months, stationRate }: { hero: HeroResponse; months
   return (
     <div className="container-page pb-14 pt-6">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Tageszeit">
-        <span className="mr-2 font-mono text-xs uppercase tracking-widest text-hero-muted">Tageszeit</span>
+        <span className="mr-2 font-figures tabular-nums text-xs uppercase tracking-widest text-hero-muted">Tageszeit</span>
         {ORDER.map((name) => (
           <button
             key={name}
@@ -29,7 +29,7 @@ export function Hero({ hero, months, stationRate }: { hero: HeroResponse; months
       </div>
       <div className="mt-10 grid items-center gap-8 lg:grid-cols-2">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-sun">{text.kicker}</p>
+          <p className="font-figures tabular-nums text-xs uppercase tracking-widest text-sun">{text.kicker}</p>
           <p className="mt-2 font-display text-[96px] font-bold leading-none text-sun sm:text-[160px]" aria-live="polite">
             {text.figure ?? '–'}
           </p>

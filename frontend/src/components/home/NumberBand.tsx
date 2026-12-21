@@ -39,7 +39,7 @@ export function NumberBand({ total, compare, months }: { total: Counts; compare:
           <div key={item.text}>
             <dt className="sr-only">{item.text}</dt>
             <dd>
-              <span className="block font-mono text-3xl font-bold sm:text-4xl">{item.figure}</span>
+              <span className="block font-figures tabular-nums text-3xl font-bold sm:text-4xl">{item.figure}</span>
               <span className="mt-2 block text-sm" aria-hidden="true">
                 {item.text}
               </span>

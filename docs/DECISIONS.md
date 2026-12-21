@@ -275,3 +275,9 @@ Die Methodik fasst `docs/PLAN.md` Abschnitt 5 und die Entscheidungen hier zusamm
 (Zug als Uhrzeit, Schwellen, Lücken), und nennt Zeitraum und Zahl der Fahrten aus der API. Ändert sich eine Regel,
 gehört die Seite mit in denselben Commit.
 
+## Zahlen in Nunito Sans statt JetBrains Mono (Phase 5)
+
+Der Entwurf setzte Uhrzeiten, Prozente und kleine Labels in JetBrains Mono. Im Betrieb gefiel die Schrift nicht.
+Jetzt stehen sie in der Textschrift Nunito Sans mit tabellarischen Ziffern (`tabular-nums`), sodass Zahlen trotzdem
+bündig untereinanderstehen. Zwei Schriftdateien weniger; das Paket `@fontsource/jetbrains-mono` ist entfernt.
+

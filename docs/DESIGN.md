@@ -27,7 +27,8 @@ Selbst gehostet über `@fontsource` (nur Latin), keine Anfragen an Dritte:
 
 - Überschriften: Prompt 700
 - Text: Nunito Sans 400, 600, 700
-- Uhrzeiten und Zahlen: JetBrains Mono 500, 700
+- Uhrzeiten und Zahlen: Nunito Sans mit gleich breiten Ziffern (`font-figures tabular-nums`), damit Uhrzeiten und
+  Prozente untereinanderstehen. Der Entwurf sah JetBrains Mono vor; sie wurde am 21.12.2026 auf Wunsch ersetzt.
 
 Ersatzschriften mit `size-adjust` verhindern Sprünge beim Nachladen (`app.css`).
 

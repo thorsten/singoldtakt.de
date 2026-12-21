@@ -53,15 +53,15 @@ export function CompareSection({ compare, months }: { compare: CompareResponse; 
 function Card({ dark, title, brb, re, note }: { dark: boolean; title: string; brb: number | null; re: number | null; note: string | null }) {
   return (
     <div className={dark ? 'bg-hero p-8 text-white' : 'border-2 border-hero p-8 dark:border-line'}>
-      <h3 className={`font-mono text-xs uppercase tracking-widest ${dark ? 'text-sun' : 'text-muted'}`}>{title}</h3>
+      <h3 className={`font-figures tabular-nums text-xs uppercase tracking-widest ${dark ? 'text-sun' : 'text-muted'}`}>{title}</h3>
       <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
         <div className="flex flex-col-reverse">
           <dt className="text-sm">BRB</dt>
-          <dd className={`font-mono text-4xl font-bold sm:text-5xl ${dark ? 'text-sun' : ''}`}>{percent(brb, true)}</dd>
+          <dd className={`font-figures tabular-nums text-4xl font-bold sm:text-5xl ${dark ? 'text-sun' : ''}`}>{percent(brb, true)}</dd>
         </div>
         <div className="flex flex-col-reverse">
           <dt className="text-sm">RE</dt>
-          <dd className="font-mono text-4xl font-bold sm:text-5xl">{percent(re, true)}</dd>
+          <dd className="font-figures tabular-nums text-4xl font-bold sm:text-5xl">{percent(re, true)}</dd>
         </div>
       </dl>
       {note !== null && <p className={`mt-6 text-sm ${dark ? 'text-hero-muted' : 'text-muted'}`}>{note}</p>}
