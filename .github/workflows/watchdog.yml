@@ -1,0 +1,29 @@
+name: Watchdog
+
+# Prüft alle 30 Minuten, ob der Sammler lebt (/api/meta → collector.stale). Fällt der Cronjob im KAS ganz aus,
+# kann die App selbst keine Warnmail schicken; dann schlägt dieser Workflow fehl und GitHub benachrichtigt per Mail.
+# Erst aktiv, wenn die Repository-Variable WATCHDOG auf "on" steht (nach dem Einrichten des Cronjobs).
+# GitHub pausiert geplante Workflows nach 60 Tagen ohne Commit im Repository.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collector:
+    if: vars.WATCHDOG == 'on'
+    runs-on: ubuntu-latest
+    env:
+      APP_URL: ${{ vars.APP_URL || 'https://singoldtakt.de' }}
+    steps:
+      - name: Sammler frisch?
+        run: |
+          meta=$(curl -fsS "${APP_URL}/api/meta")
+          echo "${meta}" | jq .collector
+          if [ "$(echo "${meta}" | jq -r .collector.stale)" != "false" ]; then
+            echo "::error::Sammler veraltet: letzter erfolgreicher Abruf $(echo "${meta}" | jq -r .collector.lastSuccess)"
+            exit 1
+          fi
