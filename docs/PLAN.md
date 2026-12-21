@@ -81,7 +81,7 @@ Annahmen, vor dem Start bestätigen: Repository `thorsten/singoldtakt.de`, lokal
 
 - **Ort:** Hugging Face, `monthly_processed_data/data-JJJJ-MM.parquet`. Der Ordner
   `monthly_processed_data_plan` enthält Sollfahrpläne ohne Verspätungen und wird nicht gebraucht.
-- **Abdeckung:** alle Bahnhöfe erst seit 02.11.2025, davor nur die rund 100 größten. Für
+- **Abdeckung:** alle Bahnhöfe erst seit 02.11.2025 (für Schwabmünchen erste Zeile am 03.11.2025, 00:20), davor nur die rund 100 größten. Für
   Schwabmünchen also ab November 2025.
 - **Lizenz:** CC BY 4.0 (Deutsche Bahn).
 - **Spalten (Stand 11/2026):** `station_name`, `eva`, `train_type`, `train_number`, `line_number`,
@@ -199,12 +199,14 @@ Hinweis: Wer nicht auf Phase 0 warten will, lädt `starter/` unverändert hoch u
 Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später übernommen.
 
 ### Phase 2: Archiv-Import
-- [ ] Export der 13 Monate aus `bahn.duckdb` als JSON oder CSV (Tabelle `smue`, nur nötige Spalten)
-- [ ] Import-Endpunkt `/api/internal/import/archive` mit Bearer-Token, Muster wie der Import bei Singoldstrom
-- [ ] GitHub Action, die monatlich den neuen Monat aus dem Archiv holt, filtert und importiert
-      (DuckDB in der Action, Hugging-Face-Token als Secret)
-- [ ] Überschneidung von Archiv und Live-Daten: Live gewinnt, Archiv füllt nur Lücken
-- **Meilenstein:** Zahlen aus Abschnitt 6 lassen sich aus der Datenbank reproduzieren.
+- [x] Export der 13 Monate aus `bahn.duckdb` als JSON oder CSV (Tabelle `smue`, nur nötige Spalten):
+      `scripts/archive_export.py`, `make archive-export`
+- [x] Import-Endpunkt `/api/internal/import/archive` mit Bearer-Token, Muster wie der Import bei Singoldstrom
+- [x] GitHub Action, die monatlich den neuen Monat aus dem Archiv holt, filtert und importiert
+      (DuckDB in der Action, Hugging-Face-Token als Secret): `import-archive.yml`, erster echter Lauf noch offen
+- [x] Überschneidung von Archiv und Live-Daten: Live gewinnt, Archiv füllt nur Lücken
+- **Meilenstein:** Zahlen aus Abschnitt 6 lassen sich aus der Datenbank reproduzieren (`make history-check`).
+  Lokal mit SQLite erreicht (siehe `docs/DECISIONS.md`), auf dem Server nach dem Import offen.
 
 ### Phase 3: Auswertung und API
 - [ ] Zusammenfassen doppelter Zugteile zu `trips` (5.2)
@@ -270,4 +272,5 @@ Wie in der `CLAUDE.md` von Singoldstrom, soweit übertragbar. Besonders:
 - ~~Züge, die in Schwabmünchen enden: Ziel einheitlich behandeln.~~ Geklärt: OpenBoards liefert das Ziel der Fahrt,
   also „Schwabmünchen“ wie im Archiv.
 - Läuft das Archiv `piebro/deutsche-bahn-data` nach dem Ende von Timetables (Mitte 2027) weiter?
+- Ab welchem Tag liegt die Monatsdatei auf Hugging Face? Der Workflow läuft am 5.; schlägt er fehl, später manuell starten.
 - Lizenztext und Namensnennung für das Archiv im Footer final formulieren.

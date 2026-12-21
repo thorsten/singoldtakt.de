@@ -34,7 +34,14 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
    `https://singoldtakt.de/api/internal/cron/timetable?token=<CRON_TOKEN>`
    Jeder Aufruf holt Abfahrts- und Ankunftstafel (drei Stunden zurück bis drei voraus). Lokal dasselbe mit
    `make collect`. Lücken nachholen (bis 30 Tage): `bin/console app:timetable:collect --from "JJJJ-MM-TT HH:MM"`.
-7. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
+7. **Archiv:** Der Workflow `.github/workflows/import-archive.yml` holt am 5. jedes Monats den Vormonat aus
+   `piebro/deutsche-bahn-data` und schickt ihn an `/api/internal/import/archive` (Bearer `IMPORT_TOKEN`). Manuell
+   mit „Run workflow“ und einer Liste von Monaten, z. B. `2025-11 2025-12`. Optional als Secret `HF_TOKEN`
+   (Lesezugriff auf Hugging Face), ohne Token gilt die Drosselung für anonyme Zugriffe.
+   Erstbefüllung vom eigenen Rechner aus `bahn.duckdb` (braucht `pip install duckdb`):
+   `make archive-export`, danach jede Datei aus `var/archive/export/` per `curl` an den Endpunkt schicken oder die
+   Monate über den Workflow holen. Lokal: `make archive-import` und `make history-check`.
+8. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
    `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` und schlägt fehl, wenn der Sammler veraltet ist.
 
 ## Ablauf eines Deploys

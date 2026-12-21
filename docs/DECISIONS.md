@@ -131,3 +131,49 @@ Archiv, ist dort zu entscheiden. Gekürzte Antworten liegen als `tests/Fixtures/
 Jede Anfrage hat 20 Sekunden Timeout, ein Lauf dauert also höchstens rund 40 Sekunden und damit weniger als der
 Abstand der Cronjobs. Eine Sperre (symfony/lock) bringt deshalb wenig; überschneiden sich zwei Läufe doch, scheitert
 höchstens das Einfügen eines neuen Halts am Primärschlüssel, und der nächste Lauf holt ihn nach.
+
+## Archiv in eigener Tabelle `archive_stops` (Phase 2)
+
+Das Archiv kommt aus DB Timetables, seine Halt-IDs (`<Fahrt>-<JJMMTTHHMM>-<Halt-Nr.>`) teilt der Sammler (OpenBoards,
+`journeyId`) nicht, und die Felder unterscheiden sich (`delay_in_min`, Ausfall je Seite als Wahrheitswert). Deshalb
+eine eigene Tabelle statt einer Spalte `source` in `stops`. Schlüssel ist die Archiv-ID, ein erneuter Import desselben
+Monats aktualisiert die Zeilen. Zeiten werden aus Ortszeit (Europe/Berlin) nach UTC umgerechnet, die Bahnhofsnummer
+ohne führende Null gespeichert. Alle Zugarten werden übernommen, auch Bus, RB und DZ: Die Zahlen aus Abschnitt 6
+zählen sie mit (rund 100 von 29.564 Fahrten). Ob die Seite sie zeigt, entscheidet Phase 3.
+
+## Live gewinnt, Archiv füllt Lücken (Phase 2)
+
+`StopHistory` liest beide Tabellen. Eine Archivzeile zählt nur, wenn der Sammler keinen Halt mit derselben Zugnummer
+und Planzeit (Abfahrt, sonst Ankunft) hat. Archivzeilen werden nicht untereinander abgeglichen: Vom 13. bis 15.10.2026
+führt das Archiv BRB-Fahrten doppelt (zwei Fahrt-IDs, oft eine davon ausgefallen). Die Voranalyse hat sie als zwei
+Zugteile gezählt; ein Abgleich innerhalb des Archivs hätte den nicht ausgefallenen Teil verworfen und die Quote im
+Oktober von 12,6 auf 12,9 % gehoben.
+
+## Zählweise schon in Phase 2 (Phase 2)
+
+Der Meilenstein verlangt, die Zahlen aus Abschnitt 6 aus der Datenbank zu reproduzieren. Dafür braucht es die Regeln
+aus 5.1 und 5.2, also ein Stück Phase 3: `Trip::group` fasst Zugteile mit gleicher Planzeit, Zugart und gleichem
+Ziel zusammen (Verspätung als Maximum, Ausfall nur, wenn alle Teile ausfallen), `TripStats` zählt nach Monat,
+Richtung, Zug und Wochentag. Gespeichert wird noch nichts, `trips` und `train_stats` bleiben Phase 3.
+Die Regeln wurden an `bahn.duckdb` abgelesen und dort gegengeprüft: `zuege` lässt sich aus `smue` zeilengenau
+nachbauen. Planzeit ist die Abfahrt, sonst die Ankunft. Verspätung ist letzte bekannte Zeit minus Planzeit in ganzen
+Minuten; beim Sammler werden Sekunden abgeschnitten (5:59 zählt als 5). Richtung Augsburg heißt Ziel „Augsburg Hbf“,
+alles andere gilt als Süden, auch Züge, die in Schwabmünchen enden.
+
+## Ein Exportskript für beide Wege (Phase 2)
+
+`scripts/archive_export.py` (Python mit DuckDB) liest dieselben Spalten entweder aus `bahn.duckdb` (Erstbefüllung,
+lokal) oder aus der Parquet-Datei eines Monats auf Hugging Face (monatlicher Workflow) und schreibt je Monat eine
+JSON-Datei. DuckDB liest im Parquet nur die nötigen Spalten. Ein PHP-Weg hätte eine Parquet-Bibliothek gebraucht.
+Das Skript ist nicht mit PHPUnit getestet; geprüft wurde es gegen `bahn.duckdb` und gegen eine lokal aus `smue`
+geschriebene Parquet-Datei. Der Abruf von Hugging Face selbst ist in der Sandbox gesperrt und erst im ersten Lauf
+des Workflows geprüft.
+
+## Prüfung gegen Abschnitt 6 (Phase 2, Meilenstein)
+
+Alle 13 Monate aus `bahn.duckdb` exportiert, in eine lokale SQLite-Datenbank importiert und mit
+`bin/console app:history:check --until=2026-11` gezählt: 29.564 Fahrten, 15,4 % Problemquote, 1,0 % Ausfälle,
+11/2025 21,5 %, 11/2026 10,9 %, nach Augsburg BRB 9,5 % und RE 29,9 %, nach Süden BRB 10,4 % und RE 14,4 %, die
+Rangliste und 07:00 nach Wochentag wie in Abschnitt 6. Der Umweg über UTC ändert nichts. Gegen MariaDB auf dem Server
+ist die Prüfung noch offen.
+
