@@ -41,6 +41,12 @@ final class FrontendControllerTest extends WebTestCase
         // Inline script sets the theme before first paint
         static::assertStringContainsString('singoldtakt-theme', (string) $client->getResponse()->getContent());
         static::assertStringContainsString('public', (string) $client->getResponse()->headers->get('Cache-Control'));
+        static::assertSame(
+            'http://localhost/og-image.png',
+            $crawler->filter('meta[property="og:image"]')->attr('content'),
+        );
+        static::assertSame('summary_large_image', $crawler->filter('meta[name="twitter:card"]')->attr('content'));
+        static::assertFileExists(__DIR__ . '/../../public/og-image.png');
         // Only the start page preloads its API answers
         static::assertCount('/' === $path ? 4 : 0, $crawler->filter('link[rel="preload"][as="fetch"]'));
     }
