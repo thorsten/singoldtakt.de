@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * One request to the Timetables API, so gaps in the collector become visible. Status 0 means no answer
+ * One request to the OpenBoards API, so gaps in the collector become visible. Status 0 means no answer
  * (network error or timeout).
  */
 #[ORM\Entity(repositoryClass: FetchLogRepository::class)]

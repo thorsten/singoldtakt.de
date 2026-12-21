@@ -1,0 +1,29 @@
+{
+  "meta": {"consideredStopPlaces": ["8005444"], "truncatedTransportTypes": ["REGIONAL_TRAIN"]},
+  "administrations": [
+    {"administrationId": "syn-adm-re", "operatorCode": "SYNRE", "operatorName": "Beispielbahn RE"},
+    {"administrationId": "syn-adm-brb", "operatorCode": "SYNBRB", "operatorName": "Beispielbahn BRB"}
+  ],
+  "stopPlaces": [
+    {"evaNumber": "8005444", "localizedNames": [{"language": "deu", "name": "Schwabmünchen"}]},
+    {"evaNumber": "9900001", "localizedNames": [{"language": "deu", "name": "Beispielstadt Süd"}]},
+    {"evaNumber": "9900002", "localizedNames": [{"language": "deu", "name": "Beispielstadt Hbf"}]},
+    {"evaNumber": "9900003", "localizedNames": [{"language": "eng", "name": "Example City Central"}]}
+  ],
+  "arrivals": [
+    {
+      "arrivalId": "syn-a1", "journeyId": "syn-journey-1", "evaNumber": "8005444",
+      "timeSchedule": "2026-12-21T06:59:00+01:00", "time": "2026-12-21T07:11:00+01:00", "timeType": "REAL",
+      "platformSchedule": {"name": "2"}, "platform": {"name": "3"},
+      "transport": {"administrationId": "syn-adm-re", "category": "RE", "categoryInternal": "RE", "journeyDescription": "RE 99901", "journeyNumber": 99901, "operationalJourneyNumber": "99901", "type": "REGIONAL_TRAIN", "line": {"name": "RE99"}},
+      "journeyInfo": {"origin": {"evaNumber": "9900001"}, "destination": {"evaNumber": "9900002"}, "headerAdministrationId": "syn-adm-re", "headerJourneyNumber": 99901, "scheduledStartTime": "2026-12-21T06:10:00+01:00", "transportAtStart": {}, "type": "REGULAR"}
+    },
+    {
+      "arrivalId": "syn-a3", "journeyId": "syn-journey-3", "evaNumber": "8005444",
+      "timeSchedule": "2026-12-21T07:45:00+01:00", "time": "2026-12-21T07:45:00+01:00", "timeType": "SCHEDULE",
+      "platformSchedule": {"name": "3"}, "platform": {"name": "3"},
+      "transport": {"administrationId": "syn-adm-unknown", "category": "BRB", "categoryInternal": "RB", "journeyDescription": "BRB 99903", "journeyNumber": 99903, "operationalJourneyNumber": "99903", "type": "REGIONAL_TRAIN"},
+      "journeyInfo": {"origin": {"evaNumber": "9900003"}, "destination": {"evaNumber": "8005444"}, "headerAdministrationId": "syn-adm-brb", "headerJourneyNumber": 99903, "scheduledStartTime": "2026-12-21T07:00:00+01:00", "transportAtStart": {}, "type": "REGULAR"}
+    }
+  ]
+}

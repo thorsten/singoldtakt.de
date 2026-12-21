@@ -31,7 +31,14 @@ final class StopTest extends TestCase
             $first,
         );
         $stop->merge(
-            new ParsedStop('a', eva: '8005444', platformChanged: '3', depChanged: $changed, depStatus: 'c'),
+            new ParsedStop(
+                'a',
+                eva: '8005444',
+                platformChanged: '3',
+                depChanged: $changed,
+                depStatus: 'c',
+                depTimeType: 'PREVIEW',
+            ),
             $later,
         );
 
@@ -43,7 +50,26 @@ final class StopTest extends TestCase
         static::assertSame($planned, $stop->depPlanned);
         static::assertSame($changed, $stop->depChanged);
         static::assertSame('c', $stop->depStatus);
+        static::assertSame('PREVIEW', $stop->depTimeType);
         static::assertSame($first, $stop->firstSeen);
         static::assertSame($later, $stop->updatedAt);
+    }
+
+    public function testStatusOfACoveredSideIsTakenAsIs(): void
+    {
+        $now = new DateTimeImmutable('2026-12-21 05:00:00');
+        $stop = new Stop('a', '8005444', $now);
+        $stop->merge(
+            new ParsedStop('a', depStatus: 'c', depTimeType: 'SCHEDULE', arrStatus: 'c', arrTimeType: 'SCHEDULE'),
+            $now,
+        );
+
+        // The cancellation of the departure is withdrawn; the arrival is not part of this answer
+        $stop->merge(new ParsedStop('a', depTimeType: 'PREVIEW'), $now);
+
+        static::assertNull($stop->depStatus);
+        static::assertSame('PREVIEW', $stop->depTimeType);
+        static::assertSame('c', $stop->arrStatus);
+        static::assertSame('SCHEDULE', $stop->arrTimeType);
     }
 }

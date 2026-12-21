@@ -19,14 +19,14 @@ final class FetchLogRepository extends ServiceEntityRepository
         parent::__construct($registry, FetchLog::class);
     }
 
-    /** Time of the last change request that answered with 200: the measure for "collector is alive". */
-    public function lastSuccessfulChanges(): ?DateTimeImmutable
+    /** Time of the last departure board that answered with 200: the measure for "collector is alive". */
+    public function lastSuccessfulBoard(): ?DateTimeImmutable
     {
         $log = $this
             ->createQueryBuilder('f')
-            ->where('f.endpoint LIKE :changes')
+            ->where('f.endpoint = :endpoint')
             ->andWhere('f.httpStatus = 200')
-            ->setParameter('changes', '/fchg/%')
+            ->setParameter('endpoint', '/departures')
             ->orderBy('f.fetchedAt', 'DESC')
             ->setMaxResults(1)
             ->getQuery()

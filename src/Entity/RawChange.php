@@ -9,8 +9,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Compressed raw answer of the change request (fchg). Safety net in case the parser misses something: everything
- * can be read in again from here. Clean-up rule follows in phase 6.
+ * Compressed raw answer of a board request (OpenBoards /departures or /arrivals). Safety net in case the parser misses
+ * something: everything can be read in again from here. Clean-up rule follows in phase 6.
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'raw_changes')]
@@ -31,6 +31,8 @@ class RawChange
         public readonly DateTimeImmutable $fetchedAt,
         #[ORM\Column(type: Types::STRING, length: 12)]
         public readonly string $eva,
+        #[ORM\Column(type: Types::STRING, length: 60)]
+        public readonly string $endpoint,
         string $bodyGz,
     ) {
         $this->bodyGz = $bodyGz;

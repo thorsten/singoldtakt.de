@@ -9,79 +9,119 @@ use App\Entity\RawChange;
 use App\Entity\Stop;
 use App\Repository\StopRepository;
 use DateTimeImmutable;
-use DateTimeZone;
+use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * One run of the collector: the planned timetable for the hours around now, then all known changes. Both go into
- * `stops`; every request is logged in `fetch_log`. Running it twice does no harm.
+ * One run of the collector: departure and arrival board of the station for a window around now. Every answer is the
+ * current state of each train (schedule, forecast or real time), so a run simply updates `stops`. Every request is
+ * logged in `fetch_log`. Running it twice does no harm.
  *
  * Called by the console command app:timetable:collect and by the cron endpoint /api/internal/cron/timetable.
  */
 final readonly class TimetableCollector
 {
+    /** OpenBoards allows at most 50 entries per transport type and a window of at most 8 hours */
+    private const int MAX_ENTRIES = 50;
+
     public function __construct(
-        private TimetableClient $client,
-        private TimetableParser $parser,
+        private OpenBoardsClient $client,
+        private BoardParser $parser,
         private StopRepository $stops,
         private EntityManagerInterface $entityManager,
         private ClockInterface $clock,
+        private LoggerInterface $logger,
         #[Autowire('%app.station.eva%')]
         private string $eva,
-        #[Autowire('%app.timezone%')]
-        private string $timezone,
-        #[Autowire('%app.collector.plan_hours_back%')]
+        #[Autowire('%app.collector.hours_back%')]
         private int $hoursBack,
-        #[Autowire('%app.collector.plan_hours_ahead%')]
+        #[Autowire('%app.collector.hours_ahead%')]
         private int $hoursAhead,
         #[Autowire('%app.collector.keep_raw%')]
         private bool $keepRaw,
     ) {}
 
     /**
-     * @return list<array{endpoint: string, status: int, stops: int}>
+     * Window around now: trains of the last hours come with their real times, the next hours with schedule or forecast.
+     *
+     * @return list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>
      */
     public function collect(): array
     {
-        $now = $this->clock->now()->setTimezone(new DateTimeZone($this->timezone));
-        $results = [];
+        $now = $this->clock->now();
 
-        // 1. Planned timetable, one request per hour. The slices hardly change; fetching them again costs a few
-        //    requests and covers gaps when a cron run was missed.
-        for ($offset = -$this->hoursBack; $offset <= $this->hoursAhead; $offset++) {
-            $slot = $now->modify(sprintf('%+d hour', $offset));
-            $results[] = $this->fetch(sprintf('/plan/%s/%s/%s', $this->eva, $slot->format('ymd'), $slot->format('H')));
-        }
-
-        // 2. All known changes: new times, platform changes, cancellations
-        $results[] = $this->fetch('/fchg/' . $this->eva);
-
-        return $results;
+        return $this->collectWindow(
+            $now->modify(sprintf('-%d hours', $this->hoursBack)),
+            $now->modify(sprintf('+%d hours', $this->hoursAhead)),
+        );
     }
 
     /**
-     * @return array{endpoint: string, status: int, stops: int}
+     * Any window of at most 8 hours, also in the past (OpenBoards keeps 30 days), e.g. to close gaps.
+     *
+     * @return list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>
      */
-    private function fetch(string $endpoint): array
+    public function collectWindow(DateTimeImmutable $start, DateTimeImmutable $end): array
     {
-        $answer = $this->client->get($endpoint);
-        $now = $this->clock->now();
-        $parsed = 200 === $answer['status'] ? $this->parser->parse($answer['body'], $this->eva) : [];
+        $body = [
+            'stopPlaceOrStation' => ['evaNumbers' => [$this->eva], 'boardConfigurations' => ['NONE']],
+            'timeWindow' => [
+                'timeStart' => $start->format(DateTimeInterface::ATOM),
+                'timeEnd' => $end->format(DateTimeInterface::ATOM),
+            ],
+            'maxEntriesPerTransportType' => self::MAX_ENTRIES,
+            'maxViaStops' => 0,
+            'languages' => ['deu'],
+            'sortBy' => 'TIME_SCHEDULE',
+        ];
 
-        $this->store($parsed, $now);
+        return [
+            $this->fetch('/departures', $body, $this->parser->parseDepartures(...)),
+            $this->fetch('/arrivals', $body, $this->parser->parseArrivals(...)),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @param callable(string): Board $parse
+     *
+     * @return array{endpoint: string, status: int, stops: int, truncated: list<string>}
+     */
+    private function fetch(string $endpoint, array $body, callable $parse): array
+    {
+        $answer = $this->client->post($endpoint, $body);
+        $now = $this->clock->now();
+        $board = 200 === $answer['status'] ? $parse($answer['body']) : new Board();
+        if ([] !== $board->truncatedTransportTypes) {
+            $this->logger->warning(sprintf(
+                'OpenBoards %s truncated at %d entries for %s',
+                $endpoint,
+                self::MAX_ENTRIES,
+                implode(', ', $board->truncatedTransportTypes),
+            ));
+        }
+
+        $this->store($board->stops, $now);
         $this->entityManager->persist(
-            new FetchLog($now, $endpoint, $answer['status'], count($parsed), strlen($answer['body'])),
+            new FetchLog($now, $endpoint, $answer['status'], count($board->stops), strlen($answer['body'])),
         );
-        // Raw answers only of the change request: the plan can be fetched again, the changes cannot
-        if ($this->keepRaw && 200 === $answer['status'] && str_starts_with($endpoint, '/fchg/')) {
-            $this->entityManager->persist(new RawChange($now, $this->eva, (string) gzcompress($answer['body'], 9)));
+        if ($this->keepRaw && 200 === $answer['status']) {
+            $this->entityManager->persist(
+                new RawChange($now, $this->eva, $endpoint, (string) gzcompress($answer['body'], 9)),
+            );
         }
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        return ['endpoint' => $endpoint, 'status' => $answer['status'], 'stops' => count($parsed)];
+        return [
+            'endpoint' => $endpoint,
+            'status' => $answer['status'],
+            'stops' => count($board->stops),
+            'truncated' => $board->truncatedTransportTypes,
+        ];
     }
 
     /**

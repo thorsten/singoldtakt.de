@@ -1,0 +1,36 @@
+{
+  "meta": {"consideredStopPlaces": ["8005444"], "truncatedTransportTypes": []},
+  "administrations": [
+    {"administrationId": "syn-adm-re", "operatorCode": "SYNRE", "operatorName": "Beispielbahn RE"},
+    {"administrationId": "syn-adm-brb", "operatorCode": "SYNBRB", "operatorName": "Beispielbahn BRB"}
+  ],
+  "stopPlaces": [
+    {"evaNumber": "8005444", "localizedNames": [{"language": "eng", "name": "Schwabmuenchen"}, {"language": "deu", "name": "Schwabmünchen"}]},
+    {"evaNumber": "9900001", "localizedNames": [{"language": "deu", "name": "Beispielstadt Süd"}]},
+    {"evaNumber": "9900002", "localizedNames": [{"language": "deu", "name": "Beispielstadt Hbf"}]}
+  ],
+  "departures": [
+    {
+      "departureId": "syn-d1", "journeyId": "syn-journey-1", "evaNumber": "8005444",
+      "timeSchedule": "2026-12-21T07:00:00+01:00", "time": "2026-12-21T07:12:00+01:00", "timeType": "PREVIEW",
+      "platformSchedule": {"name": "2"}, "platform": {"name": "3"},
+      "transport": {"administrationId": "syn-adm-re", "category": "RE", "categoryInternal": "RE", "journeyDescription": "RE 99901", "journeyNumber": 99901, "operationalJourneyNumber": "99901", "type": "REGIONAL_TRAIN", "line": {"name": "RE99"}},
+      "journeyInfo": {"origin": {"evaNumber": "9900001"}, "destination": {"evaNumber": "9900002"}, "headerAdministrationId": "syn-adm-re", "headerJourneyNumber": 99901, "scheduledStartTime": "2026-12-21T06:10:00+01:00", "transportAtStart": {}, "type": "REGULAR"}
+    },
+    {
+      "departureId": "syn-d2", "journeyId": "syn-journey-2", "evaNumber": "8005444", "cancelled": true,
+      "timeSchedule": "2026-12-21T07:37:00+01:00", "time": "2026-12-21T07:37:00+01:00", "timeType": "SCHEDULE",
+      "platformSchedule": {"name": "1"}, "platform": {"name": "1"},
+      "transport": {"administrationId": "syn-adm-brb", "category": "BRB", "categoryInternal": "RB", "journeyDescription": "BRB 99902", "journeyNumber": 99902, "operationalJourneyNumber": "99902", "type": "REGIONAL_TRAIN"},
+      "journeyInfo": {"origin": {"evaNumber": "9900001"}, "destination": {"evaNumber": "9900002"}, "headerAdministrationId": "syn-adm-brb", "headerJourneyNumber": 99902, "scheduledStartTime": "2026-12-21T07:00:00+01:00", "transportAtStart": {}, "type": "REGULAR"}
+    },
+    {
+      "departureId": "syn-d4", "journeyId": "syn-journey-4", "evaNumber": "8005444", "additional": true,
+      "timeSchedule": "2026-12-21T07:50:00+01:00", "time": "2026-12-21T07:50:00+01:00", "timeType": "SCHEDULE",
+      "platformSchedule": {"name": "3"},
+      "transport": {"administrationId": "syn-adm-brb", "category": "BRB", "categoryInternal": "RB", "journeyDescription": "BRB 99904", "journeyNumber": 99904, "operationalJourneyNumber": "99904", "type": "REGIONAL_TRAIN"},
+      "journeyInfo": {"origin": {"evaNumber": "8005444"}, "destination": {"evaNumber": "9900001"}, "headerAdministrationId": "syn-adm-brb", "headerJourneyNumber": 99904, "scheduledStartTime": "2026-12-21T07:50:00+01:00", "transportAtStart": {}, "type": "EXTRA"}
+    },
+    {"departureId": "syn-d9", "evaNumber": "8005444", "timeSchedule": "2026-12-21T07:55:00+01:00"}
+  ]
+}

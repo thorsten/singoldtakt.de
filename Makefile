@@ -47,7 +47,7 @@ db-reset: ## Dev-Datenbank neu aufsetzen und migrieren
 collect: ## Sammler einmal laufen lassen (Plan und Änderungen in die Dev-DB, wie der Cronjob)
 	$(PHP) bin/console app:timetable:collect
 
-samples: ## Echte Antworten der Timetables-Schnittstelle nach var/timetables speichern (Rohmaterial für Fixtures)
+samples: ## Echte Antworten von OpenBoards nach var/samples speichern (Rohmaterial für Fixtures)
 	$(PHP) bin/console app:timetable:fetch-samples
 
 test: ## PHPUnit ausführen

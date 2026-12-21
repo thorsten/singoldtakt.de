@@ -19,7 +19,7 @@ final readonly class CollectorRun
     ) {}
 
     /**
-     * @return array{results: list<array{endpoint: string, status: int, stops: int}>, stale: bool}
+     * @return array{results: list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>, stale: bool}
      */
     public function run(): array
     {

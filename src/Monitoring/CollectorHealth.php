@@ -10,7 +10,7 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Is the collector alive? Measured by the last change request (fchg) that answered with 200.
+ * Is the collector alive? Measured by the last departure board that answered with 200.
  */
 final readonly class CollectorHealth
 {
@@ -23,7 +23,7 @@ final readonly class CollectorHealth
 
     public function lastSuccess(): ?DateTimeImmutable
     {
-        return $this->fetchLog->lastSuccessfulChanges();
+        return $this->fetchLog->lastSuccessfulBoard();
     }
 
     public function isStale(): bool

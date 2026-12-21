@@ -47,7 +47,7 @@ final readonly class AdminNotifier
             'collector-stale',
             'Singoldtakt: Sammler veraltet',
             sprintf(
-                "Der Sammler hat seit mehr als %d Minuten keine Änderungen der Bahn abgerufen.\n%s\n\n"
+                "Der Sammler hat seit mehr als %d Minuten keine Abfahrtstafel der Bahn abgerufen.\n%s\n\n"
                 . 'Siehe Tabelle fetch_log (HTTP-Status je Abruf).',
                 $staleAfterMinutes,
                 $since,

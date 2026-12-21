@@ -1,16 +1,17 @@
 # Fachliche Konfiguration von Singoldtakt
 parameters:
     app.station.name: 'Schwabmünchen'
-    # Bahnhofsnummer (EVA) aus dem Archiv (bahn.duckdb, Tabelle smue). Die Timetables-Schnittstelle nutzt in ihren
-    # Beispielen die siebenstellige Form ohne führende Null; beim ersten echten Abruf prüfen (docs/DECISIONS.md).
+    # Bahnhofsnummer (EVA) aus dem Archiv (bahn.duckdb, Tabelle smue). Ob OpenBoards die führende Null annimmt,
+    # zeigt der erste echte Abruf (docs/DECISIONS.md).
     app.station.eva: '08005444'
     # Ortszeit der Schnittstelle; gespeichert wird in UTC
     app.timezone: 'Europe/Berlin'
-    app.timetables.base_uri: 'https://apis.deutschebahn.com/db-api-marketplace/apis/timetables/v1'
-    # Sollfahrplan je Lauf: von einer Stunde zurück bis fünf Stunden voraus (docs/DECISIONS.md)
-    app.collector.plan_hours_back: 1
-    app.collector.plan_hours_ahead: 5
-    # Rohantworten der Änderungsabfrage mitspeichern (Sicherheitsnetz, Aufräumregel in Phase 6)
+    # OpenBoards löst die Timetables-API ab (docs/DECISIONS.md); Spezifikation in docs/OpenBoards-1.0.3.json
+    app.openboards.base_uri: 'https://apis.deutschebahn.com/db-api-marketplace/apis/open-boards/v1'
+    # Zeitfenster je Lauf: drei Stunden zurück (echte Zeiten) bis drei voraus (Plan, Prognose); höchstens 8 Stunden
+    app.collector.hours_back: 3
+    app.collector.hours_ahead: 3
+    # Rohantworten mitspeichern (Sicherheitsnetz, Aufräumregel in Phase 6)
     app.collector.keep_raw: true
     # Warnmail, wenn der letzte erfolgreiche Abruf älter ist
     app.collector.stale_after_minutes: 30

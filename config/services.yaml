@@ -30,5 +30,5 @@ when@test:
         # In Tests austauschbar
         App\Deploy\MigrationRunner:
             public: true
-        App\Timetable\TimetableClient:
+        App\Timetable\OpenBoardsClient:
             public: true

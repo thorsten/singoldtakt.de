@@ -10,14 +10,14 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * Calls the DB Timetables API. Never throws: a network error or timeout comes back as status 0, so the collector
+ * Calls the DB OpenBoards API. Never throws: a network error or timeout comes back as status 0, so the collector
  * can log it and carry on.
  */
-class TimetableClient
+class OpenBoardsClient
 {
     public function __construct(
         private readonly HttpClientInterface $httpClient,
-        #[Autowire('%app.timetables.base_uri%')]
+        #[Autowire('%app.openboards.base_uri%')]
         private readonly string $baseUri,
         #[Autowire(env: 'DB_CLIENT_ID')]
         #[SensitiveParameter]
@@ -28,17 +28,20 @@ class TimetableClient
     ) {}
 
     /**
+     * @param array<string, mixed> $body
+     *
      * @return array{status: int, body: string}
      */
-    public function get(string $path): array
+    public function post(string $path, array $body): array
     {
         try {
-            $response = $this->httpClient->request('GET', $this->baseUri . $path, [
+            $response = $this->httpClient->request('POST', $this->baseUri . $path, [
                 'timeout' => 20,
+                'json' => $body,
                 'headers' => [
-                    'DB-Client-Id' => $this->clientId,
+                    'DB-Client-ID' => $this->clientId,
                     'DB-Api-Key' => $this->apiKey,
-                    'Accept' => 'application/xml',
+                    'Accept' => 'application/vnd.de.db.ris+json, application/json',
                 ],
             ]);
 

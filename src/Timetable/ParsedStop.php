@@ -7,8 +7,8 @@ namespace App\Timetable;
 use DateTimeImmutable;
 
 /**
- * One stop of a train at the station as read from a Timetables answer (plan, fchg or rchg).
- * Missing values are null; the plan knows train and planned times, the changes often only new times.
+ * One train at the station as read from an OpenBoards answer. A departure board fills the departure side, an arrival
+ * board the arrival side; both share the journey id. Missing values are null, times are in UTC.
  */
 final readonly class ParsedStop
 {
@@ -26,8 +26,10 @@ final readonly class ParsedStop
         public ?DateTimeImmutable $arrPlanned = null,
         public ?DateTimeImmutable $arrChanged = null,
         public ?string $arrStatus = null,
+        public ?string $arrTimeType = null,
         public ?DateTimeImmutable $depPlanned = null,
         public ?DateTimeImmutable $depChanged = null,
         public ?string $depStatus = null,
+        public ?string $depTimeType = null,
     ) {}
 }

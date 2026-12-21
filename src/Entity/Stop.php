@@ -11,8 +11,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * One train at the station on one day. The id is the stop id of the Timetables API, equal in plan and changes.
- * Planned and changed values live in separate columns; all times in UTC.
+ * One train at the station on one day. The id is the journey id of OpenBoards, shared by its departure and arrival.
+ * Planned and current values live in separate columns; all times in UTC.
  */
 #[ORM\Entity(repositoryClass: StopRepository::class)]
 #[ORM\Table(name: 'stops')]
@@ -30,7 +30,7 @@ class Stop
     #[ORM\Column(type: Types::STRING, length: 12, nullable: true)]
     public ?string $trainNumber = null;
 
-    /** Operator code from the feed */
+    /** Operator code (OpenBoards administrations[].operatorCode) */
     #[ORM\Column(type: Types::STRING, length: 12, nullable: true)]
     public ?string $trainOwner = null;
 
@@ -57,9 +57,13 @@ class Stop
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     public ?DateTimeImmutable $arrChanged = null;
 
-    /** c = canceled, a = added, p = planned again */
+    /** c = cancelled, a = additional, null = regular */
     #[ORM\Column(type: Types::STRING, length: 1, nullable: true, options: ['fixed' => true])]
     public ?string $arrStatus = null;
+
+    /** Source of arr_changed: PREVIEW (forecast) or REAL (happened); SCHEDULE when there is no change */
+    #[ORM\Column(type: Types::STRING, length: 8, nullable: true)]
+    public ?string $arrTimeType = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     public ?DateTimeImmutable $depPlanned = null;
@@ -70,6 +74,9 @@ class Stop
     #[ORM\Column(type: Types::STRING, length: 1, nullable: true, options: ['fixed' => true])]
     public ?string $depStatus = null;
 
+    #[ORM\Column(type: Types::STRING, length: 8, nullable: true)]
+    public ?string $depTimeType = null;
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public DateTimeImmutable $firstSeen;
 
@@ -78,7 +85,7 @@ class Stop
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: Types::STRING, length: 64)]
+        #[ORM\Column(type: Types::STRING, length: 128)]
         public readonly string $id,
         string $eva,
         DateTimeImmutable $now,
@@ -89,12 +96,13 @@ class Stop
     }
 
     /**
-     * Takes over every value the stop carries. An empty value never replaces a known one: the plan knows the train
-     * and the planned times, the change answer often only the new times.
+     * Takes over every value the stop carries. An empty value never replaces a known one. Exception: the status of a
+     * side (arrival or departure) the answer covers is taken as is, so a withdrawn cancellation disappears again.
      */
     public function merge(ParsedStop $stop, DateTimeImmutable $now): void
     {
         $this->mergeTrain($stop);
+        $this->mergePlatforms($stop);
         $this->mergeArrival($stop);
         $this->mergeDeparture($stop);
         $this->updatedAt = $now;
@@ -111,19 +119,29 @@ class Stop
         $this->destination = $stop->destination ?? $this->destination;
     }
 
-    private function mergeArrival(ParsedStop $stop): void
+    private function mergePlatforms(ParsedStop $stop): void
     {
         $this->platformPlanned = $stop->platformPlanned ?? $this->platformPlanned;
         $this->platformChanged = $stop->platformChanged ?? $this->platformChanged;
+    }
+
+    private function mergeArrival(ParsedStop $stop): void
+    {
         $this->arrPlanned = $stop->arrPlanned ?? $this->arrPlanned;
         $this->arrChanged = $stop->arrChanged ?? $this->arrChanged;
-        $this->arrStatus = $stop->arrStatus ?? $this->arrStatus;
+        if (null !== $stop->arrTimeType) {
+            $this->arrStatus = $stop->arrStatus;
+            $this->arrTimeType = $stop->arrTimeType;
+        }
     }
 
     private function mergeDeparture(ParsedStop $stop): void
     {
         $this->depPlanned = $stop->depPlanned ?? $this->depPlanned;
         $this->depChanged = $stop->depChanged ?? $this->depChanged;
-        $this->depStatus = $stop->depStatus ?? $this->depStatus;
+        if (null !== $stop->depTimeType) {
+            $this->depStatus = $stop->depStatus;
+            $this->depTimeType = $stop->depTimeType;
+        }
     }
 }
