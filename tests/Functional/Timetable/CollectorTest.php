@@ -67,6 +67,14 @@ final class CollectorTest extends WebTestCase
         static::getContainer()->set(OpenBoardsClient::class, $stub);
     }
 
+    /**
+     * @return array<array-key, mixed> body of the first request since the last reset
+     */
+    private function firstBody(): array
+    {
+        return $this->requested[0]['body'] ?? [];
+    }
+
     private function entityManager(): EntityManagerInterface
     {
         $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
@@ -294,6 +302,22 @@ final class CollectorTest extends WebTestCase
         static::assertIsArray($files);
         static::assertCount(2, $files);
         static::assertSame(['8005444'], $this->requested[0]['body']['stopPlaceOrStation']['evaNumbers'] ?? null);
+        static::assertArrayNotHasKey('transportTypes', $this->requested[0]['body']);
+
+        // Augsburg Hbf, only regional trains, with all via stops
+        $this->requested = [];
+        $tester->execute([
+            'directory' => $directory,
+            'eva' => '8000013',
+            '--types' => 'REGIONAL_TRAIN, CITY_TRAIN',
+            '--via' => '30',
+        ]);
+        $body = $this->firstBody();
+        static::assertSame(['REGIONAL_TRAIN', 'CITY_TRAIN'], $body['transportTypes'] ?? null);
+        static::assertSame(30, $body['maxViaStops'] ?? null);
+        $augsburg = glob($directory . '/*8000013*.json');
+        static::assertIsArray($augsburg);
+        array_map(unlink(...), $augsburg);
         static::assertCount(0, $this->entityManager()->getRepository(Stop::class)->findAll());
 
         $this->answers['/arrivals'] = ['status' => 403, 'body' => 'Not registered to plan'];

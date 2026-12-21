@@ -9,6 +9,7 @@ use DateTimeInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -37,6 +38,10 @@ final readonly class FetchSamplesCommand
         string $directory = 'var/samples',
         #[Argument(description: 'Station number (EVA), default from the configuration')]
         ?string $eva = null,
+        #[Option(description: 'Transport types, comma separated, e.g. REGIONAL_TRAIN,CITY_TRAIN (default: all rail)')]
+        string $types = '',
+        #[Option(description: 'Number of via stops per journey (default of the API: 3)')]
+        ?int $via = null,
     ): int {
         $eva ??= $this->eva;
         $now = $this->clock->now();
@@ -49,6 +54,12 @@ final readonly class FetchSamplesCommand
             'maxEntriesPerTransportType' => 50,
             'languages' => ['deu'],
         ];
+        if ('' !== $types) {
+            $body['transportTypes'] = array_values(array_filter(array_map(trim(...), explode(',', $types))));
+        }
+        if (null !== $via) {
+            $body['maxViaStops'] = $via;
+        }
 
         $filesystem = new Filesystem();
         $filesystem->mkdir($directory);
