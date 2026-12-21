@@ -85,5 +85,6 @@ final class FrontendControllerTest extends WebTestCase
         static::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
         $data = json_decode((string) $client->getResponse()->getContent(), true);
         static::assertSame('Singoldtakt', $data['name']);
+        static::assertArrayHasKey('collector', $data);
     }
 }

@@ -14,7 +14,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 
 .PHONY: help up down build restart logs sh db-reset install test coverage lint fix fmt-check analyze \
-        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks
+        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks collect samples
 
 help: ## Diese Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-14s\033[0m %s\n", $$1, $$2}'
@@ -43,6 +43,12 @@ db-reset: ## Dev-Datenbank neu aufsetzen und migrieren
 	$(PHP) bin/console doctrine:database:drop --force --if-exists
 	$(PHP) bin/console doctrine:database:create
 	$(PHP) bin/console doctrine:migrations:migrate -n
+
+collect: ## Sammler einmal laufen lassen (Plan und Änderungen in die Dev-DB, wie der Cronjob)
+	$(PHP) bin/console app:timetable:collect
+
+samples: ## Echte Antworten der Timetables-Schnittstelle nach var/timetables speichern (Rohmaterial für Fixtures)
+	$(PHP) bin/console app:timetable:fetch-samples
 
 test: ## PHPUnit ausführen
 	$(PHP) bin/phpunit
