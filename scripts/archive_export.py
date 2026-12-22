@@ -42,8 +42,9 @@ COLUMNS = [
     "is_replacement_train",
 ]
 
-# Long-distance train types of the archive; the hub export keeps the rest (regional trains, like the live collector)
-LONG_DISTANCE = ["ICE", "IC", "EC", "ECE", "EN", "NJ", "RJ", "RJX", "FLX", "TGV", "D", "ES", "EST", "WB"]
+# Train types of the archive the hub export drops: long-distance trains, special trains (UEX, DZ) and buses. The live
+# collector asks Augsburg only for regional trains (REGIONAL_TRAIN, CITY_TRAIN); rows without a type stay.
+LONG_DISTANCE = ["ICE", "IC", "EC", "ECE", "EN", "NJ", "RJ", "RJX", "FLX", "TGV", "D", "ES", "EST", "WB", "UEX", "DZ", "Bus"]
 CHUNK = 2000
 
 MONTH = "strftime(coalesce(departure_planned_time, arrival_planned_time), '%Y-%m')"

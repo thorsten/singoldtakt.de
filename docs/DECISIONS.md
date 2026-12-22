@@ -372,3 +372,8 @@ Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch ges
 - Zeilen von Augsburg lösen beim Import keinen Neuaufbau von Fahrten und Statistik aus; `/api/status` zeigt die
   Reichweite des Archivs weiter nur für Schwabmünchen.
 - Bis der Dezember im Archiv ist (Import am 5. Januar), fehlen die Tage vom 1. bis 20.12.2026.
+- Probelauf am 22.12.2026 (11/2025 bis 11/2026): je Monat 5.553 bis 6.188 Zeilen, davon rund 1.600 bis 1.900 aus und
+  1.700 bis 1.900 nach München, also gut 60 am Tag je Richtung. München Hbf ist im Archiv also vorhanden. Ab 12/2025
+  heißt der Typ der Züge Richtung München „ARV“ statt „RE“. Danach ausgeschlossen: Busse (bis 55 Zeilen im Monat,
+  Ersatzverkehr; live fragt der Sammler keine Busse ab), Sonderzüge „UEX“ und „DZ“ (bis 4). Zeilen ohne Zugart (bis 137
+  im Monat) und Einzelfälle mit Zahl oder Linie als Zugart („2861“, „RE89“) bleiben drin.
