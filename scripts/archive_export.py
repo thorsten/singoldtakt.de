@@ -43,7 +43,8 @@ COLUMNS = [
 ]
 
 # Train types of the archive the hub export drops: long-distance trains, special trains (UEX, DZ) and buses. The live
-# collector asks Augsburg only for regional trains (REGIONAL_TRAIN, CITY_TRAIN); rows without a type stay.
+# collector asks Augsburg only for regional trains (REGIONAL_TRAIN, CITY_TRAIN). Rows without a planned time are
+# dropped too: the import skips them anyway, and a file of only such rows would fail.
 LONG_DISTANCE = ["ICE", "IC", "EC", "ECE", "EN", "NJ", "RJ", "RJX", "FLX", "TGV", "D", "ES", "EST", "WB", "UEX", "DZ", "Bus"]
 CHUNK = 2000
 
@@ -75,6 +76,7 @@ def select_hub(source: str, eva: str, hub: str, munich: str) -> str:
             SELECT m.*, CASE WHEN munich.num < m.train_line_station_num THEN 'München Hbf' END AS origin
             FROM m LEFT JOIN munich USING (ride)
             WHERE m.eva IN ({evas(hub)}) AND coalesce(m.train_type, '') NOT IN ({long_distance})
+              AND coalesce(m.departure_planned_time, m.arrival_planned_time) IS NOT NULL
         )
         SELECT strftime(coalesce(h.departure_planned_time, h.arrival_planned_time), '%Y-%m') AS month, {cols}, h.origin
         FROM h

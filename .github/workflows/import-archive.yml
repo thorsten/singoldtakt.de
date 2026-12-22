@@ -83,12 +83,16 @@ jobs:
         env:
           IMPORT_TOKEN: ${{ secrets.IMPORT_TOKEN }}
         run: |
+          # Eine abgelehnte Datei hält die übrigen nicht auf; der Schritt schlägt am Ende fehl
+          failed=0
           for file in export/archive-*.json; do
             echo "${file}"
             curl --fail-with-body -sS -X POST \
               -H "Authorization: Bearer ${IMPORT_TOKEN}" \
               -H "Content-Type: application/json" \
               --data-binary "@${file}" \
-              "${APP_URL}/api/internal/import/archive"
+              "${APP_URL}/api/internal/import/archive" || failed=$((failed + 1))
             echo
           done
+          echo "Fehlgeschlagen: ${failed}"
+          [ "${failed}" -eq 0 ]
