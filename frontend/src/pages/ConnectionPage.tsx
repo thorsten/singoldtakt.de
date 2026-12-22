@@ -47,7 +47,7 @@ export function ConnectionPage() {
           <p className="text-sm text-muted">
             Ausgewertet vom {DATE.format(new Date(`${data.data.from}T12:00:00Z`))} bis zum{' '}
             {DATE.format(new Date(`${data.data.until}T12:00:00Z`))}. Die Abfahrten in Augsburg sammelt Singoldtakt seit dem
-            21. Dezember 2026, die Zahlen wachsen also mit jedem Tag.
+            21. Dezember 2026; die Umstiege davor stammen aus dem Archiv, das jeden Monat den Vormonat nachliefert.
           </p>
           <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Richtung">
             {WAYS.map((item) => (
