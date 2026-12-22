@@ -45,7 +45,7 @@ final class FrontendController extends AbstractController
             'description' => 'Datenschutzerklärung von Singoldtakt: keine Cookies, kein Tracking.',
         ],
         'connection' => [
-            'title' => 'Anschluss in Augsburg – Singoldtakt',
+            'title' => 'Umstieg nach München – Singoldtakt',
             'description' => 'Wie oft klappt der Umstieg in Augsburg Hbf nach und aus München? Nahverkehr, mindestens fünf Minuten Umstieg.',
         ],
         'status' => [

@@ -137,9 +137,17 @@ export interface ConnectionRow {
   avgWait: number | null;
 }
 
+export interface ConnectionHub {
+  key: string;
+  name: string;
+  /** Tag des ersten eigenen Abrufs (Ortszeit), null ohne eigene Daten */
+  liveSince: string | null;
+  directions: { hin: ConnectionRow[]; rueck: ConnectionRow[] };
+}
+
 export interface ConnectionsResponse {
   from: string;
   until: string;
   changeMinutes: number;
-  directions: { hin: ConnectionRow[]; rueck: ConnectionRow[] };
+  hubs: ConnectionHub[];
 }

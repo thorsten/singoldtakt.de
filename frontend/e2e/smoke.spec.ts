@@ -57,7 +57,7 @@ test.describe('Startseite', () => {
     await expect(page.getByText('29.564 Fahrten')).toBeVisible();
   });
 
-  test('zeigt den Anschluss in Augsburg', async ({ page }) => {
+  test('zeigt den Umstieg nach München', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('banner').getByRole('link', { name: 'Anschluss' }).click();
 

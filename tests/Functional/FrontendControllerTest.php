@@ -23,7 +23,7 @@ final class FrontendControllerTest extends WebTestCase
         yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldtakt'];
         yield 'methodology' => ['/methodik', 'Methodik – Singoldtakt'];
         yield 'status' => ['/status', 'Status – Singoldtakt'];
-        yield 'connection' => ['/anschluss', 'Anschluss in Augsburg – Singoldtakt'];
+        yield 'connection' => ['/anschluss', 'Umstieg nach München – Singoldtakt'];
     }
 
     #[DataProvider('pages')]

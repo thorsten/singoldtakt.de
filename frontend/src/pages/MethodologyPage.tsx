@@ -78,15 +78,15 @@ export function MethodologyPage() {
         </li>
       </ul>
 
-      <h2>Anschluss in Augsburg</h2>
+      <h2>Umstieg nach München</h2>
       <p>
-        Für den Umstieg nach München zählt der erste Nahverkehrszug ab Augsburg Hbf Richtung München, der planmäßig
-        mindestens fünf Minuten nach der planmäßigen Ankunft fährt. Erreicht ist er, wenn er fährt und mindestens fünf
-        Minuten nach der tatsächlichen Ankunft abfährt; sonst zählt der nächste Zug, der noch klappt, und die Wartezeit bis
-        zu ihm. Der Rückweg zählt genauso, mit den Zügen, die in Schwabmünchen halten. Ausgewertet werden Umstiege, die
-        mindestens eine Stunde zurückliegen. Nachtzüge zählen nicht zum Nahverkehr. Vor dem 21. Dezember 2026 stammen die
-        Umstiege aus dem Archiv. Dort fehlt die Herkunft eines Zuges; als Zug aus München zählt einer, der vorher in München
-        Hbf gehalten hat.
+        Umgestiegen wird in Augsburg Hbf oder in Buchloe. Für den Umstieg nach München zählt der erste Nahverkehrszug ab
+        dem Umstiegsbahnhof Richtung München, der planmäßig mindestens fünf Minuten nach der planmäßigen Ankunft fährt.
+        Erreicht ist er, wenn er fährt und mindestens fünf Minuten nach der tatsächlichen Ankunft abfährt; sonst zählt
+        der nächste Zug, der noch klappt, und die Wartezeit bis zu ihm. Der Rückweg zählt genauso, mit den Zügen, die in
+        Schwabmünchen halten. Ausgewertet werden Umstiege, die mindestens eine Stunde zurückliegen. Nachtzüge zählen
+        nicht zum Nahverkehr. Vor dem ersten eigenen Abruf eines Umstiegsbahnhofs stammen die Umstiege aus dem Archiv.
+        Dort fehlt die Herkunft eines Zuges; als Zug aus München zählt einer, der vorher in München Hbf gehalten hat.
       </p>
 
       <h2>Woher die Daten kommen</h2>

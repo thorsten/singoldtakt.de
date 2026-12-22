@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ConnectionRow, ConnectionTrain, ConnectionsResponse } from '../api/types';
+import type { ConnectionHub, ConnectionRow, ConnectionTrain, ConnectionsResponse } from '../api/types';
 import { useApi } from '../api/useApi';
 import { Bar } from '../components/home/Bars';
 import { Pending } from '../components/home/Section';
@@ -28,50 +28,101 @@ export function share(row: ConnectionRow): string {
   return evaluated === 0 ? '–' : `${row.reached} von ${evaluated}`;
 }
 
-/** Anschluss in Augsburg Hbf nach und aus München (docs/PLAN.md Phase 7) */
+/** Umstieg in Augsburg Hbf oder Buchloe nach und aus München (docs/PLAN.md Phase 7) */
 export function ConnectionPage() {
   const data = useApi<ConnectionsResponse>('/api/connections');
   const [way, setWay] = useState<Way>('hin');
+  const [hubKey, setHubKey] = useState<string | null>(null);
 
   return (
-    <ProsePage title="Anschluss in Augsburg">
+    <ProsePage title="Umstieg nach München">
       {data.status !== 'ok' ? (
         <Pending failed={data.status === 'error'} height={420} />
       ) : (
-        <>
-          <p>
-            Wie oft klappt der Umstieg in Augsburg Hbf? Gezählt wird der Nahverkehr nach und aus München. Ein Anschluss ist
-            erreicht, wenn er fährt und mindestens {data.data.changeMinutes} Minuten nach der tatsächlichen Ankunft abfährt;
-            sonst zählt der nächste Zug, der noch klappt.
-          </p>
-          <p className="text-sm text-muted">
-            Ausgewertet vom {DATE.format(new Date(`${data.data.from}T12:00:00Z`))} bis zum{' '}
-            {DATE.format(new Date(`${data.data.until}T12:00:00Z`))}. Die Abfahrten in Augsburg sammelt Singoldtakt seit dem
-            21. Dezember 2026; die Umstiege davor stammen aus dem Archiv, das jeden Monat den Vormonat nachliefert.
-          </p>
-          <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Richtung">
-            {WAYS.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                aria-pressed={item.value === way}
-                onClick={() => setWay(item.value)}
-                className={`min-h-11 rounded-full border-2 border-hero px-4 text-sm font-semibold dark:border-line ${
-                  item.value === way ? 'bg-hero text-white dark:bg-hero-card' : ''
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <Table rows={data.data.directions[way]} way={way} />
-        </>
+        <Hubs data={data.data} way={way} setWay={setWay} hubKey={hubKey} setHubKey={setHubKey} />
       )}
     </ProsePage>
   );
 }
 
-function Table({ rows, way }: { rows: ConnectionRow[]; way: Way }) {
+interface HubsProps {
+  data: ConnectionsResponse;
+  way: Way;
+  setWay: (way: Way) => void;
+  hubKey: string | null;
+  setHubKey: (key: string) => void;
+}
+
+function Hubs({ data, way, setWay, hubKey, setHubKey }: HubsProps) {
+  const hub = data.hubs.find((item) => item.key === hubKey) ?? data.hubs[0];
+  if (hub === undefined) {
+    return <p>Noch keine ausgewerteten Umstiege.</p>;
+  }
+  return (
+    <>
+      <p>
+        Wie oft klappt der Umstieg in {hub.name}? Gezählt wird der Nahverkehr nach und aus München. Ein Anschluss ist
+        erreicht, wenn er fährt und mindestens {data.changeMinutes} Minuten nach der tatsächlichen Ankunft abfährt; sonst
+        zählt der nächste Zug, der noch klappt.
+      </p>
+      <p className="text-sm text-muted">
+        Ausgewertet vom {DATE.format(new Date(`${data.from}T12:00:00Z`))} bis zum{' '}
+        {DATE.format(new Date(`${data.until}T12:00:00Z`))}. <Since hub={hub} />
+      </p>
+      {data.hubs.length > 1 && (
+        <Switch
+          label="Umstieg"
+          items={data.hubs.map((item) => ({ value: item.key, label: shortStation(item.name) }))}
+          value={hub.key}
+          onChange={setHubKey}
+        />
+      )}
+      <Switch label="Richtung" items={WAYS} value={way} onChange={(value) => setWay(value === 'rueck' ? 'rueck' : 'hin')} />
+      <Table rows={hub.directions[way]} way={way} hub={hub} />
+    </>
+  );
+}
+
+function Since({ hub }: { hub: ConnectionHub }) {
+  if (hub.liveSince === null) {
+    return <>Alle Umstiege stammen aus dem Archiv, das jeden Monat den Vormonat nachliefert.</>;
+  }
+  return (
+    <>
+      Die Abfahrten in {hub.name} sammelt Singoldtakt seit dem {DATE.format(new Date(`${hub.liveSince}T12:00:00Z`))};
+      die Umstiege davor stammen aus dem Archiv, das jeden Monat den Vormonat nachliefert.
+    </>
+  );
+}
+
+interface SwitchProps {
+  label: string;
+  items: Array<{ value: string; label: string }>;
+  value: string;
+  onChange: (value: string) => void;
+}
+
+function Switch({ label, items, value, onChange }: SwitchProps) {
+  return (
+    <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label={label}>
+      {items.map((item) => (
+        <button
+          key={item.value}
+          type="button"
+          aria-pressed={item.value === value}
+          onClick={() => onChange(item.value)}
+          className={`min-h-11 rounded-full border-2 border-hero px-4 text-sm font-semibold dark:border-line ${
+            item.value === value ? 'bg-hero text-white dark:bg-hero-card' : ''
+          }`}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Table({ rows, way, hub }: { rows: ConnectionRow[]; way: Way; hub: ConnectionHub }) {
   if (rows.length === 0) {
     return <p>Noch keine ausgewerteten Umstiege.</p>;
   }
@@ -81,7 +132,9 @@ function Table({ rows, way }: { rows: ConnectionRow[]; way: Way }) {
         <thead>
           <tr className="text-sm text-muted">
             <th scope="col" className="py-2 pr-3 font-semibold">{way === 'hin' ? 'Ab Schwabmünchen' : 'Aus München'}</th>
-            <th scope="col" className="py-2 pr-3 font-semibold">An Augsburg</th>
+            <th scope="col" className="py-2 pr-3 font-semibold">
+              An {shortStation(hub.name)}
+            </th>
             <th scope="col" className="py-2 pr-3 font-semibold">Anschluss</th>
             <th scope="col" className="py-2 pr-3 font-semibold">Erreicht</th>
             <th scope="col" className="py-2 text-right font-semibold">Im Schnitt später</th>
