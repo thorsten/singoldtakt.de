@@ -1,5 +1,8 @@
 const LINK = 'underline underline-offset-2 hover:text-text';
 
+/** Jahr des verlinkten Rückblicks; nach dem nächsten Jahreswechsel hochzählen */
+export const REVIEW_YEAR = 2026;
+
 /** Fußzeile: wie gezählt wird, woher die Daten kommen, wer das macht. Quellen stehen immer hier (CLAUDE.md). */
 export function Footer() {
   return (
@@ -27,8 +30,13 @@ export function Footer() {
             Bahn, der BRB oder der Stadt.
           </p>
         </div>
-        <nav aria-label="Rechtliches" className="pb-10">
+        <nav aria-label="Weitere Seiten" className="pb-10">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <a className={LINK} href={`/rueckblick/${REVIEW_YEAR}`}>
+                Rückblick {REVIEW_YEAR}
+              </a>
+            </li>
             <li>
               <a className={LINK} href="/status">
                 Status

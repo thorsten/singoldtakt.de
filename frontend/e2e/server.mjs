@@ -27,6 +27,7 @@ const API = {
   '/api/trains/388': 'trains-worst.json',
   '/api/status': 'status.json',
   '/api/connections': 'connections.json',
+  '/api/review/2026': 'review-2026.json',
 };
 const fixturesDir = join(here, 'fixtures');
 

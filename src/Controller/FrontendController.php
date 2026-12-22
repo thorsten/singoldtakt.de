@@ -8,6 +8,7 @@ use App\Entity\Train;
 use App\Frontend\FontPreloads;
 use App\Repository\TrainRepository;
 use App\Stats\Ranking;
+use App\Stats\YearReview;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -122,10 +123,46 @@ final class FrontendController extends AbstractController
     }
 
     /**
-     * Every page of the shell that may be indexed: the fixed pages and the trains of the ranking.
+     * Review of a calendar year. Before the year is ready the page says when it comes; unknown years are a 404.
+     */
+    #[Route('/rueckblick/{year}', name: 'review', requirements: ['year' => '\d{4}'], methods: ['GET'])]
+    public function review(int $year, Request $request, YearReview $review): Response
+    {
+        if (!$review->known($year)) {
+            $response = $this->render('app.html.twig', [
+                'title' => 'Seite nicht gefunden – Singoldtakt',
+                'description' => 'Für dieses Jahr gibt es keinen Rückblick.',
+                'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+                'fonts' => $this->fonts->hrefs(),
+                'preloads' => [],
+            ]);
+            $response->setStatusCode(404);
+
+            return $response;
+        }
+
+        $response = $this->render('app.html.twig', [
+            'title' => sprintf('Rückblick %d – Singoldtakt', $year),
+            'description' => sprintf(
+                'Das Bahnjahr %d ab Schwabmünchen: Fahrten, Verspätungen und Ausfälle, bester und schlechtester Monat, der schlimmste Tag und die Züge des Jahres.',
+                $year,
+            ),
+            'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
+            'fonts' => $this->fonts->hrefs(),
+            'preloads' => ['/api/review/' . $year],
+        ]);
+        $response->setPublic();
+        $response->setMaxAge(300);
+
+        return $response;
+    }
+
+    /**
+     * Every page of the shell that may be indexed: the fixed pages, the trains of the ranking and the reviews that
+     * are ready.
      */
     #[Route('/sitemap.xml', name: 'sitemap', methods: ['GET'])]
-    public function sitemap(Request $request, RouterInterface $router, Ranking $ranking): Response
+    public function sitemap(Request $request, RouterInterface $router, Ranking $ranking, YearReview $review): Response
     {
         $paths = [];
         foreach ($router->getRouteCollection() as $route) {
@@ -137,6 +174,9 @@ final class FrontendController extends AbstractController
         }
         foreach ($ranking->rows() as $row) {
             $paths[] = '/zug/' . (string) $row['train']->id;
+        }
+        foreach ($review->released() as $year) {
+            $paths[] = '/rueckblick/' . $year;
         }
 
         $response = $this->render('sitemap.xml.twig', [

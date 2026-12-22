@@ -15,3 +15,9 @@ Antwort, die Dateien neu erzeugen statt sie von Hand anzupassen.
 Hbf vom 21.12.2026, 22:51 Uhr (`var/samples`), abgefragt mit der Uhr auf 22.12.2026, 01:30 Uhr. Die Proben enden um
 23:51 Uhr; den späten Zügen aus München fehlt deshalb der Anschluss („kein Zug“), im Betrieb reicht der Sammler weiter.
 
+
+`review-2026.json` ist `/api/review/2026` aus denselben 13 Archivmonaten, erzeugt am 22.12.2026. Weil das Jahr noch
+läuft und der Dezember noch nicht im Archiv liegt, antwortet die API in Wirklichkeit mit `pending`. Für die freigegebene Fassung hat ein Wegwerfskript die
+Schritte von `YearReview::of()` ohne die Freigabeprüfung ausgeführt, mit der Mindestzahl von 50 Fahrten wie in
+Produktion. Alle Zahlen stammen aus echten Fahrten von Januar bis November 2026; der Dezember steht deshalb als Lücke
+darin. Nach dem Import des Dezembers neu erzeugen.

@@ -422,3 +422,23 @@ und Richtigkeit. Entscheidung des Betreibers: Die Daten gelten als Open Data, wi
 Footer und Methodik nennen die DB InfraGO, OpenBoards, „Open Data“ und die Nutzungsbedingungen, keine CC-Lizenz.
 Abschnitt IV der Bedingungen (andere Nutzung nur mit schriftlicher Zustimmung, keine übermäßige Last) ist bekannt und
 bewusst so entschieden.
+
+## Rückblick aufs Jahr (Phase 7)
+
+- Auf Wunsch am 22.12.2026: Seite `/rueckblick/{jahr}` mit `/api/review/{jahr}`, zuerst für 2026.
+- Gezählt aus `trips` gefiltert auf das Kalenderjahr (`YearTrips`), nicht aus `train_stats`: Die Tabelle deckt den ganzen
+  Zeitraum ab (ab 11/2025) und lässt sich nicht nach Jahr schneiden.
+- **Freigabe aus den Daten, nicht nach Datum:** Der Rückblick erscheint, wenn das Jahr in Ortszeit vorbei ist und für den
+  Dezember Fahrten mit `source = archive` vorliegen. Der Sammler läuft erst seit dem 21.12.2026; ohne den Archiv-Dezember
+  fehlten die Tage davor. Bis dahin antwortet die API mit `pending`, die Seite sagt „meist Anfang Januar“. Bekannt: Endet
+  das Archiv (offener Punkt in `docs/PLAN.md`), erscheint ein späteres Jahr so nie; dann die Regel anpassen.
+- Ein Jahr ohne Fahrten im Januar gilt als unbekannt (404), damit 2025 mit nur zwei Monaten keinen Rückblick bekommt.
+- Schlimmster Tag: die meisten Fahrten mit Ärger, bei Gleichstand mehr Ausfälle, dann der frühere Tag. Die Zahl der Fahrten
+  statt der Quote, weil Tage mit wenigen Fahrten (Teiltage) sonst vorn lägen. Eine Ursache nennt die Seite nicht.
+- Züge des Jahres: nur mit mindestens `app.stats.min_trips` Fahrten im Jahr, wie die Rangliste; anders als dort zählen
+  auch Züge, die nicht mehr fahren.
+- Tage ganz ohne Fahrten stehen als Lücke auf der Seite. Sitemap nur mit freigegebenen Jahren.
+- Der Footer verlinkt fest auf `REVIEW_YEAR` (`Footer.tsx`), nach dem nächsten Jahreswechsel hochzählen. Die Navigation im
+  Footer heißt jetzt „Weitere Seiten“ statt „Rechtliches“, weil dort auch Status und Rückblick stehen.
+- Fixture `review-2026.json`: echte Fahrten Januar bis November 2026, die Freigabe für die Erzeugung übergangen
+  (`frontend/e2e/fixtures/README.md`).

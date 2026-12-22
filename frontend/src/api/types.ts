@@ -151,3 +151,24 @@ export interface ConnectionsResponse {
   changeMinutes: number;
   hubs: ConnectionHub[];
 }
+
+export interface ReviewPending {
+  year: number;
+  status: 'pending';
+}
+
+export interface ReviewReady {
+  year: number;
+  status: 'ready';
+  period: Period;
+  total: Counts;
+  months: Array<Counts & { month: string }>;
+  worstDay: (Counts & { date: string }) | null;
+  /** Tage des Jahres ohne eine einzige Fahrt (Y-m-d) */
+  gaps: string[];
+  minTrips: number;
+  trains: { best: RankedTrain | null; worst: RankedTrain | null };
+  compare: CompareResponse['directions'];
+}
+
+export type ReviewResponse = ReviewPending | ReviewReady;

@@ -6,13 +6,17 @@ namespace App\Tests\Functional;
 
 use App\Entity\Train;
 use App\Entity\TrainStat;
+use App\Entity\TripRecord;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 final class FrontendControllerTest extends WebTestCase
 {
+    use ClockSensitiveTrait;
+
     /**
      * @return iterable<string, array{string, string}>
      */
@@ -88,10 +92,65 @@ final class FrontendControllerTest extends WebTestCase
         static::assertSame('Seite nicht gefunden – Singoldtakt', $client->getCrawler()->filter('title')->text());
     }
 
+    /**
+     * One made-up trip of the train, written straight into trips.
+     */
+    private function trip(Train $train, string $date, string $source = 'archive'): void
+    {
+        $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
+        static::assertInstanceOf(EntityManagerInterface::class, $entityManager);
+        $entityManager->persist(
+            new TripRecord(
+                $train,
+                new DateTimeImmutable($date . ' 06:00'),
+                new DateTimeImmutable($date),
+                substr($date, 0, 7),
+                '07:00',
+                1,
+                7,
+                'RE',
+                'Augsburg Hbf',
+                'augsburg',
+                '1',
+                0,
+                false,
+                false,
+                1,
+                $source,
+            ),
+        );
+        $entityManager->flush();
+    }
+
+    public function testReviewPageNamesTheYearAndPreloadsItsAnswer(): void
+    {
+        $client = static::createClient();
+        $this->trip($this->train(), '2026-01-05');
+        $crawler = $client->request('GET', '/rueckblick/2026');
+
+        self::assertResponseIsSuccessful();
+        static::assertSame('Rückblick 2026 – Singoldtakt', $crawler->filter('title')->text());
+        static::assertStringContainsString(
+            'Das Bahnjahr 2026 ab Schwabmünchen',
+            (string) $crawler->filter('meta[name="description"]')->attr('content'),
+        );
+        static::assertSame('/api/review/2026', $crawler->filter('link[rel="preload"]')->attr('href'));
+
+        $client->request('GET', '/rueckblick/2025');
+        self::assertResponseStatusCodeSame(404);
+        static::assertSame('Seite nicht gefunden – Singoldtakt', $client->getCrawler()->filter('title')->text());
+    }
+
     public function testSitemapListsTheIndexablePages(): void
     {
         $client = static::createClient();
-        $id = $this->train()->id;
+        $train = $this->train();
+        $id = $train->id;
+        // 2025 has no January, 2026 is over and its December archived
+        $this->trip($train, '2025-12-01');
+        $this->trip($train, '2026-01-05');
+        $this->trip($train, '2026-12-01');
+        self::mockTime(new DateTimeImmutable('2027-01-06 10:00:00'));
         $client->request('GET', '/sitemap.xml');
         $xml = (string) $client->getResponse()->getContent();
 
@@ -111,6 +170,7 @@ final class FrontendControllerTest extends WebTestCase
                 'http://localhost/datenschutz',
                 'http://localhost/impressum',
                 'http://localhost/methodik',
+                'http://localhost/rueckblick/2026',
                 'http://localhost/status',
                 'http://localhost/zug/' . (string) $id,
             ],

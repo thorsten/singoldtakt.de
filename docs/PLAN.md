@@ -249,6 +249,9 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
   - [x] API und Seite (`/api/connections`, `/anschluss`)
   - [x] Zweiter Umstieg in Buchloe, wählbar auf `/anschluss`, mit Archiv (`docs/DECISIONS.md`); erster Import offen
 - PWA: installierbar und offline lesbar (`docs/DECISIONS.md`)
+- Rückblick aufs Jahr, begonnen am 22.12.2026:
+  - [x] `/api/review/{jahr}` und Seite `/rueckblick/{jahr}`, Freigabe nach Jahresende und Archiv-Dezember (`docs/DECISIONS.md`)
+  - [ ] Rückblick 2026 nach dem Archiv-Import Anfang Januar prüfen und die Fixture neu erzeugen
 - Benachrichtigung für den eigenen Zug
 
 ---

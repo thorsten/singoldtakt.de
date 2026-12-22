@@ -89,6 +89,15 @@ export function MethodologyPage() {
         Dort fehlt die Herkunft eines Zuges; als Zug aus München zählt einer, der vorher in München Hbf gehalten hat.
       </p>
 
+      <h2>Rückblick aufs Jahr</h2>
+      <p>
+        Der Rückblick zählt alle Fahrten eines Kalenderjahres nach denselben Regeln, unabhängig vom übrigen Zeitraum der
+        Seite. Er erscheint, wenn das Jahr vorbei ist und der Dezember aus dem Archiv importiert ist, damit auch die Tage
+        vor dem eigenen Sammler vollständig sind. Der schlimmste Tag ist der mit den meisten Fahrten mit Ärger, bei
+        Gleichstand der mit mehr Ausfällen. Die Züge des Jahres zählen nur mit genug Fahrten im Jahr, so viele wie für
+        die Rangliste. Tage ganz ohne Fahrten nennt der Rückblick als Lücke.
+      </p>
+
       <h2>Woher die Daten kommen</h2>
       <p>
         <strong>Live:</strong> Alle fünf Minuten fragt der Server die Abfahrts- und Ankunftstafel von Schwabmünchen bei

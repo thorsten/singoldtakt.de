@@ -67,6 +67,16 @@ test.describe('Startseite', () => {
     await expect(page.getByRole('columnheader', { name: 'Aus München' })).toBeVisible();
   });
 
+  test('führt über den Footer zum Rückblick', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Rückblick 2026' }).click();
+
+    await expect(page).toHaveURL(/\/rueckblick\/2026$/);
+    await expect(page).toHaveTitle('Rückblick 2026 – Singoldtakt');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Etwa jede siebte Fahrt kam zu spät oder gar nicht.');
+    await expect(page.getByRole('link', { name: 'RE 07:00 nach Augsburg' })).toBeVisible();
+  });
+
   test('meldet eine unbekannte Adresse als nicht gefunden', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
 

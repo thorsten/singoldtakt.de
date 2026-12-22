@@ -1,0 +1,281 @@
+{
+    "year": 2026,
+    "status": "ready",
+    "period": {
+        "from": "2026-01-01",
+        "until": "2026-11-30"
+    },
+    "total": {
+        "trips": 25030,
+        "problems": 3706,
+        "canceled": 267,
+        "problemRate": 14.8,
+        "cancelRate": 1.1,
+        "avgDelay": 2.9
+    },
+    "months": [
+        {
+            "month": "2026-01",
+            "trips": 2362,
+            "problems": 492,
+            "canceled": 26,
+            "problemRate": 20.8,
+            "cancelRate": 1.1,
+            "avgDelay": 3.8
+        },
+        {
+            "month": "2026-02",
+            "trips": 2171,
+            "problems": 360,
+            "canceled": 21,
+            "problemRate": 16.6,
+            "cancelRate": 1,
+            "avgDelay": 2.9
+        },
+        {
+            "month": "2026-03",
+            "trips": 2336,
+            "problems": 438,
+            "canceled": 36,
+            "problemRate": 18.8,
+            "cancelRate": 1.5,
+            "avgDelay": 3.3
+        },
+        {
+            "month": "2026-04",
+            "trips": 2177,
+            "problems": 260,
+            "canceled": 17,
+            "problemRate": 11.9,
+            "cancelRate": 0.8,
+            "avgDelay": 2.4
+        },
+        {
+            "month": "2026-05",
+            "trips": 2189,
+            "problems": 307,
+            "canceled": 36,
+            "problemRate": 14,
+            "cancelRate": 1.6,
+            "avgDelay": 3
+        },
+        {
+            "month": "2026-06",
+            "trips": 2234,
+            "problems": 257,
+            "canceled": 15,
+            "problemRate": 11.5,
+            "cancelRate": 0.7,
+            "avgDelay": 2.8
+        },
+        {
+            "month": "2026-07",
+            "trips": 2307,
+            "problems": 389,
+            "canceled": 20,
+            "problemRate": 16.9,
+            "cancelRate": 0.9,
+            "avgDelay": 3.2
+        },
+        {
+            "month": "2026-08",
+            "trips": 2308,
+            "problems": 262,
+            "canceled": 14,
+            "problemRate": 11.4,
+            "cancelRate": 0.6,
+            "avgDelay": 2.4
+        },
+        {
+            "month": "2026-09",
+            "trips": 2316,
+            "problems": 395,
+            "canceled": 50,
+            "problemRate": 17.1,
+            "cancelRate": 2.2,
+            "avgDelay": 3.1
+        },
+        {
+            "month": "2026-10",
+            "trips": 2365,
+            "problems": 299,
+            "canceled": 19,
+            "problemRate": 12.6,
+            "cancelRate": 0.8,
+            "avgDelay": 2.7
+        },
+        {
+            "month": "2026-11",
+            "trips": 2265,
+            "problems": 247,
+            "canceled": 13,
+            "problemRate": 10.9,
+            "cancelRate": 0.6,
+            "avgDelay": 2.2
+        }
+    ],
+    "worstDay": {
+        "date": "2026-07-20",
+        "trips": 79,
+        "problems": 32,
+        "canceled": 6,
+        "problemRate": 40.5,
+        "cancelRate": 7.6,
+        "avgDelay": 6.3
+    },
+    "gaps": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+    ],
+    "minTrips": 50,
+    "trains": {
+        "best": {
+            "train": {
+                "id": 470,
+                "time": "14:12",
+                "type": "BRB",
+                "destination": "Füssen",
+                "direction": "sued",
+                "lastSeen": "2026-11-29T13:12:00+00:00"
+            },
+            "trips": 100,
+            "problems": 1,
+            "canceled": 0,
+            "problemRate": 1,
+            "cancelRate": 0,
+            "avgDelay": 0.9
+        },
+        "worst": {
+            "train": {
+                "id": 388,
+                "time": "07:00",
+                "type": "RE",
+                "destination": "Augsburg Hbf",
+                "direction": "augsburg",
+                "lastSeen": "2026-11-30T06:00:00+00:00"
+            },
+            "trips": 326,
+            "problems": 188,
+            "canceled": 3,
+            "problemRate": 57.7,
+            "cancelRate": 0.9,
+            "avgDelay": 8.8
+        }
+    },
+    "compare": {
+        "augsburg": [
+            {
+                "type": "BRB",
+                "trips": 7181,
+                "problems": 650,
+                "canceled": 61,
+                "problemRate": 9.1,
+                "cancelRate": 0.8,
+                "avgDelay": 1.9
+            },
+            {
+                "type": "Bus",
+                "trips": 32,
+                "problems": 0,
+                "canceled": 0,
+                "problemRate": 0,
+                "cancelRate": 0,
+                "avgDelay": 0
+            },
+            {
+                "type": "DZ",
+                "trips": 1,
+                "problems": 0,
+                "canceled": 0,
+                "problemRate": 0,
+                "cancelRate": 0,
+                "avgDelay": 4
+            },
+            {
+                "type": "RB",
+                "trips": 7,
+                "problems": 2,
+                "canceled": 0,
+                "problemRate": 28.6,
+                "cancelRate": 0,
+                "avgDelay": 9
+            },
+            {
+                "type": "RE",
+                "trips": 5466,
+                "problems": 1512,
+                "canceled": 61,
+                "problemRate": 27.7,
+                "cancelRate": 1.1,
+                "avgDelay": 4.6
+            }
+        ],
+        "sued": [
+            {
+                "type": "BRB",
+                "trips": 5968,
+                "problems": 644,
+                "canceled": 50,
+                "problemRate": 10.8,
+                "cancelRate": 0.8,
+                "avgDelay": 2.4
+            },
+            {
+                "type": "Bus",
+                "trips": 49,
+                "problems": 1,
+                "canceled": 0,
+                "problemRate": 2,
+                "cancelRate": 0,
+                "avgDelay": 1.2
+            },
+            {
+                "type": "DZ",
+                "trips": 1,
+                "problems": 1,
+                "canceled": 0,
+                "problemRate": 100,
+                "cancelRate": 0,
+                "avgDelay": 38
+            },
+            {
+                "type": "RE",
+                "trips": 6325,
+                "problems": 896,
+                "canceled": 95,
+                "problemRate": 14.2,
+                "cancelRate": 1.5,
+                "avgDelay": 3.1
+            }
+        ]
+    }
+}
