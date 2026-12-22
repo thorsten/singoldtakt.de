@@ -346,10 +346,29 @@ zurückliegen), nicht vorab verdichtet: Es sind einige hundert Halte am Tag, und
 etwas neu aufzubauen. Gruppiert wird nach dem Zubringer (Abfahrtszeit in Schwabmünchen beziehungsweise Ankunft aus
 München, Zugart und Linie), nicht nach der Zugerkennung aus 5.3. Gezeigt wird je Zubringer der geplante Anschluss der
 jüngsten Fahrt, wie oft er geklappt hat und wie viel später man im Schnitt weiterfuhr. Ausgefallene Zubringer und Fahrten
-ohne Anschluss (letzter Zug) zählen nicht in die Quote. Ein Rückblick aus dem Archiv ist möglich (dieselbe Fahrt über
-`train_line_ride_id`), aber noch nicht gebaut; bis dahin wachsen die Zahlen ab dem 21.12.2026.
+ohne Anschluss (letzter Zug) zählen nicht in die Quote. Den Rückblick aus dem Archiv beschreibt der nächste Abschnitt.
 
 
 ## Keine Kachel für Singoldstrom (Phase 7)
 
 Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch gestrichen worden.
+
+## Anschluss: Rückblick aus dem Archiv (Phase 7)
+
+- Dieselbe Fahrt an zwei Bahnhöfen: Die Archiv-ID lautet `<train_line_ride_id>-<Start der Fahrt>-<Halt-Nummer>`.
+  Ohne die Halt-Nummer ist sie an jedem Halt gleich (`ArchiveStop::ride()`); `train_line_ride_id` allein wiederholt sich
+  von Tag zu Tag (341 Werte für 29.882 Zeilen in Schwabmünchen).
+- `scripts/archive_export.py --hub 08000013` liest je Monat Schwabmünchen, Augsburg Hbf und München Hbf und behält von
+  Augsburg nur Nahverkehr (Fernverkehrsarten ausgeschlossen, Liste im Skript), und davon nur Fahrten, die auch in
+  Schwabmünchen halten, nach München fahren oder aus München kommen. Lokal geprüft nur an selbst gebauten Zeilen:
+  Hugging Face ist in der Sandbox gesperrt, das lokale `bahn.duckdb` hat nur Schwabmünchen.
+- Das Archiv kennt keine Herkunft. Als „aus München“ zählt eine Fahrt, die vor Augsburg in München Hbf hält (kleinere
+  Halt-Nummer); `archive_stops.origin` ist dann „München Hbf“. Live zählt die Herkunft laut OpenBoards. Ob München Hbf
+  im Archiv vollständig ist, zeigt erst der Probelauf des Workflows (`dry_run`, Zählung je Monat im Log).
+- Archiv oder Sammler: Maßgeblich ist die geplante Ankunft in Augsburg. Vor dem ersten Halt, den der Sammler in Augsburg
+  gesehen hat, rechnet `ConnectionStats` mit dem Archiv, danach mit den Live-Daten. Beide Quellen werden getrennt
+  ausgewertet, weil ihre IDs nicht zusammenpassen; so zählt kein Umstieg doppelt. Ausfälle des Sammlers füllt das Archiv
+  bei den Umstiegen nicht.
+- Zeilen von Augsburg lösen beim Import keinen Neuaufbau von Fahrten und Statistik aus; `/api/status` zeigt die
+  Reichweite des Archivs weiter nur für Schwabmünchen.
+- Bis der Dezember im Archiv ist (Import am 5. Januar), fehlen die Tage vom 1. bis 20.12.2026.
