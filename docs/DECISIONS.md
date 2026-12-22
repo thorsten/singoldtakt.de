@@ -412,3 +412,13 @@ Weitere Bahnhöfe nach dem Muster „Singoldstrom für jeden Ort“ sind am 22.1
 - Icons aus `public/favicon.svg` mit `make icons` (`frontend/scripts/icons.mjs`): 192 und 512 mit Rundung, maskable 512
   und Apple-Touch 180 randlos mit Sicherheitszone.
 - Datenschutzerklärung um den Cache des Service Workers ergänzt (Wortlaut wie Singoldstrom).
+
+## OpenBoards: Nutzungsbedingungen statt Lizenz
+
+Laut DB API Marketplace (Stand 22.12.2026) hat OpenBoards keine eigene Lizenz. Es gelten die Nutzungsbedingungen der
+Web-Bahnhofstafel der DB InfraGO (http://www.bahnhof.de/bahnhof-de/nutzungsbedingungen_wbt.html); der Abschnitt „Lizenz“
+regelt nur die Namensnennung bei Aufnahme in OpenStreetMap. Die DB InfraGO übernimmt keine Gewähr für Vollständigkeit
+und Richtigkeit. Entscheidung des Betreibers: Die Daten gelten als Open Data, wie zuvor die Timetables-API (CC BY 4.0).
+Footer und Methodik nennen die DB InfraGO, OpenBoards, „Open Data“ und die Nutzungsbedingungen, keine CC-Lizenz.
+Abschnitt IV der Bedingungen (andere Nutzung nur mit schriftlicher Zustimmung, keine übermäßige Last) ist bekannt und
+bewusst so entschieden.
