@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Connection;
 
 use App\Entity\Stop;
+use App\Repository\ArchiveStopRepository;
 use App\Repository\StopRepository;
 use App\Stats\StatsView;
 use DateTimeImmutable;
@@ -14,7 +15,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Changes in Augsburg of the last days, grouped by feeder (local time, train type, line). Only changes whose planned
- * arrival lies at least SETTLED_MINUTES back count, so the real times are known.
+ * arrival lies at least SETTLED_MINUTES back count, so the real times are known. Changes before the first stop the
+ * collector saw at Augsburg come from the archive, later ones from the collector; the planned arrival in Augsburg
+ * decides, so no change counts twice (docs/DECISIONS.md, "Anschluss: Rückblick aus dem Archiv").
  */
 final readonly class ConnectionStats
 {
@@ -24,6 +27,7 @@ final readonly class ConnectionStats
 
     public function __construct(
         private StopRepository $stops,
+        private ArchiveStopRepository $archive,
         private ConnectionEvaluator $evaluator,
         private ClockInterface $clock,
         #[Autowire('%app.station.eva%')]
@@ -50,16 +54,12 @@ final readonly class ConnectionStats
     {
         $until = $this->clock->now()->modify(sprintf('-%d minutes', self::SETTLED_MINUTES));
         $from = $until->modify(sprintf('-%d days', $this->days));
-        // The feeder leaves Schwabmünchen up to an hour before it reaches Augsburg, the connection up to two after
-        $home = $this->stops->findPlannedBetween($this->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
-        $hub = $this->stops->findPlannedBetween($this->hubEva, $from->modify('-1 hour'), $until->modify('+3 hours'));
-        $connections = array_filter(
-            $this->evaluator->evaluate($home, $hub, $this->hubEva . ':'),
-            static fn(Connection $connection): bool => (
-                $connection->arrivalPlanned >= $from
-                && $connection->arrivalPlanned < $until
-            ),
-        );
+        // The collector at Augsburg takes over with the first stop it saw
+        $liveFrom = $this->stops->earliestPlanned($this->hubEva) ?? $until;
+        $connections = [
+            ...$this->archived($from, min($until, $liveFrom)),
+            ...$this->live(max($from, $liveFrom), $until),
+        ];
 
         $groups = [Connection::TO_MUNICH => [], Connection::FROM_MUNICH => []];
         foreach ($connections as $connection) {
@@ -78,6 +78,56 @@ final readonly class ConnectionStats
             'changeMinutes' => ConnectionEvaluator::CHANGE_MINUTES,
             'directions' => $directions,
         ];
+    }
+
+    /**
+     * @return list<Connection>
+     */
+    private function live(DateTimeImmutable $from, DateTimeImmutable $until): array
+    {
+        if ($from >= $until) {
+            return [];
+        }
+        // The feeder leaves Schwabmünchen up to an hour before it reaches Augsburg, the connection up to two after
+        $home = $this->stops->findPlannedBetween($this->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
+        $hub = $this->stops->findPlannedBetween($this->hubEva, $from->modify('-1 hour'), $until->modify('+3 hours'));
+
+        return self::within($this->evaluator->evaluate($home, $hub, $this->hubEva . ':'), $from, $until);
+    }
+
+    /**
+     * @return list<Connection>
+     */
+    private function archived(DateTimeImmutable $from, DateTimeImmutable $until): array
+    {
+        if ($from >= $until) {
+            return [];
+        }
+        $home = $this->archive->findPlannedBetween($this->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
+        $hub = $this->archive->findPlannedBetween($this->hubEva, $from->modify('-1 hour'), $until->modify('+3 hours'));
+        $prefix = $this->hubEva . ':';
+
+        return self::within(
+            $this->evaluator->evaluate(ArchiveStops::toStops($home), ArchiveStops::toStops($hub, $prefix), $prefix),
+            $from,
+            $until,
+        );
+    }
+
+    /**
+     * @param list<Connection> $connections
+     *
+     * @return list<Connection>
+     */
+    private static function within(array $connections, DateTimeImmutable $from, DateTimeImmutable $until): array
+    {
+        return array_values(array_filter(
+            $connections,
+            static fn(Connection $connection): bool => (
+                $connection->arrivalPlanned >= $from
+                && $connection->arrivalPlanned < $until
+            ),
+        ));
     }
 
     private function key(Connection $connection): string

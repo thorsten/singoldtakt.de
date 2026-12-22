@@ -61,6 +61,22 @@ final class StopRepository extends ServiceEntityRepository
     }
 
     /**
+     * Earliest planned time of the station (arrival before departure): from when the collector has data for it.
+     */
+    public function earliestPlanned(string $eva): ?DateTimeImmutable
+    {
+        $value = $this
+            ->createQueryBuilder('s')
+            ->select('MIN(COALESCE(s.arrPlanned, s.depPlanned))')
+            ->where('s.eva = :eva')
+            ->setParameter('eva', $eva)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return is_string($value) ? new DateTimeImmutable($value, new \DateTimeZone('UTC')) : null;
+    }
+
+    /**
      * Departures that have not left yet: planned before until, actual (or planned) time not before now. Trains that
      * left late a moment ago still count while their actual time lies ahead; at most two hours back.
      *
