@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Timetable;
 
+use App\Connection\Hubs;
 use App\Entity\FetchLog;
 use App\Entity\RawChange;
 use App\Entity\Stop;
@@ -45,14 +46,10 @@ final readonly class TimetableCollector
         private int $hoursAhead,
         #[Autowire('%app.collector.keep_raw%')]
         private bool $keepRaw,
-        #[Autowire('%app.hub.eva%')]
-        private string $hubEva,
+        private Hubs $hubs,
         /** @var list<string> */
         #[Autowire('%app.hub.transport_types%')]
         private array $hubTypes,
-        /** @var list<array{0: int, 1: int}> minutes from now */
-        #[Autowire('%app.hub.windows%')]
-        private array $hubWindows,
     ) {}
 
     private function home(): BoardTarget
@@ -61,24 +58,23 @@ final readonly class TimetableCollector
     }
 
     /**
-     * Regional trains of the change station in its windows around now; nothing if no change station is configured.
+     * Regional trains of every change station in its windows around now.
      *
      * @return list<array{endpoint: string, status: int, stops: int, truncated: list<string>}>
      */
-    public function collectHub(): array
+    public function collectHubs(): array
     {
-        if ('' === $this->hubEva) {
-            return [];
-        }
         $now = $this->clock->now();
-        $target = BoardTarget::hub($this->hubEva, $this->hubTypes);
         $results = [];
-        foreach ($this->hubWindows as [$from, $until]) {
-            array_push($results, ...$this->collectWindow(
-                $now->modify(sprintf('%+d minutes', $from)),
-                $now->modify(sprintf('%+d minutes', $until)),
-                $target,
-            ));
+        foreach ($this->hubs->all as $hub) {
+            $target = BoardTarget::hub($hub->eva, $this->hubTypes);
+            foreach ($hub->windows as [$from, $until]) {
+                array_push($results, ...$this->collectWindow(
+                    $now->modify(sprintf('%+d minutes', $from)),
+                    $now->modify(sprintf('%+d minutes', $until)),
+                    $target,
+                ));
+            }
         }
 
         return $results;

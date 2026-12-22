@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Archive;
 
+use App\Connection\Hubs;
 use App\Entity\ArchiveStop;
 use App\Repository\ArchiveStopRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -12,7 +13,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Writes one export of scripts/archive_export.py into archive_stops. Rows are matched by id, so importing a month
- * twice updates it instead of doubling it. Rows of the station and of the hub (Augsburg Hbf) are taken; rows of other
+ * twice updates it instead of doubling it. Rows of the station and of the change stations (Augsburg Hbf, Buchloe) are taken; rows of other
  * stations and rows without id or planned time are skipped. Only rows of the station count for the rebuilt days.
  */
 final readonly class ArchiveImporter
@@ -26,8 +27,7 @@ final readonly class ArchiveImporter
         private ClockInterface $clock,
         #[Autowire('%app.station.eva%')]
         private string $eva,
-        #[Autowire('%app.hub.eva%')]
-        private string $hubEva,
+        private Hubs $hubs,
     ) {}
 
     /**
@@ -49,7 +49,7 @@ final readonly class ArchiveImporter
             $eva = ArchiveRowMapper::eva($row);
             if (
                 null !== $id
-                && in_array($eva, [$this->eva, $this->hubEva], true)
+                && in_array($eva, [$this->eva, ...$this->hubs->evas()], true)
                 && $this->mapper->hasPlannedTime($row)
             ) {
                 $valid[$id] = $row;

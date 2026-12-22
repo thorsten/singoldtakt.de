@@ -10,7 +10,7 @@ use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Changes in Augsburg Hbf to and from München (docs/PLAN.md phase 7).
+ * Changes at Augsburg Hbf and Buchloe to and from München (docs/PLAN.md phase 7).
  */
 #[Cache(maxage: 300, public: true)]
 final readonly class ConnectionController

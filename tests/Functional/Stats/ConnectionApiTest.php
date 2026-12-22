@@ -70,8 +70,12 @@ final class ConnectionApiTest extends WebTestCase
 
         static::assertSame(5, $data['changeMinutes']);
         static::assertSame('2026-12-22', $data['until']);
-        /** @var array{hin: list<array<string, mixed>>, rueck: list<array<string, mixed>>} $directions */
-        $directions = $data['directions'];
+        /** @var list<array{key: string, name: string, liveSince: ?string, directions: array{hin: list<array<string, mixed>>, rueck: list<array<string, mixed>>}}> $hubs */
+        $hubs = $data['hubs'];
+        static::assertSame('augsburg', $hubs[0]['key']);
+        static::assertSame('Augsburg Hbf', $hubs[0]['name']);
+        static::assertSame('2026-12-21', $hubs[0]['liveSince'] ?? null);
+        $directions = $hubs[0]['directions'];
 
         // RE 57519 from Schwabmünchen at 22:06, in Augsburg 22:23, RE9 to München at 22:37
         $hin = array_values(array_filter(
@@ -109,6 +113,8 @@ final class ConnectionApiTest extends WebTestCase
         // 21.12.2026, 23:00 in Schwabmünchen: the change at 22:23 is less than an hour ago
         $data = $this->connections('2026-12-21 22:00');
 
-        static::assertSame([], $data['directions']['hin'] ?? null);
+        /** @var list<array{directions: array{hin: list<mixed>}}> $hubs */
+        $hubs = $data['hubs'];
+        static::assertSame([], $hubs[0]['directions']['hin']);
     }
 }

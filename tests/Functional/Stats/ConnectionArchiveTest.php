@@ -162,10 +162,10 @@ final class ConnectionArchiveTest extends WebTestCase
         self::mockTime(new DateTimeImmutable('2026-11-20 12:00', new DateTimeZone('UTC')));
         $this->client->request('GET', '/api/connections');
         static::assertResponseIsSuccessful();
-        /** @var array{directions: array{hin: list<array<string, mixed>>, rueck: list<array<string, mixed>>}} $data */
+        /** @var array{hubs: list<array{directions: array{hin: list<array<string, mixed>>, rueck: list<array<string, mixed>>}}>} $data */
         $data = json_decode((string) $this->client->getResponse()->getContent(), true);
 
-        return $data['directions'];
+        return $data['hubs'][0]['directions'];
     }
 
     /**

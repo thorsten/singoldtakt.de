@@ -17,11 +17,12 @@ parameters:
     app.collector.raw_keep_days: 30
     # Warnmail, wenn der letzte erfolgreiche Abruf älter ist
     app.collector.stale_after_minutes: 30
-    # Umstieg nach München (docs/PLAN.md Phase 7): Augsburg Hbf, nur Nahverkehr. INTER_REGIONAL_TRAIN fehlt mit Absicht:
-    # OpenBoards führt darunter auch Nachtzüge (EN). Fenster in Minuten ab jetzt, je höchstens 50 Züge je Zugart.
-    app.hub.eva: '8000013'
+    # Umstieg nach München (docs/PLAN.md Phase 7), nur Nahverkehr. INTER_REGIONAL_TRAIN fehlt mit Absicht: OpenBoards
+    # führt darunter auch Nachtzüge (EN). Je Umstiegsbahnhof Schlüssel (für API und Seite), Name, Bahnhofsnummer und
+    # Fenster in Minuten ab jetzt, je Fenster höchstens 50 Züge je Zugart.
+    app.hubs:
+        - { key: 'augsburg', name: 'Augsburg Hbf', eva: '8000013', windows: [[-120, -30], [-30, 60]] }
     app.hub.transport_types: ['REGIONAL_TRAIN', 'CITY_TRAIN']
-    app.hub.windows: [[-120, -30], [-30, 60]]
     # Anschlüsse: so viele Tage zurück auswerten
     app.connection.days: 60
     # Auswertung: Quote eines Zugs erst ab so vielen Fahrten zeigen (Rangliste, Abfahrtstafel)

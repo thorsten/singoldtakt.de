@@ -6,7 +6,7 @@ namespace App\Timetable;
 
 /**
  * Where a board request goes and how its answer is stored. The home station keeps its plain ids and endpoints; the
- * change station (Augsburg Hbf) prefixes both, because the same journey stops at both and would otherwise share a row.
+ * change stations (Augsburg Hbf, Buchloe) prefix both, because the same journey stops at both and would otherwise share a row.
  */
 final readonly class BoardTarget
 {

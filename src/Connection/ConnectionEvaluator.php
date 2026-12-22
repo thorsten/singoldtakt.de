@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Connection;
 
 use App\Entity\Stop;
-use App\Stats\Direction;
 
 /**
- * Evaluates the changes in Augsburg Hbf (docs/DECISIONS.md, "Anschluss in Augsburg: Regeln"):
- *  - hin: a train from Schwabmünchen to Augsburg, then the first regional train to München that leaves at least
- *    CHANGE_MINUTES after the planned arrival;
- *  - rueck: a regional train from München arriving in Augsburg, then the first train that stops in Schwabmünchen.
+ * Evaluates the changes at one change station, Augsburg Hbf or Buchloe (docs/DECISIONS.md, "Anschluss in Augsburg:
+ * Regeln"):
+ *  - hin: a train from Schwabmünchen that reaches the change station afterwards, then the first regional train to
+ *    München that leaves at least CHANGE_MINUTES after the planned arrival;
+ *  - rueck: a regional train from München arriving at the change station, then the first train that stops in
+ *    Schwabmünchen afterwards.
  * Reached if the planned connection runs and leaves at least CHANGE_MINUTES after the actual arrival; otherwise the
  * passenger takes the first train that still works.
  */
@@ -21,7 +22,7 @@ final readonly class ConnectionEvaluator
 
     /**
      * @param list<Stop> $home stops of Schwabmünchen
-     * @param list<Stop> $hub  stops of Augsburg Hbf (ids carry the prefix "<eva>:")
+     * @param list<Stop> $hub  stops of the change station (ids carry the prefix "<eva>:")
      *
      * @return list<Connection> ordered by planned arrival in Augsburg
      */
@@ -53,10 +54,11 @@ final readonly class ConnectionEvaluator
         $connections = [];
         foreach ($home as $stop) {
             $arrival = $hubById[$hubPrefix . $stop->id] ?? null;
+            // Only trains that reach the change station after Schwabmünchen
             if (
                 null === $stop->depPlanned
-                || Direction::AUGSBURG !== Direction::of($stop->destination)
                 || null === $arrival?->arrPlanned
+                || $arrival->arrPlanned <= $stop->depPlanned
             ) {
                 continue;
             }

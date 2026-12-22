@@ -14,10 +14,11 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Changes in Augsburg of the last days, grouped by feeder (local time, train type, line). Only changes whose planned
- * arrival lies at least SETTLED_MINUTES back count, so the real times are known. Changes before the first stop the
- * collector saw at Augsburg come from the archive, later ones from the collector; the planned arrival in Augsburg
- * decides, so no change counts twice (docs/DECISIONS.md, "Anschluss: Rückblick aus dem Archiv").
+ * Changes at each change station (Augsburg Hbf, Buchloe) of the last days, grouped by feeder (local time, train type,
+ * line). Only changes whose planned arrival lies at least SETTLED_MINUTES back count, so the real times are known.
+ * Changes before the first stop the collector saw at the change station come from the archive, later ones from the
+ * collector; the planned arrival there decides, so no change counts twice (docs/DECISIONS.md, "Anschluss: Rückblick
+ * aus dem Archiv").
  */
 final readonly class ConnectionStats
 {
@@ -32,8 +33,7 @@ final readonly class ConnectionStats
         private ClockInterface $clock,
         #[Autowire('%app.station.eva%')]
         private string $eva,
-        #[Autowire('%app.hub.eva%')]
-        private string $hubEva,
+        private Hubs $hubs,
         #[Autowire('%app.connection.days%')]
         private int $days,
         #[Autowire('%app.timezone%')]
@@ -47,18 +47,52 @@ final readonly class ConnectionStats
      *     from: string,
      *     until: string,
      *     changeMinutes: int,
-     *     directions: array<string, list<array<string, mixed>>>,
+     *     hubs: list<array{
+     *         key: string,
+     *         name: string,
+     *         liveSince: ?string,
+     *         directions: array<string, list<array<string, mixed>>>,
+     *     }>,
      * }
      */
     public function summary(): array
     {
         $until = $this->clock->now()->modify(sprintf('-%d minutes', self::SETTLED_MINUTES));
         $from = $until->modify(sprintf('-%d days', $this->days));
-        // The collector at Augsburg takes over with the first stop it saw
-        $liveFrom = $this->stops->earliestPlanned($this->hubEva) ?? $until;
+
+        return [
+            'from' => $from->setTimezone($this->zone)->format('Y-m-d'),
+            'until' => $until->setTimezone($this->zone)->format('Y-m-d'),
+            'changeMinutes' => ConnectionEvaluator::CHANGE_MINUTES,
+            'hubs' => array_map(
+                function (Hub $hub) use ($from, $until): array {
+                    // The collector at the change station takes over with the first stop it saw
+                    $liveFrom = $this->stops->earliestPlanned($hub->eva);
+
+                    return [
+                        'key' => $hub->key,
+                        'name' => $hub->name,
+                        'liveSince' => $liveFrom?->setTimezone($this->zone)->format('Y-m-d'),
+                        'directions' => $this->directions($hub, $from, $until, $liveFrom ?? $until),
+                    ];
+                },
+                $this->hubs->all,
+            ),
+        ];
+    }
+
+    /**
+     * @return array<string, list<array<string, mixed>>>
+     */
+    private function directions(
+        Hub $hub,
+        DateTimeImmutable $from,
+        DateTimeImmutable $until,
+        DateTimeImmutable $liveFrom,
+    ): array {
         $connections = [
-            ...$this->archived($from, min($until, $liveFrom)),
-            ...$this->live(max($from, $liveFrom), $until),
+            ...$this->archived($hub, $from, min($until, $liveFrom)),
+            ...$this->live($hub, max($from, $liveFrom), $until),
         ];
 
         $groups = [Connection::TO_MUNICH => [], Connection::FROM_MUNICH => []];
@@ -72,43 +106,42 @@ final readonly class ConnectionStats
             $directions[$direction] = array_values(array_map($this->row(...), $byFeeder));
         }
 
-        return [
-            'from' => $from->setTimezone($this->zone)->format('Y-m-d'),
-            'until' => $until->setTimezone($this->zone)->format('Y-m-d'),
-            'changeMinutes' => ConnectionEvaluator::CHANGE_MINUTES,
-            'directions' => $directions,
-        ];
+        return $directions;
     }
 
     /**
      * @return list<Connection>
      */
-    private function live(DateTimeImmutable $from, DateTimeImmutable $until): array
+    private function live(Hub $hub, DateTimeImmutable $from, DateTimeImmutable $until): array
     {
         if ($from >= $until) {
             return [];
         }
-        // The feeder leaves Schwabmünchen up to an hour before it reaches Augsburg, the connection up to two after
+        // The feeder leaves Schwabmünchen up to an hour before it reaches the change station, the connection up to two
+        // hours after
         $home = $this->stops->findPlannedBetween($this->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
-        $hub = $this->stops->findPlannedBetween($this->hubEva, $from->modify('-1 hour'), $until->modify('+3 hours'));
+        $stops = $this->stops->findPlannedBetween($hub->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
 
-        return self::within($this->evaluator->evaluate($home, $hub, $this->hubEva . ':'), $from, $until);
+        return self::within($this->evaluator->evaluate($home, $stops, $hub->prefix()), $from, $until);
     }
 
     /**
      * @return list<Connection>
      */
-    private function archived(DateTimeImmutable $from, DateTimeImmutable $until): array
+    private function archived(Hub $hub, DateTimeImmutable $from, DateTimeImmutable $until): array
     {
         if ($from >= $until) {
             return [];
         }
         $home = $this->archive->findPlannedBetween($this->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
-        $hub = $this->archive->findPlannedBetween($this->hubEva, $from->modify('-1 hour'), $until->modify('+3 hours'));
-        $prefix = $this->hubEva . ':';
+        $stops = $this->archive->findPlannedBetween($hub->eva, $from->modify('-1 hour'), $until->modify('+3 hours'));
 
         return self::within(
-            $this->evaluator->evaluate(ArchiveStops::toStops($home), ArchiveStops::toStops($hub, $prefix), $prefix),
+            $this->evaluator->evaluate(
+                ArchiveStops::toStops($home),
+                ArchiveStops::toStops($stops, $hub->prefix()),
+                $hub->prefix(),
+            ),
             $from,
             $until,
         );
