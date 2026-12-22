@@ -88,6 +88,49 @@ final class ConnectionEvaluatorTest extends TestCase
     }
 
     /**
+     * Buchloe with the real answers of 22.12.2026, 06:30 Uhr (tests/Fixtures/openboards/real-buchloe-*.json). The
+     * stops in Schwabmünchen are made up: the journeys of the real trains, times from the timetable.
+     */
+    public function testRealMorningInBuchloe(): void
+    {
+        $prefix = '8000057:';
+        $home = [];
+        foreach ([
+            // RE 57402 to Kempten leaves Schwabmünchen at 06:26, RB 62725 and RE 3381 to Augsburg arrive later
+            ['20261222-f39d9143-0e98-38f6-83e5-98f8a4645049', '57402', 'dep', '05:26'],
+            ['20261222-4fbcc3cf-cd4c-3776-ab3c-23435d380bdd', '62725', 'arr', '05:57'],
+            ['20261222-83011e9c-f85d-3aa5-9c6c-3c7d3c4349cc', '3381',  'arr', '06:10'],
+        ] as [$id, $number, $side, $time]) {
+            $stop = new Stop($id, '8005444', self::utc('00:00'));
+            $stop->trainNumber = $number;
+            $at = new DateTimeImmutable('2026-12-22 ' . $time, new DateTimeZone('UTC'));
+            $stop->depPlanned = 'dep' === $side ? $at : null;
+            $stop->arrPlanned = 'arr' === $side ? $at : null;
+            $home[] = $stop;
+        }
+
+        $connections = new ConnectionEvaluator()->evaluate($home, self::stops('real-buchloe', $prefix), $prefix);
+        $byFeeder = [];
+        foreach ($connections as $connection) {
+            $byFeeder[$connection->direction . ' ' . ($connection->feeder->trainNumber ?? '?')] = $connection;
+        }
+
+        // RE 57402 arrives 06:36 (planned 06:37); RB 58119 at 06:33 is too early, RE 78904 to München leaves 06:59
+        // instead of 06:56
+        $hin = $byFeeder['hin 57402'] ?? null;
+        static::assertSame(Connection::REACHED, $hin?->outcome);
+        static::assertSame('78904', $hin->planned?->trainNumber);
+        static::assertSame(3, $hin->waitMin);
+
+        // RE 78913 from München arrives 06:40 (planned 06:34); RB 62725 at 06:38 is too tight, RE 3381 leaves 06:55
+        $rueck = $byFeeder['rueck 78913'] ?? null;
+        static::assertSame(Connection::REACHED, $rueck?->outcome);
+        static::assertSame('3381', $rueck->planned?->trainNumber);
+        static::assertSame(4, $rueck->waitMin);
+        static::assertCount(2, $connections);
+    }
+
+    /**
      * Made up: RE from Schwabmünchen 07:00, planned in Augsburg 07:17, to München at 07:25 and 07:55.
      *
      * @return array{home: list<Stop>, hub: list<Stop>, feeder: Stop, arrival: Stop, first: Stop, second: Stop}

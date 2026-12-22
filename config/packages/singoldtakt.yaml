@@ -22,6 +22,8 @@ parameters:
     # Fenster in Minuten ab jetzt, je Fenster höchstens 50 Züge je Zugart.
     app.hubs:
         - { key: 'augsburg', name: 'Augsburg Hbf', eva: '8000013', windows: [[-120, -30], [-30, 60]] }
+        # Rund 14 Nahverkehrszüge je Stunde (22.12.2026, 05:29 bis 07:30 Uhr): drei Stunden in einem Fenster wären knapp
+        - { key: 'buchloe', name: 'Buchloe', eva: '8000057', windows: [[-120, -30], [-30, 60]] }
     app.hub.transport_types: ['REGIONAL_TRAIN', 'CITY_TRAIN']
     # Anschlüsse: so viele Tage zurück auswerten
     app.connection.days: 60

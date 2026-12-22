@@ -27,7 +27,8 @@ final class CollectorTest extends WebTestCase
 
     private const string FIXTURES = __DIR__ . '/../../Fixtures/openboards/';
 
-    private const string HUB = '8000013';
+    /** Change stations answer with real, shortened answers (Augsburg Hbf 21.12.2026, Buchloe 22.12.2026) */
+    private const array HUB_FIXTURES = ['8000013' => 'real-augsburg', '8000057' => 'real-buchloe'];
 
     /** @var array<string, array{status: int, body: string}> answers of Augsburg Hbf by path, default the real fixture */
     private array $hubAnswers = [];
@@ -67,9 +68,9 @@ final class CollectorTest extends WebTestCase
         $stub->method('post')->willReturnCallback(function (string $path, array $body): array {
             $this->requested[] = ['path' => $path, 'body' => $body];
             $eva = $body['stopPlaceOrStation']['evaNumbers'][0] ?? null;
-            if (self::HUB === $eva) {
-                // Augsburg Hbf answers with real, shortened answers of 21.12.2026
-                $file = self::FIXTURES . 'real-augsburg' . str_replace('/', '-', $path) . '.json';
+            $fixture = self::HUB_FIXTURES[$eva] ?? null;
+            if (null !== $fixture) {
+                $file = self::FIXTURES . $fixture . str_replace('/', '-', $path) . '.json';
 
                 return $this->hubAnswers[$path] ?? ['status' => 200, 'body' => (string) file_get_contents($file)];
             }
@@ -122,7 +123,7 @@ final class CollectorTest extends WebTestCase
 
         // Departure and arrival board, three hours back to three hours ahead
         static::assertSame(
-            ['/departures', '/arrivals', '/departures', '/arrivals', '/departures', '/arrivals'],
+            array_merge(...array_fill(0, 5, ['/departures', '/arrivals'])),
             array_column($this->requested, 'path'),
         );
         // Augsburg Hbf: regional trains only, 120 to 30 minutes back, then 30 back to 60 ahead
@@ -173,6 +174,10 @@ final class CollectorTest extends WebTestCase
                 '/arrivals@8000013',
                 '/departures@8000013',
                 '/arrivals@8000013',
+                '/departures@8000057',
+                '/arrivals@8000057',
+                '/departures@8000057',
+                '/arrivals@8000057',
             ],
             array_map(static fn(FetchLog $log): string => $log->endpoint, $logs),
         );
@@ -231,9 +236,9 @@ final class CollectorTest extends WebTestCase
         $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
 
         static::assertResponseIsSuccessful();
-        // 4 in Schwabmünchen, 10 journeys in Augsburg (RE9 57084 is on both boards there)
-        static::assertCount(14, $this->entityManager()->getRepository(Stop::class)->findAll());
-        static::assertCount(12, $this->entityManager()->getRepository(FetchLog::class)->findAll());
+        // 4 in Schwabmünchen, 10 journeys in Augsburg (RE9 57084 is on both boards there), 6 in Buchloe
+        static::assertCount(20, $this->entityManager()->getRepository(Stop::class)->findAll());
+        static::assertCount(20, $this->entityManager()->getRepository(FetchLog::class)->findAll());
     }
 
     public function testFailingChangesAreLoggedAndTriggerOneWarning(): void
