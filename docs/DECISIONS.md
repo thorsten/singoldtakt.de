@@ -420,6 +420,8 @@ Web-Bahnhofstafel der DB InfraGO (http://www.bahnhof.de/bahnhof-de/nutzungsbedin
 regelt nur die Namensnennung bei Aufnahme in OpenStreetMap. Die DB InfraGO übernimmt keine Gewähr für Vollständigkeit
 und Richtigkeit. Entscheidung des Betreibers: Die Daten gelten als Open Data, wie zuvor die Timetables-API (CC BY 4.0).
 Footer und Methodik nennen die DB InfraGO, OpenBoards, „Open Data“ und die Nutzungsbedingungen, keine CC-Lizenz.
+Geändert am 22.12.2026: „Open Data“ ist nicht bestätigt. Der Footer schreibt deshalb nur „Quelle: DB InfraGO AG,
+OpenBoards“.
 Abschnitt IV der Bedingungen (andere Nutzung nur mit schriftlicher Zustimmung, keine übermäßige Last) ist bekannt und
 bewusst so entschieden.
 
