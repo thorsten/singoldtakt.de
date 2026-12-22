@@ -89,6 +89,15 @@ export function MethodologyPage() {
         Dort fehlt die Herkunft eines Zuges; als Zug aus München zählt einer, der vorher in München Hbf gehalten hat.
       </p>
 
+      <h2>Wie viel Puffer</h2>
+      <p>
+        Auf der Seite eines Zugs steht, wie spät er in fünf, acht und neun von zehn Fahrten höchstens war. Gezählt werden
+        nur Fahrten, die gefahren sind; zu früh zählt als null Minuten. Der Wert ist die Verspätung der Fahrt an dieser
+        Stelle der Reihe, wenn man alle Fahrten nach Verspätung sortiert, also immer eine echte Fahrt (Nearest Rank).
+        Ausfälle stehen als eigene Zahl daneben, weil ein ausgefallener Zug keine Verspätung hat. Die Werte erscheinen
+        erst ab so vielen gefahrenen Fahrten, wie ein Zug für die Rangliste braucht.
+      </p>
+
       <h2>Rückblick aufs Jahr</h2>
       <p>
         Der Rückblick zählt alle Fahrten eines Kalenderjahres nach denselben Regeln, unabhängig vom übrigen Zeitraum der

@@ -47,12 +47,25 @@ export interface StationResponse<K extends 'month' | 'hour'> {
   rows: Array<Counts & Record<K, K extends 'hour' ? number : string>>;
 }
 
+export type BufferClass = 'punctual' | '6-10' | '11-15' | '16-30' | '31+' | 'canceled';
+
+/** Verspätung der gefahrenen Fahrten (Nearest Rank, zu früh zählt als 0) und Anteil aller Fahrten je Klasse */
+export interface DelayBuffer {
+  running: number;
+  canceled: number;
+  minTrips: number;
+  /** null unter der Mindestzahl gefahrener Fahrten */
+  percentiles: { p50: number; p80: number; p90: number } | null;
+  classes: Array<{ class: BufferClass; trips: number; rate: number | null }>;
+}
+
 export interface TrainResponse {
   period: Period;
   train: TrainInfo & { numbers: string[] };
   total: Counts;
   weekdays: Array<Counts & { weekday: number }>;
   months: Array<Counts & { month: string }>;
+  buffer: DelayBuffer;
   recent: Array<{
     date: string;
     planned: string;

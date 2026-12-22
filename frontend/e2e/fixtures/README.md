@@ -16,6 +16,10 @@ Hbf vom 21.12.2026, 22:51 Uhr (`var/samples`), abgefragt mit der Uhr auf 22.12.2
 23:51 Uhr; den späten Zügen aus München fehlt deshalb der Anschluss („kein Zug“), im Betrieb reicht der Sammler weiter.
 
 
+`trains-worst.json` hat seit dem 22.12.2026 das Feld `buffer`. Es ist mit `DelayBuffer` aus denselben 13 Archivmonaten
+erzeugt (Mindestzahl 50 wie in Produktion) und in die vorhandene Datei eingefügt; die übrigen Felder sind unverändert.
+Die 380 gefahrenen und 5 ausgefallenen Fahrten ergeben die 385 aus `total`.
+
 `review-2026.json` ist `/api/review/2026` aus denselben 13 Archivmonaten, erzeugt am 22.12.2026. Weil das Jahr noch
 läuft und der Dezember noch nicht im Archiv liegt, antwortet die API in Wirklichkeit mit `pending`. Für die freigegebene Fassung hat ein Wegwerfskript die
 Schritte von `YearReview::of()` ohne die Freigabeprüfung ausgeführt, mit der Mindestzahl von 50 Fahrten wie in

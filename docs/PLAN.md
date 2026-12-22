@@ -252,6 +252,7 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
 - Rückblick aufs Jahr, begonnen am 22.12.2026:
   - [x] `/api/review/{jahr}` und Seite `/rueckblick/{jahr}`, Freigabe nach Jahresende und Archiv-Dezember (`docs/DECISIONS.md`)
   - [ ] Rückblick 2026 nach dem Archiv-Import Anfang Januar prüfen und die Fixture neu erzeugen
+- [x] Puffer je Zug auf `/zug/{id}`: Verspätung in fünf, acht und neun von zehn Fahrten (`docs/DECISIONS.md`)
 - Benachrichtigung für den eigenen Zug
 
 ---

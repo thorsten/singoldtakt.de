@@ -46,6 +46,7 @@ test.describe('Startseite', () => {
     await expect(page).toHaveURL(/\/zug\/388$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('RE 07:00 nach Augsburg');
     await expect(page.getByRole('table')).toBeVisible();
+    await expect(page.getByText(/plant 20 Minuten Puffer ein/)).toBeVisible();
   });
 
   test('erklärt die Methodik', async ({ page }) => {

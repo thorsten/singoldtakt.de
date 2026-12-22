@@ -200,6 +200,25 @@ final class StatsApiTest extends WebTestCase
             $data['recent'],
         );
 
+        // One trip that ran, 8 minutes late; in the test environment one trip is enough for the percentiles
+        static::assertSame(
+            [
+                'running' => 1,
+                'canceled' => 0,
+                'minTrips' => 1,
+                'percentiles' => ['p50' => 8, 'p80' => 8, 'p90' => 8],
+                'classes' => [
+                    ['class' => 'punctual', 'trips' => 0, 'rate' => 0],
+                    ['class' => '6-10', 'trips' => 1, 'rate' => 100],
+                    ['class' => '11-15', 'trips' => 0, 'rate' => 0],
+                    ['class' => '16-30', 'trips' => 0, 'rate' => 0],
+                    ['class' => '31+', 'trips' => 0, 'rate' => 0],
+                    ['class' => 'canceled', 'trips' => 0, 'rate' => 0],
+                ],
+            ],
+            $data['buffer'],
+        );
+
         $this->client->request('GET', '/api/trains/999999');
         static::assertResponseStatusCodeSame(404);
     }

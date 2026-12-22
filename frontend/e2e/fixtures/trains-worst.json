@@ -395,5 +395,47 @@
             "parts": 1,
             "source": "archive"
         }
-    ]
+    ],
+    "buffer": {
+        "running": 380,
+        "canceled": 5,
+        "minTrips": 50,
+        "percentiles": {
+            "p50": 7,
+            "p80": 15,
+            "p90": 20
+        },
+        "classes": [
+            {
+                "class": "punctual",
+                "trips": 149,
+                "rate": 38.7
+            },
+            {
+                "class": "6-10",
+                "trips": 108,
+                "rate": 28.1
+            },
+            {
+                "class": "11-15",
+                "trips": 48,
+                "rate": 12.5
+            },
+            {
+                "class": "16-30",
+                "trips": 67,
+                "rate": 17.4
+            },
+            {
+                "class": "31+",
+                "trips": 8,
+                "rate": 2.1
+            },
+            {
+                "class": "canceled",
+                "trips": 5,
+                "rate": 1.3
+            }
+        ]
+    }
 }

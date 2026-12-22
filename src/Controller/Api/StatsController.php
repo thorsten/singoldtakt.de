@@ -9,6 +9,7 @@ use App\Entity\TrainStat;
 use App\Repository\TrainRepository;
 use App\Repository\TrainStatRepository;
 use App\Repository\TripRecordRepository;
+use App\Stats\DelayBuffer;
 use App\Stats\Direction;
 use App\Stats\Ranking;
 use App\Stats\StatsView;
@@ -32,6 +33,7 @@ final readonly class StatsController
         private TrainRepository $trains,
         private TripRecordRepository $trips,
         private Ranking $ranking,
+        private DelayBuffer $buffer,
     ) {}
 
     /**
@@ -113,6 +115,7 @@ final readonly class StatsController
                 ],
                 $this->trips->latestOf($train, self::RECENT_TRIPS),
             ),
+            'buffer' => $this->buffer->of($train),
         ]);
     }
 

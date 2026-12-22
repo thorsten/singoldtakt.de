@@ -444,3 +444,16 @@ bewusst so entschieden.
   Footer heißt jetzt „Weitere Seiten“ statt „Rechtliches“, weil dort auch Status und Rückblick stehen.
 - Fixture `review-2026.json`: echte Fahrten Januar bis November 2026, die Freigabe für die Erzeugung übergangen
   (`frontend/e2e/fixtures/README.md`).
+
+## Puffer je Zug (Phase 7)
+
+- Auf Wunsch am 22.12.2026: Abschnitt „Wie viel Puffer?“ auf `/zug/{id}`, Feld `buffer` in `/api/trains/{id}`
+  (`DelayBuffer`), gerechnet aus `trips` über den ganzen Zeitraum der Zugseite.
+- Perzentile 50, 80 und 90 der Verspätung nur über gefahrene Fahrten, Nearest Rank (der Wert ist immer eine echte
+  Fahrt), zu früh zählt als 0. Ausfälle als eigene Zahl: Als „unendlich spät“ gezählt, gäbe es bei mehr als 10 %
+  Ausfällen keinen 90-%-Wert.
+- Unter `app.stats.min_trips` gefahrenen Fahrten keine Perzentile, nur die Klassen.
+- Klassen für die Balken: pünktlich (0 bis 5 min, wie 5.1), 6 bis 10, 11 bis 15, 16 bis 30, über 30 min, ausgefallen;
+  Anteil an allen Fahrten. Rot ab 16 Minuten und bei Ausfällen.
+- Unterzeile „Wer in 9 von 10 Fällen pünktlich sein will, plant X Minuten Puffer ein“; unter sechs Minuten „Puffer braucht
+  es kaum“.

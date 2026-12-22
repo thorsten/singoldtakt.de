@@ -3,6 +3,7 @@ import type { TrainResponse } from '../api/types';
 import { useApi } from '../api/useApi';
 import { Bar, Columns } from '../components/home/Bars';
 import { Pending, Section } from '../components/home/Section';
+import { BUFFER_LABELS, BUFFER_RED, bufferLead, bufferLines } from '../home/bufferText';
 import { weekdayDelay } from '../home/heroText';
 import { RED } from '../home/thresholds';
 import { WEEKDAYS, clock, decimal, integer, monthInitial, monthName, monthsBetween, percent, shortStation } from '../lib/format';
@@ -45,7 +46,8 @@ export function TrainPage({ id }: { id: number }) {
     );
   }
 
-  const { train: info, total, weekdays, months, recent, period } = train.data;
+  const { train: info, total, weekdays, months, recent, period, buffer } = train.data;
+  const lines = bufferLines(buffer);
   const monthCount = monthsBetween(period.from, period.until);
   const delay = weekdayDelay(weekdays);
   const facts: Array<[string, string]> = [
@@ -119,6 +121,32 @@ export function TrainPage({ id }: { id: number }) {
             />
           </Section>
         </div>
+
+        <Section title="Wie viel Puffer?" lead={bufferLead(buffer)}>
+          <div className="grid gap-10 lg:grid-cols-2">
+            {lines.length > 0 && (
+              <dl className="grid content-start gap-4 border-t-2 border-hero pt-4 dark:border-line">
+                {lines.map(([share, text]) => (
+                  <div key={share} className="flex items-baseline gap-4">
+                    <dt className="w-24 shrink-0 font-figures tabular-nums text-2xl font-bold">{share}</dt>
+                    <dd>Fahrten {text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <dl aria-label="Fahrten nach Verspätung" className="border-t-2 border-hero pt-3 dark:border-line">
+              {buffer.classes.map((entry) => (
+                <div key={entry.class} className="flex items-center gap-3 py-1">
+                  <dt className="w-28 shrink-0 text-sm">{BUFFER_LABELS[entry.class]}</dt>
+                  <dd className="flex flex-1 items-center gap-3">
+                    <Bar value={entry.rate} red={BUFFER_RED.has(entry.class)} />
+                    <span className="w-14 shrink-0 text-right font-figures tabular-nums text-xs font-bold">{percent(entry.rate)}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
 
         <Section title="Die letzten Fahrten" lead="Planmäßige Abfahrt und was daraus wurde. Ab sechs Minuten zählt eine Fahrt als zu spät.">
           <table className="w-full border-t-2 border-hero text-left dark:border-line">

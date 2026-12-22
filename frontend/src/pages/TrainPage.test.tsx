@@ -26,6 +26,29 @@ describe('TrainPage with the real answer for the RE at 07:00', () => {
     expect(screen.getByText(/Zugnummern in diesem Zeitraum: 3281/)).toBeInTheDocument();
   });
 
+  it('shows how much buffer the train needs', async () => {
+    mockApi();
+    render(<TrainPage id={388} />);
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'Wie viel Puffer?' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Wer in 9 von 10 Fällen pünktlich sein will, plant 20 Minuten Puffer ein. Dazu fielen 1,3 % der Fahrten ganz aus.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Fahrten höchstens 7 Minuten zu spät')).toBeInTheDocument();
+    const classes = screen.getByLabelText('Fahrten nach Verspätung');
+    expect(within(classes).getByText('über 30 min')).toBeInTheDocument();
+    expect(within(classes).getByText('39 %')).toBeInTheDocument();
+  });
+
+  it('asks for more trips below the minimum', async () => {
+    const answer = fixture<TrainResponse>('/api/trains/388');
+    mockApi({ '/api/trains/388': { ...answer, buffer: { ...answer.buffer, running: 12, percentiles: null } } });
+    render(<TrainPage id={388} />);
+
+    expect(await screen.findByText(/Für eine Aussage fehlen Fahrten/)).toBeInTheDocument();
+    expect(screen.queryByText('5 von 10')).not.toBeInTheDocument();
+  });
+
   it('shows "not found" for an unknown train', async () => {
     mockApi();
     render(<TrainPage id={1} />);
