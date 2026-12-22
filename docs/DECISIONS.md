@@ -377,3 +377,21 @@ Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch ges
   heißt der Typ der Züge Richtung München „ARV“ statt „RE“. Danach ausgeschlossen: Busse (bis 55 Zeilen im Monat,
   Ersatzverkehr; live fragt der Sammler keine Busse ab), Sonderzüge „UEX“ und „DZ“ (bis 4). Zeilen ohne Zugart (bis 137
   im Monat) und Einzelfälle mit Zahl oder Linie als Zugart („2861“, „RE89“) bleiben drin.
+- Erster echter Import am 22.12.2026: Der Probelauf hatte ohne `dry_run` schon bis Juli 2026 importiert, darunter
+  79 Zeilen von Bussen und Sonderzügen. Beide Läufe brachen bei `archive-hub-2026-07-4.json` ab, das nur Zeilen ohne
+  geplante Zeit enthielt (Antwort 422). Seitdem lässt der Export solche Zeilen weg, und das Senden läuft nach einer
+  abgelehnten Datei weiter.
+
+## Zweiter Umstieg: Buchloe (Phase 7)
+
+- Auf Wunsch am 22.12.2026: Umstieg in Buchloe (`8000057`) nach und aus München, mit denselben Regeln wie Augsburg,
+  wählbar auf `/anschluss`, mit Rückblick aus dem Archiv.
+- `app.hubs` ist eine Liste; Sammler, Import und Auswertung laufen über alle Einträge. Als Zubringer zählt jetzt jeder
+  Zug aus Schwabmünchen, der danach am Umstiegsbahnhof hält (vorher: Ziel Augsburg Hbf). Für Augsburg ergibt das
+  dieselben Züge, für Buchloe die Züge Richtung Süden.
+- Echte Antworten vom 22.12.2026, 05:29 bis 07:30 Uhr: 28 Abfahrten und 25 Ankünfte, alle `REGIONAL_TRAIN`. Ziele
+  Richtung München heißen „München Hbf“ oder „München Hbf Gl.27-36“, beide beginnen mit „München“. Bei rund 14 Zügen
+  je Stunde wären drei Stunden in einem Fenster knapp unter der Grenze von 50; Buchloe wird deshalb wie Augsburg in
+  zwei Fenstern abgefragt. Je Cronlauf sind es damit zehn Anfragen statt sechs, rund 2.900 am Tag.
+- `/api/connections` liefert je Umstiegsbahnhof `key`, `name`, `liveSince` (Tag des ersten eigenen Halts) und
+  `directions`. Die Seite heißt „Umstieg nach München“.
