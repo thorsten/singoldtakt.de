@@ -91,9 +91,11 @@ export function MethodologyPage() {
 
       <h2>Woher die Daten kommen</h2>
       <p>
-        <strong>Live:</strong> Alle fünf Minuten fragt der Server die Abfahrts- und Ankunftstafel von Schwabmünchen bei der
-        Schnittstelle OpenBoards der Deutschen Bahn ab, jeweils drei Stunden zurück bis drei Stunden voraus. Die Lizenz dieser
-        Daten ist noch nicht geklärt.
+        <strong>Live:</strong> Alle fünf Minuten fragt der Server die Abfahrts- und Ankunftstafel von Schwabmünchen bei
+        der Schnittstelle OpenBoards der Deutschen Bahn ab, jeweils drei Stunden zurück bis drei Stunden voraus, dazu
+        den Nahverkehr in Augsburg Hbf und Buchloe. Die DB InfraGO stellt diese Daten als Open Data bereit. Eine eigene
+        Lizenz gibt es nicht; es gelten die Nutzungsbedingungen der Web-Bahnhofstafel. Eine Gewähr für Vollständigkeit
+        und Richtigkeit übernimmt die DB InfraGO nicht.
       </p>
       <p>
         <strong>Rückblick:</strong> Das offene Archiv{' '}

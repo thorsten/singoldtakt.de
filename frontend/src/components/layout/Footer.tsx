@@ -15,8 +15,8 @@ export function Footer() {
             </a>
           </p>
           <p>
-            <strong className="text-text">Woher die Daten kommen.</strong> Deutsche Bahn, Schnittstelle OpenBoards (Lizenz
-            noch offen). Rückblick aus dem offenen Archiv{' '}
+            <strong className="text-text">Woher die Daten kommen.</strong> DB InfraGO, Schnittstelle OpenBoards (Open Data,
+            Nutzungsbedingungen der Web-Bahnhofstafel). Rückblick aus dem offenen Archiv{' '}
             <a className={LINK} href="https://huggingface.co/datasets/piebro/deutsche-bahn-data">
               piebro/deutsche-bahn-data
             </a>{' '}
