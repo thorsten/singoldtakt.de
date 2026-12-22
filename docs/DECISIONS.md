@@ -395,3 +395,7 @@ Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch ges
   zwei Fenstern abgefragt. Je Cronlauf sind es damit zehn Anfragen statt sechs, rund 2.900 am Tag.
 - `/api/connections` liefert je Umstiegsbahnhof `key`, `name`, `liveSince` (Tag des ersten eigenen Halts) und
   `directions`. Die Seite heißt „Umstieg nach München“.
+
+## Keine weiteren Bahnhöfe (Phase 7)
+
+Weitere Bahnhöfe nach dem Muster „Singoldstrom für jeden Ort“ sind am 22.12.2026 auf Wunsch gestrichen worden.
