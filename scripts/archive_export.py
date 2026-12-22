@@ -5,10 +5,10 @@ Sources:
   --duckdb FILE   local database of the pre-analysis (table smue, already filtered to the station)
   --month YYYY-MM monthly parquet file on Hugging Face (repeatable); HF_TOKEN is used if set
 
-With --hub EVA (only with --month) the export holds the stops at the hub instead (Augsburg Hbf, docs/DECISIONS.md,
-"Anschluss: Rückblick aus dem Archiv"): regional trains that also stop at the station, that run to München, or that
+With --hub EVA (only with --month) the export holds the stops at a change station instead (Augsburg Hbf 08000013,
+Buchloe 08000057; docs/DECISIONS.md, "Anschluss: Rückblick aus dem Archiv"): regional trains that also stop at the station, that run to München, or that
 come from München. The archive has no origin; a ride counts as coming from München if it stops at München Hbf before
-the hub. The column origin is then "München Hbf". Files are named archive-hub-YYYY-MM-N.json, CHUNK rows each.
+the hub. The column origin is then "München Hbf". Files are named archive-hub-EVA-YYYY-MM-N.json, CHUNK rows each.
 
 Times stay as in the archive: local time (Europe/Berlin) without offset. The import converts them to UTC.
 Needs: pip install duckdb
@@ -154,7 +154,7 @@ def main() -> int:
         for month, data in sorted(months.items()):
             report(month, data)
             for part, start in enumerate(range(0, len(data), CHUNK), start=1):
-                path = os.path.join(args.out_dir, f"archive-hub-{month}-{part}.json")
+                path = os.path.join(args.out_dir, f"archive-hub-{args.hub.lstrip('0')}-{month}-{part}.json")
                 with open(path, "w", encoding="utf-8") as fh:
                     json.dump({"month": month, "rows": data[start : start + CHUNK]}, fh, ensure_ascii=False)
                 print(f"{path}: {len(data[start : start + CHUNK])} rows", file=sys.stderr)

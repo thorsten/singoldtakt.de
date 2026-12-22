@@ -1,7 +1,7 @@
 name: Import Archiv
 
 # Monatlich: den Vormonat aus piebro/deutsche-bahn-data (Hugging Face) lesen, auf Schwabmünchen und die Umstiege in
-# Augsburg Hbf filtern und an die Produktion schicken. DuckDB liest nur die nötigen Spalten der Parquet-Datei.
+# Augsburg Hbf und Buchloe filtern und an die Produktion schicken. DuckDB liest nur die nötigen Spalten der Parquet-Datei.
 # Live-Daten haben Vorrang (StopHistory, ConnectionStats), ein erneuter Import desselben Monats aktualisiert die Zeilen
 # statt sie zu verdoppeln. Mit dry_run bleibt es beim Export: Zahlen im Log, Dateien als Artefakt.
 on:
@@ -16,8 +16,8 @@ on:
       stations:
         description: 'Was exportieren'
         type: choice
-        options: [beide, schwabmuenchen, augsburg]
-        default: beide
+        options: [alle, schwabmuenchen, augsburg, buchloe]
+        default: alle
       dry_run:
         description: 'Nur exportieren, nichts an die Produktion senden'
         type: boolean
@@ -38,7 +38,7 @@ jobs:
     env:
       APP_URL: ${{ vars.APP_URL || 'https://singoldtakt.de' }}
       MONTHS: ${{ inputs.months }}
-      STATIONS: ${{ inputs.stations || 'beide' }}
+      STATIONS: ${{ inputs.stations || 'alle' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -62,11 +62,14 @@ jobs:
         run: |
           args=()
           for month in ${MONTHS}; do args+=(--month "${month}"); done
-          if [ "${STATIONS}" != augsburg ]; then
+          if [ "${STATIONS}" = alle ] || [ "${STATIONS}" = schwabmuenchen ]; then
             python3 scripts/archive_export.py export "${args[@]}"
           fi
-          if [ "${STATIONS}" != schwabmuenchen ]; then
+          if [ "${STATIONS}" = alle ] || [ "${STATIONS}" = augsburg ]; then
             python3 scripts/archive_export.py export "${args[@]}" --hub 08000013
+          fi
+          if [ "${STATIONS}" = alle ] || [ "${STATIONS}" = buchloe ]; then
+            python3 scripts/archive_export.py export "${args[@]}" --hub 08000057
           fi
 
       - uses: actions/upload-artifact@v7
