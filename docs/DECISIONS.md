@@ -349,3 +349,7 @@ jüngsten Fahrt, wie oft er geklappt hat und wie viel später man im Schnitt wei
 ohne Anschluss (letzter Zug) zählen nicht in die Quote. Ein Rückblick aus dem Archiv ist möglich (dieselbe Fahrt über
 `train_line_ride_id`), aber noch nicht gebaut; bis dahin wachsen die Zahlen ab dem 21.12.2026.
 
+
+## Keine Kachel für Singoldstrom (Phase 7)
+
+Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch gestrichen worden.

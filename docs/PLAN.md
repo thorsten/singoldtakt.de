@@ -249,7 +249,6 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
   - [x] API und Seite (`/api/connections`, `/anschluss`)
 - Weitere Bahnhöfe als Konfiguration, nach dem Muster „Singoldstrom für jeden Ort“
 - Benachrichtigung für den eigenen Zug
-- Kachel für die Startseite von Singoldstrom
 
 ---
 
