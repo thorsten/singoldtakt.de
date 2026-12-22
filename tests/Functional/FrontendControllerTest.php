@@ -85,7 +85,10 @@ final class FrontendControllerTest extends WebTestCase
             'RE um 07:00 ab Schwabmünchen',
             (string) $crawler->filter('meta[name="description"]')->attr('content'),
         );
-        static::assertSame('/api/trains/' . (string) $id, $crawler->filter('link[rel="preload"]')->attr('href'));
+        static::assertSame(
+            '/api/trains/' . (string) $id,
+            $crawler->filter('link[rel="preload"][as="fetch"]')->attr('href'),
+        );
 
         $client->request('GET', '/zug/999999');
         self::assertResponseStatusCodeSame(404);
@@ -134,7 +137,7 @@ final class FrontendControllerTest extends WebTestCase
             'Das Bahnjahr 2026 ab Schwabmünchen',
             (string) $crawler->filter('meta[name="description"]')->attr('content'),
         );
-        static::assertSame('/api/review/2026', $crawler->filter('link[rel="preload"]')->attr('href'));
+        static::assertSame('/api/review/2026', $crawler->filter('link[rel="preload"][as="fetch"]')->attr('href'));
 
         $client->request('GET', '/rueckblick/2025');
         self::assertResponseStatusCodeSame(404);
