@@ -24,6 +24,11 @@ export function PrivacyPage() {
         (localStorage) unter dem Schlüssel <code>singoldtakt-theme</code>. Der Wert verlässt Ihr Gerät nicht und dient nur der
         Darstellung. Sie können ihn jederzeit über die Browsereinstellungen löschen.
       </p>
+      <p>
+        Damit sich die Seite als App installieren lässt und offline lesbar bleibt, legt ein Service Worker die Seiten, die
+        Programmdateien und die zuletzt abgerufenen Zugdaten im Cache Ihres Browsers ab. Darin stehen keine Angaben über Sie,
+        und nichts davon wird an uns oder Dritte übertragen. Sie können den Cache über die Browsereinstellungen löschen.
+      </p>
       <h2>Zugdaten</h2>
       <p>
         Die Fahrplan- und Verspätungsdaten ruft unser Server bei der Deutschen Bahn ab und liefert sie selbst aus. Ihr Browser

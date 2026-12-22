@@ -39,6 +39,11 @@ final class FrontendControllerTest extends WebTestCase
         static::assertSame('de', $crawler->filter('html')->attr('lang'));
         static::assertCount(1, $crawler->filter('#app'));
         static::assertCount(1, $crawler->filter('link[rel="icon"][href="/favicon.svg"]'));
+        // Installable: manifest and icons in public/
+        static::assertCount(1, $crawler->filter('link[rel="manifest"][href="/manifest.webmanifest"]'));
+        static::assertCount(1, $crawler->filter('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]'));
+        static::assertFileExists(__DIR__ . '/../../public/manifest.webmanifest');
+        static::assertFileExists(__DIR__ . '/../../public/sw.js');
         // Inline script sets the theme before first paint
         static::assertStringContainsString('singoldtakt-theme', (string) $client->getResponse()->getContent());
         static::assertStringContainsString('public', (string) $client->getResponse()->headers->get('Cache-Control'));

@@ -37,6 +37,7 @@ const TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
 };
 
@@ -83,6 +84,8 @@ function shell(path) {
     <meta name="description" content="Testserver für Singoldtakt: der Vite-Build mit festen Beispieldaten.">
     <meta name="theme-color" content="#1B2A5E">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     ${preloads}
     ${assetTags()}
 </head>
@@ -99,7 +102,7 @@ function fileIn(root, relative) {
 }
 
 /** Wie mod_deflate in public/.htaccess: Text wird komprimiert, Schriften und Bilder nicht */
-const COMPRESSIBLE = new Set(['.css', '.js', '.json', '.svg', '.txt']);
+const COMPRESSIBLE = new Set(['.css', '.js', '.json', '.svg', '.txt', '.webmanifest']);
 
 function send(request, response, status, headers, body) {
   if (typeof request.headers['accept-encoding'] === 'string' && request.headers['accept-encoding'].includes('gzip')) {

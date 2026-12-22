@@ -14,7 +14,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 
 .PHONY: help up down build restart logs sh db-reset install test coverage lint fix fmt-check analyze \
-        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks collect samples archive-export archive-import history-check og-image
+        npm-install npm-test npm-coverage typecheck check precommit migrations-check npm-build e2e lighthouse commitlint cron hooks collect samples archive-export archive-import history-check og-image icons
 
 help: ## Diese Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[33m%-14s\033[0m %s\n", $$1, $$2}'
@@ -63,6 +63,9 @@ archive-import: ## Exporte aus var/archive/export in die Dev-DB importieren
 
 og-image: ## Vorschaubild für geteilte Links neu erzeugen (public/og-image.png)
 	$(NODE) node scripts/og-image.mjs
+
+icons: ## App-Icons der PWA aus public/favicon.svg neu erzeugen (public/icon-*.png, apple-touch-icon.png)
+	$(NODE) node scripts/icons.mjs
 
 history-check: ## Zahlen aus Abschnitt 6 des Plans aus der Datenbank nachrechnen
 	$(PHP) php -d memory_limit=1G bin/console app:history:check

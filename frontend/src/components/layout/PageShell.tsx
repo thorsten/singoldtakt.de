@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { OfflineNote } from './OfflineNote';
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         Zum Inhalt springen
       </a>
       <Header />
+      <OfflineNote />
       <main id="inhalt" className="flex-1">
         {children}
       </main>
