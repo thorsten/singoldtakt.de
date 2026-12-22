@@ -1,8 +1,9 @@
 name: Import Archiv
 
-# Monatlich: den Vormonat aus piebro/deutsche-bahn-data (Hugging Face) lesen, auf Schwabmünchen filtern und an die
-# Produktion schicken. DuckDB liest nur die nötigen Spalten der Parquet-Datei. Live-Daten haben Vorrang (StopHistory),
-# ein erneuter Import desselben Monats aktualisiert die Zeilen statt sie zu verdoppeln.
+# Monatlich: den Vormonat aus piebro/deutsche-bahn-data (Hugging Face) lesen, auf Schwabmünchen und die Umstiege in
+# Augsburg Hbf filtern und an die Produktion schicken. DuckDB liest nur die nötigen Spalten der Parquet-Datei.
+# Live-Daten haben Vorrang (StopHistory, ConnectionStats), ein erneuter Import desselben Monats aktualisiert die Zeilen
+# statt sie zu verdoppeln. Mit dry_run bleibt es beim Export: Zahlen im Log, Dateien als Artefakt.
 on:
   schedule:
     - cron: '30 3 5 * *' # am 5. jedes Monats, 03:30 UTC
@@ -12,6 +13,15 @@ on:
         description: 'Monate (YYYY-MM, mehrere mit Leerzeichen); leer = Vormonat'
         type: string
         default: ''
+      stations:
+        description: 'Was exportieren'
+        type: choice
+        options: [beide, schwabmuenchen, augsburg]
+        default: beide
+      dry_run:
+        description: 'Nur exportieren, nichts an die Produktion senden'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,6 +38,7 @@ jobs:
     env:
       APP_URL: ${{ vars.APP_URL || 'https://singoldtakt.de' }}
       MONTHS: ${{ inputs.months }}
+      STATIONS: ${{ inputs.stations || 'beide' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -51,15 +62,21 @@ jobs:
         run: |
           args=()
           for month in ${MONTHS}; do args+=(--month "${month}"); done
-          python3 scripts/archive_export.py export "${args[@]}"
+          if [ "${STATIONS}" != augsburg ]; then
+            python3 scripts/archive_export.py export "${args[@]}"
+          fi
+          if [ "${STATIONS}" != schwabmuenchen ]; then
+            python3 scripts/archive_export.py export "${args[@]}" --hub 08000013
+          fi
 
       - uses: actions/upload-artifact@v7
         with:
-          name: archive-schwabmuenchen
+          name: archive
           path: export/
           retention-days: 30
 
       - name: An die Produktion senden
+        if: ${{ !inputs.dry_run }}
         env:
           IMPORT_TOKEN: ${{ secrets.IMPORT_TOKEN }}
         run: |

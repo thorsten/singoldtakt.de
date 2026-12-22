@@ -41,6 +41,9 @@ Der Workflow startet nach grüner CI auf `main` oder manuell. Aufbau wie bei Sin
    Erstbefüllung vom eigenen Rechner aus `bahn.duckdb` (`make archive-export` legt beim ersten Aufruf `var/venv` mit duckdb an):
    `make archive-export`, danach jede Datei aus `var/archive/export/` per `curl` an den Endpunkt schicken oder die
    Monate über den Workflow holen. Lokal: `make archive-import` und `make history-check`.
+   Der Workflow holt auch die Umstiege in Augsburg Hbf (`--hub 08000013`). Auswahl „augsburg“ exportiert nur diese,
+   „Nur exportieren“ (`dry_run`) schickt nichts an die Produktion und zeigt im Log je Monat Zeilen, Züge aus und nach
+   München und Zugarten.
 8. **Watchdog:** Sobald der Cronjob läuft, in GitHub die Repository-Variable `WATCHDOG` auf `on` setzen. Dann prüft
    `.github/workflows/watchdog.yml` alle 30 Minuten `/api/meta` und schlägt fehl, wenn der Sammler veraltet ist.
 

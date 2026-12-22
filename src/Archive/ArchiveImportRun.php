@@ -24,6 +24,7 @@ final readonly class ArchiveImportRun
     public function run(array $payload): array
     {
         $result = $this->importer->import($payload);
+        // Rows of the hub alone (Augsburg Hbf) leave firstPlanned empty: they feed no trip, nothing to rebuild
         if (!$result->isSuccess() || null === $result->firstPlanned || null === $result->lastPlanned) {
             return ['result' => $result, 'trips' => 0];
         }

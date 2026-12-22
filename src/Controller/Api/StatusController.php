@@ -37,6 +37,8 @@ final readonly class StatusController
         private int $days,
         #[Autowire('%app.status.gap_minutes%')]
         private int $gapMinutes,
+        #[Autowire('%app.station.eva%')]
+        private string $eva,
     ) {}
 
     #[Route('/api/status', name: 'api_status', methods: ['GET'])]
@@ -49,7 +51,7 @@ final readonly class StatusController
             ->setTime(0, 0)
             ->modify(sprintf('-%d days', $this->days - 1));
         $lastSuccess = $this->health->lastSuccess();
-        $archiveUntil = $this->archive->latestPlanned();
+        $archiveUntil = $this->archive->latestPlanned($this->eva);
 
         return new JsonResponse([
             'generatedAt' => $now->format(DateTimeInterface::ATOM),

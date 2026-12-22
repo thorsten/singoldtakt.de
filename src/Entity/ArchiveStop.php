@@ -10,8 +10,10 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * One row of the archive piebro/deutsche-bahn-data: one train part at the station on one day. The id is the stop id
- * of DB Timetables, which the live collector (OpenBoards) does not share. All times in UTC.
+ * One row of the archive piebro/deutsche-bahn-data: one train part at the station (or at the hub Augsburg Hbf) on one
+ * day. The id is the stop id of DB Timetables, which the live collector (OpenBoards) does not share. It reads
+ * "<train_line_ride_id>-<start of the ride>-<station number>"; without the station number it is the same at every
+ * station of the ride. All times in UTC.
  */
 #[ORM\Entity(repositoryClass: ArchiveStopRepository::class)]
 #[ORM\Table(name: 'archive_stops')]
@@ -30,6 +32,10 @@ class ArchiveStop
 
     #[ORM\Column(type: Types::STRING, length: 12, nullable: true)]
     public ?string $line = null;
+
+    /** Only for rows at the hub: "München Hbf" if the ride came from there, see scripts/archive_export.py */
+    #[ORM\Column(type: Types::STRING, length: 80, nullable: true)]
+    public ?string $origin = null;
 
     #[ORM\Column(type: Types::STRING, length: 80, nullable: true)]
     public ?string $destination = null;
@@ -72,5 +78,13 @@ class ArchiveStop
         DateTimeImmutable $now,
     ) {
         $this->importedAt = $now;
+    }
+
+    /**
+     * The ride this row belongs to: the id without the station number.
+     */
+    public function ride(): string
+    {
+        return preg_replace('/-[0-9]+$/', '', $this->id) ?? $this->id;
     }
 }

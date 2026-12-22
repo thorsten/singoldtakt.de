@@ -61,13 +61,15 @@ final class ArchiveStopRepository extends ServiceEntityRepository
     }
 
     /**
-     * Latest planned time in the archive: how far the archive reaches.
+     * Latest planned time of the station in the archive: how far the archive reaches.
      */
-    public function latestPlanned(): ?DateTimeImmutable
+    public function latestPlanned(string $eva): ?DateTimeImmutable
     {
         $value = $this
             ->createQueryBuilder('s')
             ->select('MAX(COALESCE(s.depPlanned, s.arrPlanned))')
+            ->where('s.eva = :eva')
+            ->setParameter('eva', $eva)
             ->getQuery()
             ->getSingleScalarResult();
 

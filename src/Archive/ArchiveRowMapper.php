@@ -52,6 +52,7 @@ final readonly class ArchiveRowMapper
         $stop->trainType = self::text($row, 'train_type', 12);
         $stop->trainNumber = self::text($row, 'train_number', 12);
         $stop->line = self::text($row, 'line_number', 12);
+        $stop->origin = self::text($row, 'origin', 80);
         $stop->destination = self::text($row, 'final_destination_station', 80);
         $stop->arrPlanned = $this->time($row, 'arrival_planned_time');
         $stop->arrChanged = $this->time($row, 'arrival_change_time');

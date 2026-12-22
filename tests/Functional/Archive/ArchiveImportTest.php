@@ -128,7 +128,7 @@ final class ArchiveImportTest extends WebTestCase
         $answer = $this->post((string) json_encode([
             'month' => '2026-11',
             'rows' => [
-                ['id' => 'x-1', 'eva' => '08000013', 'departure_planned_time' => '2026-11-02T08:00'],
+                ['id' => 'x-1', 'eva' => '08000261', 'departure_planned_time' => '2026-11-02T08:00'],
                 ['id' => 'x-2', 'eva' => '08005444'],
                 ['eva' => '08005444', 'departure_planned_time' => '2026-11-02T08:00'],
                 'not a row',
@@ -140,6 +140,33 @@ final class ArchiveImportTest extends WebTestCase
         static::assertSame('failed', $answer['status']);
         static::assertSame(5, $answer['skipped']);
         static::assertSame('No usable rows for this station.', $answer['message']);
+    }
+
+    public function testRowsOfAugsburgAreStoredWithoutRebuildingTrips(): void
+    {
+        // Built for the test (Augsburg Hbf is not in tests/Fixtures/archive): same shape as scripts/archive_export.py --hub
+        $answer = $this->post((string) json_encode([
+            'month' => '2026-11',
+            'rows' => [[
+                'id' => '111-2611200600-4',
+                'eva' => '08000013',
+                'train_type' => 'RE',
+                'train_number' => '57084',
+                'line_number' => 'RE9',
+                'final_destination_station' => 'Würzburg Hbf',
+                'arrival_planned_time' => '2026-11-20T07:38',
+                'departure_planned_time' => '2026-11-20T07:40',
+                'origin' => 'München Hbf',
+            ]],
+        ]));
+
+        static::assertResponseIsSuccessful();
+        static::assertSame(1, $answer['inserted']);
+        static::assertSame(0, $answer['trips']);
+        $stop = $this->stop('111-2611200600-4');
+        static::assertSame('8000013', $stop->eva);
+        static::assertSame('München Hbf', $stop->origin);
+        static::assertSame('111-2611200600', $stop->ride());
     }
 
     public function testBrokenPayloadsAreRejected(): void
