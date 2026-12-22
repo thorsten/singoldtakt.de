@@ -1,4 +1,4 @@
-# Singoldtakt – Abkürzungen für die lokale Entwicklung
+# SingoldTakt – Abkürzungen für die lokale Entwicklung
 # Alle Befehle laufen in den Docker-Containern.
 
 DC      = docker compose

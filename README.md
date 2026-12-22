@@ -1,6 +1,6 @@
 # singoldtakt.de
 
-Welche Züge ab Schwabmünchen sind verlässlich, welche nicht? Singoldtakt sammelt die Fahrplan- und Echtzeitdaten der
+Welche Züge ab Schwabmünchen sind verlässlich, welche nicht? SingoldTakt sammelt die Fahrplan- und Echtzeitdaten der
 Deutschen Bahn für den Bahnhof Schwabmünchen und zeigt, wie oft ein Zug zu spät kam oder ausfiel.
 Schwesterprojekt von [Singoldstrom](https://singoldstrom.de).
 

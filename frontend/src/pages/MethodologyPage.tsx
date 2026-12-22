@@ -16,7 +16,7 @@ export function MethodologyPage() {
   return (
     <ProsePage title="Methodik">
       <p>
-        Jede Zahl auf Singoldtakt lässt sich auf diese Regeln zurückführen. Gezählt wird jede Abfahrt am Bahnhof
+        Jede Zahl auf SingoldTakt lässt sich auf diese Regeln zurückführen. Gezählt wird jede Abfahrt am Bahnhof
         Schwabmünchen; bei Zügen, die hier enden, die Ankunft.
       </p>
       {station.status === 'ok' ? (
@@ -55,7 +55,7 @@ export function MethodologyPage() {
       <h2>Ein Zug über die Zeit</h2>
       <p>
         Ein Zug ist eine feste Abfahrtszeit. Beim Fahrplanwechsel darf sie um höchstens fünf Minuten wandern, die Zugart bleibt
-        gleich. Innerhalb davon erkennt Singoldtakt den Zug an seiner Nummer wieder, auch wenn er an manchen Tagen früher endet;
+        gleich. Innerhalb davon erkennt SingoldTakt den Zug an seiner Nummer wieder, auch wenn er an manchen Tagen früher endet;
         hat er eine neue Nummer, muss das Ziel gleich sein. Die Nummer allein reicht nicht: Dieselbe Nummer fährt teils zu zwei
         Zeiten, und Nummern von Ersatzzügen werden wiederverwendet. Angezeigt werden Zeit und Ziel der letzten Fahrt.
       </p>

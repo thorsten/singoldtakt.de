@@ -81,8 +81,8 @@ function shell(path) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script>(function () { ${themeScript} document.documentElement.setAttribute('data-theme', theme); })();</script>
-    <title>Singoldtakt</title>
-    <meta name="description" content="Testserver für Singoldtakt: der Vite-Build mit festen Beispieldaten.">
+    <title>SingoldTakt</title>
+    <meta name="description" content="Testserver für SingoldTakt: der Vite-Build mit festen Beispieldaten.">
     <meta name="theme-color" content="#1B2A5E">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -152,5 +152,5 @@ createServer((request, response) => {
   }
   send(request, response, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }, Buffer.from(shell(path)));
 }).listen(port, () => {
-  console.log(`Singoldtakt-Testserver auf http://127.0.0.1:${port}`);
+  console.log(`SingoldTakt-Testserver auf http://127.0.0.1:${port}`);
 });

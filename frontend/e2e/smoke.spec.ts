@@ -4,7 +4,7 @@ test.describe('Startseite', () => {
   test('zeigt Kopf, Abfahrten, Rangliste und Hinweis im Footer', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Singoldtakt – Pendeln ab Schwabmünchen');
+    await expect(page).toHaveTitle('SingoldTakt – Pendeln ab Schwabmünchen');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Neun-Uhr-Zug nach Augsburg ist ein Münzwurf.');
     await expect(page.getByRole('table')).toContainText('19:26');
     await expect(page.getByRole('list', { name: 'Rangliste' }).getByRole('listitem')).toHaveCount(6);
@@ -36,7 +36,7 @@ test.describe('Startseite', () => {
     await page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' }).click();
 
     await expect(page).toHaveURL(/\/impressum$/);
-    await expect(page).toHaveTitle('Impressum – Singoldtakt');
+    await expect(page).toHaveTitle('Impressum – SingoldTakt');
   });
 
   test('führt von der Rangliste zum Zugdetail', async ({ page }) => {
@@ -73,7 +73,7 @@ test.describe('Startseite', () => {
     await page.getByRole('contentinfo').getByRole('link', { name: 'Rückblick 2026' }).click();
 
     await expect(page).toHaveURL(/\/rueckblick\/2026$/);
-    await expect(page).toHaveTitle('Rückblick 2026 – Singoldtakt');
+    await expect(page).toHaveTitle('Rückblick 2026 – SingoldTakt');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Etwa jede siebte Fahrt kam zu spät oder gar nicht.');
     await expect(page.getByRole('link', { name: 'RE 07:00 nach Augsburg' })).toBeVisible();
   });

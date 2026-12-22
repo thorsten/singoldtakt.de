@@ -1,4 +1,4 @@
-# Singoldtakt
+# SingoldTakt
 
 Pendlerportal für den Bahnhof Schwabmünchen: Welche Züge sind verlässlich, welche nicht, auf Basis offener Daten
 der Deutschen Bahn. Schwesterprojekt von Singoldstrom (`thorsten/singoldstrom.de`), das die Vorlage für Aufbau,

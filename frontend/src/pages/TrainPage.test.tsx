@@ -12,7 +12,7 @@ describe('TrainPage with the real answer for the RE at 07:00', () => {
     render(<TrainPage id={388} />);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'RE 07:00 nach Augsburg' })).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe('RE 07:00 nach Augsburg Hbf – Singoldtakt'));
+    await waitFor(() => expect(document.title).toBe('RE 07:00 nach Augsburg Hbf – SingoldTakt'));
     expect(screen.getByText('61 %', { selector: 'span.block' })).toBeInTheDocument();
     expect(screen.getByText(/in 13 Monaten zu spät oder ganz weg/)).toBeInTheDocument();
     expect(screen.getByText('385')).toBeInTheDocument();

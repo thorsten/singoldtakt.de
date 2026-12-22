@@ -45,7 +45,7 @@ final readonly class AdminNotifier
 
         $this->send(
             'collector-stale',
-            'Singoldtakt: Sammler veraltet',
+            'SingoldTakt: Sammler veraltet',
             sprintf(
                 "Der Sammler hat seit mehr als %d Minuten keine Abfahrtstafel der Bahn abgerufen.\n%s\n\n"
                 . 'Siehe Tabelle fetch_log (HTTP-Status je Abruf).',

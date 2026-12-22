@@ -37,13 +37,15 @@ export function Header() {
   return (
     <header className="bg-hero pt-[env(safe-area-inset-top)] text-white">
       <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-        <a href="/" className="inline-flex min-h-11 items-center gap-2 font-display text-xl font-bold tracking-tight">
+        <a href="/" className="inline-flex min-h-11 items-center gap-2 font-display text-xl tracking-tight">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" className="text-sun">
             <rect x="1" y="6" width="4" height="11" fill="currentColor" />
             <rect x="7" y="1" width="4" height="16" fill="currentColor" />
             <rect x="13" y="9" width="4" height="8" fill="currentColor" />
           </svg>
-          Singoldtakt
+          <span>
+            Singold<strong className="font-bold">Takt</strong>
+          </span>
         </a>
         <nav aria-label="Abschnitte" className="order-last w-full sm:order-none sm:w-auto">
           <ul className="flex flex-wrap gap-x-6 text-sm">

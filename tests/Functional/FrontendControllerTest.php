@@ -22,12 +22,12 @@ final class FrontendControllerTest extends WebTestCase
      */
     public static function pages(): iterable
     {
-        yield 'home' => ['/', 'Singoldtakt – Pendeln ab Schwabmünchen'];
-        yield 'imprint' => ['/impressum', 'Impressum – Singoldtakt'];
-        yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldtakt'];
-        yield 'methodology' => ['/methodik', 'Methodik – Singoldtakt'];
-        yield 'status' => ['/status', 'Status – Singoldtakt'];
-        yield 'connection' => ['/anschluss', 'Umstieg nach München – Singoldtakt'];
+        yield 'home' => ['/', 'SingoldTakt – Pendeln ab Schwabmünchen'];
+        yield 'imprint' => ['/impressum', 'Impressum – SingoldTakt'];
+        yield 'privacy' => ['/datenschutz', 'Datenschutz – SingoldTakt'];
+        yield 'methodology' => ['/methodik', 'Methodik – SingoldTakt'];
+        yield 'status' => ['/status', 'Status – SingoldTakt'];
+        yield 'connection' => ['/anschluss', 'Umstieg nach München – SingoldTakt'];
     }
 
     #[DataProvider('pages')]
@@ -80,7 +80,7 @@ final class FrontendControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/zug/' . (string) $id);
 
         self::assertResponseIsSuccessful();
-        static::assertSame('RE 07:00 nach Augsburg Hbf – Singoldtakt', $crawler->filter('title')->text());
+        static::assertSame('RE 07:00 nach Augsburg Hbf – SingoldTakt', $crawler->filter('title')->text());
         static::assertStringContainsString(
             'RE um 07:00 ab Schwabmünchen',
             (string) $crawler->filter('meta[name="description"]')->attr('content'),
@@ -89,7 +89,7 @@ final class FrontendControllerTest extends WebTestCase
 
         $client->request('GET', '/zug/999999');
         self::assertResponseStatusCodeSame(404);
-        static::assertSame('Seite nicht gefunden – Singoldtakt', $client->getCrawler()->filter('title')->text());
+        static::assertSame('Seite nicht gefunden – SingoldTakt', $client->getCrawler()->filter('title')->text());
     }
 
     /**
@@ -129,7 +129,7 @@ final class FrontendControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/rueckblick/2026');
 
         self::assertResponseIsSuccessful();
-        static::assertSame('Rückblick 2026 – Singoldtakt', $crawler->filter('title')->text());
+        static::assertSame('Rückblick 2026 – SingoldTakt', $crawler->filter('title')->text());
         static::assertStringContainsString(
             'Das Bahnjahr 2026 ab Schwabmünchen',
             (string) $crawler->filter('meta[name="description"]')->attr('content'),
@@ -138,7 +138,7 @@ final class FrontendControllerTest extends WebTestCase
 
         $client->request('GET', '/rueckblick/2025');
         self::assertResponseStatusCodeSame(404);
-        static::assertSame('Seite nicht gefunden – Singoldtakt', $client->getCrawler()->filter('title')->text());
+        static::assertSame('Seite nicht gefunden – SingoldTakt', $client->getCrawler()->filter('title')->text());
     }
 
     public function testSitemapListsTheIndexablePages(): void
@@ -204,7 +204,7 @@ final class FrontendControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         static::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        static::assertSame('Singoldtakt', $data['name']);
+        static::assertSame('SingoldTakt', $data['name']);
         static::assertArrayHasKey('collector', $data);
     }
 }

@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 /**
- * Singoldtakt-Sammler.
+ * SingoldTakt-Sammler.
  *
  * Aufruf per Cronjob: https://singoldtakt.de/collect.php?token=<CRON_TOKEN>
  * Jeder Lauf holt den Sollfahrplan für die Stunden um jetzt herum und alle bekannten Änderungen
  * und schreibt beides in die Tabelle `stops`. Mehrfaches Ausführen ist unschädlich.
  */
 
-use Singoldtakt\TimetableParser;
+use SingoldTakt\TimetableParser;
 
 require __DIR__ . '/../src/TimetableParser.php';
 $config = require __DIR__ . '/../config.php';

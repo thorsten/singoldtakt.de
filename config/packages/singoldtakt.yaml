@@ -1,4 +1,4 @@
-# Fachliche Konfiguration von Singoldtakt
+# Fachliche Konfiguration von SingoldTakt
 parameters:
     app.station.name: 'Schwabmünchen'
     # Bahnhofsnummer (EVA). Im Archiv (bahn.duckdb) mit führender Null: 08005444. OpenBoards nimmt beide Formen an,

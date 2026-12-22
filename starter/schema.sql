@@ -1,4 +1,4 @@
--- Singoldtakt: Schema für den Sammler (MariaDB)
+-- SingoldTakt: Schema für den Sammler (MariaDB)
 -- Ein Halt = ein Zug an diesem Bahnhof an einem Tag. Die Bahn vergibt dafür eine feste ID.
 
 CREATE TABLE IF NOT EXISTS stops (

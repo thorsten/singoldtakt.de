@@ -58,7 +58,7 @@ describe('ConnectionPage with the real evening of 21.12.2026', () => {
     mockApi();
     render(<App path="/anschluss" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Umstieg nach München' })).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe('Umstieg nach München – Singoldtakt'));
+    await waitFor(() => expect(document.title).toBe('Umstieg nach München – SingoldTakt'));
     expect(await screen.findByRole('table')).toBeInTheDocument();
   });
 
@@ -75,7 +75,7 @@ describe('ConnectionPage with the real evening of 21.12.2026', () => {
     const user = userEvent.setup();
     render(<ConnectionPage />);
 
-    expect(await screen.findByText(/sammelt Singoldtakt seit dem 21. Dezember 2026/)).toBeInTheDocument();
+    expect(await screen.findByText(/sammelt SingoldTakt seit dem 21. Dezember 2026/)).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'An Augsburg' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Buchloe' }));
     expect(screen.getByRole('button', { name: 'Buchloe' })).toHaveAttribute('aria-pressed', 'true');

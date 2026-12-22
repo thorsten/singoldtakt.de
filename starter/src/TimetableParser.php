@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Singoldtakt;
+namespace SingoldTakt;
 
 /**
  * Liest eine Antwort der DB-Timetables-Schnittstelle (plan, fchg, rchg) in einfache Arrays.

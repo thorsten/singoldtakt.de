@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Singoldtakt – Pünktlichkeit ab Schwabmünchen",
-  "short_name": "Singoldtakt",
+  "name": "SingoldTakt – Pünktlichkeit ab Schwabmünchen",
+  "short_name": "SingoldTakt",
   "description": "Welche Züge ab Schwabmünchen verlässlich sind und welche nicht, aus offenen Daten der Bahn.",
   "lang": "de",
   "dir": "ltr",

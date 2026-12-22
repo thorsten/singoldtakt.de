@@ -89,7 +89,7 @@ function Since({ hub }: { hub: ConnectionHub }) {
   }
   return (
     <>
-      Die Abfahrten in {hub.name} sammelt Singoldtakt seit dem {DATE.format(new Date(`${hub.liveSince}T12:00:00Z`))};
+      Die Abfahrten in {hub.name} sammelt SingoldTakt seit dem {DATE.format(new Date(`${hub.liveSince}T12:00:00Z`))};
       die Umstiege davor stammen aus dem Archiv, das jeden Monat den Vormonat nachliefert.
     </>
   );

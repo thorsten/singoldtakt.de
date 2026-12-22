@@ -16,12 +16,12 @@ interface Route {
 }
 
 const ROUTES: Record<string, Route> = {
-  '/': { title: 'Singoldtakt – Pendeln ab Schwabmünchen', render: () => <HomePage /> },
-  '/anschluss': { title: 'Umstieg nach München – Singoldtakt', render: () => <ConnectionPage /> },
-  '/methodik': { title: 'Methodik – Singoldtakt', render: () => <MethodologyPage /> },
-  '/impressum': { title: 'Impressum – Singoldtakt', render: () => <ImprintPage /> },
-  '/datenschutz': { title: 'Datenschutz – Singoldtakt', render: () => <PrivacyPage /> },
-  '/status': { title: 'Status – Singoldtakt', render: () => <StatusPage /> },
+  '/': { title: 'SingoldTakt – Pendeln ab Schwabmünchen', render: () => <HomePage /> },
+  '/anschluss': { title: 'Umstieg nach München – SingoldTakt', render: () => <ConnectionPage /> },
+  '/methodik': { title: 'Methodik – SingoldTakt', render: () => <MethodologyPage /> },
+  '/impressum': { title: 'Impressum – SingoldTakt', render: () => <ImprintPage /> },
+  '/datenschutz': { title: 'Datenschutz – SingoldTakt', render: () => <PrivacyPage /> },
+  '/status': { title: 'Status – SingoldTakt', render: () => <StatusPage /> },
 };
 
 export function normalizePath(path: string): string {
@@ -43,9 +43,9 @@ export function resolve(path: string): Route {
   const review = /^\/rueckblick\/(\d{4})$/.exec(normalized);
   if (review !== null) {
     const year = Number(review[1]);
-    return { title: `Rückblick ${year} – Singoldtakt`, render: () => <ReviewPage year={year} /> };
+    return { title: `Rückblick ${year} – SingoldTakt`, render: () => <ReviewPage year={year} /> };
   }
-  return ROUTES[normalized] ?? { title: 'Seite nicht gefunden – Singoldtakt', render: () => <NotFoundPage /> };
+  return ROUTES[normalized] ?? { title: 'Seite nicht gefunden – SingoldTakt', render: () => <NotFoundPage /> };
 }
 
 export function App({ path }: { path: string }) {

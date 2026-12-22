@@ -10,15 +10,15 @@ describe('App', () => {
 
   it('renders the start page from the API', async () => {
     render(<App path="/" />);
-    expect(document.title).toBe('Singoldtakt – Pendeln ab Schwabmünchen');
+    expect(document.title).toBe('SingoldTakt – Pendeln ab Schwabmünchen');
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 
   it.each([
-    ['/impressum', 'Impressum – Singoldtakt', 'Impressum'],
-    ['/methodik', 'Methodik – Singoldtakt', 'Methodik'],
-    ['/datenschutz/', 'Datenschutz – Singoldtakt', 'Datenschutz'],
-    ['/gibt-es-nicht', 'Seite nicht gefunden – Singoldtakt', 'Seite nicht gefunden'],
+    ['/impressum', 'Impressum – SingoldTakt', 'Impressum'],
+    ['/methodik', 'Methodik – SingoldTakt', 'Methodik'],
+    ['/datenschutz/', 'Datenschutz – SingoldTakt', 'Datenschutz'],
+    ['/gibt-es-nicht', 'Seite nicht gefunden – SingoldTakt', 'Seite nicht gefunden'],
   ])('renders %s', (path, title, heading) => {
     render(<App path={path} />);
     expect(document.title).toBe(title);

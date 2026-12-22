@@ -34,28 +34,28 @@ final class FrontendController extends AbstractController
 
     private const array PAGES = [
         'home' => [
-            'title' => 'Singoldtakt – Pendeln ab Schwabmünchen',
+            'title' => 'SingoldTakt – Pendeln ab Schwabmünchen',
             'description' => 'Welche Züge ab Schwabmünchen sind verlässlich, welche nicht? Ein Pendlerportal auf Basis offener Daten der Deutschen Bahn.',
         ],
         'imprint' => [
-            'title' => 'Impressum – Singoldtakt',
-            'description' => 'Impressum von Singoldtakt.',
+            'title' => 'Impressum – SingoldTakt',
+            'description' => 'Impressum von SingoldTakt.',
         ],
         'privacy' => [
-            'title' => 'Datenschutz – Singoldtakt',
-            'description' => 'Datenschutzerklärung von Singoldtakt: keine Cookies, kein Tracking.',
+            'title' => 'Datenschutz – SingoldTakt',
+            'description' => 'Datenschutzerklärung von SingoldTakt: keine Cookies, kein Tracking.',
         ],
         'connection' => [
-            'title' => 'Umstieg nach München – Singoldtakt',
+            'title' => 'Umstieg nach München – SingoldTakt',
             'description' => 'Wie oft klappt der Umstieg in Augsburg Hbf nach und aus München? Nahverkehr, mindestens fünf Minuten Umstieg.',
         ],
         'status' => [
-            'title' => 'Status – Singoldtakt',
-            'description' => 'Zustand der Daten von Singoldtakt: letzter Abruf, Abrufe je Tag, Lücken im Sammler und Reichweite des Archivs.',
+            'title' => 'Status – SingoldTakt',
+            'description' => 'Zustand der Daten von SingoldTakt: letzter Abruf, Abrufe je Tag, Lücken im Sammler und Reichweite des Archivs.',
         ],
         'methodology' => [
-            'title' => 'Methodik – Singoldtakt',
-            'description' => 'Wie Singoldtakt Verspätungen und Ausfälle ab Schwabmünchen zählt, woher die Daten kommen und wo sie Lücken haben.',
+            'title' => 'Methodik – SingoldTakt',
+            'description' => 'Wie SingoldTakt Verspätungen und Ausfälle ab Schwabmünchen zählt, woher die Daten kommen und wo sie Lücken haben.',
         ],
     ];
 
@@ -92,8 +92,8 @@ final class FrontendController extends AbstractController
         $train = $trains->find($id);
         if (!$train instanceof Train) {
             $response = $this->render('app.html.twig', [
-                'title' => 'Seite nicht gefunden – Singoldtakt',
-                'description' => 'Diesen Zug kennt Singoldtakt nicht.',
+                'title' => 'Seite nicht gefunden – SingoldTakt',
+                'description' => 'Diesen Zug kennt SingoldTakt nicht.',
                 'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
                 'fonts' => $this->fonts->hrefs(),
                 'preloads' => [],
@@ -105,7 +105,7 @@ final class FrontendController extends AbstractController
 
         $name = sprintf('%s %s nach %s', $train->trainType, $train->localTime, $train->destination ?? '?');
         $response = $this->render('app.html.twig', [
-            'title' => $name . ' – Singoldtakt',
+            'title' => $name . ' – SingoldTakt',
             'description' => sprintf(
                 'Wie oft war der %s um %s ab Schwabmünchen nach %s zu spät oder fiel aus? Nach Wochentag, Monat und die letzten Fahrten.',
                 $train->trainType,
@@ -130,7 +130,7 @@ final class FrontendController extends AbstractController
     {
         if (!$review->known($year)) {
             $response = $this->render('app.html.twig', [
-                'title' => 'Seite nicht gefunden – Singoldtakt',
+                'title' => 'Seite nicht gefunden – SingoldTakt',
                 'description' => 'Für dieses Jahr gibt es keinen Rückblick.',
                 'canonical' => $request->getSchemeAndHttpHost() . $request->getPathInfo(),
                 'fonts' => $this->fonts->hrefs(),
@@ -142,7 +142,7 @@ final class FrontendController extends AbstractController
         }
 
         $response = $this->render('app.html.twig', [
-            'title' => sprintf('Rückblick %d – Singoldtakt', $year),
+            'title' => sprintf('Rückblick %d – SingoldTakt', $year),
             'description' => sprintf(
                 'Das Bahnjahr %d ab Schwabmünchen: Fahrten, Verspätungen und Ausfälle, bester und schlechtester Monat, der schlimmste Tag und die Züge des Jahres.',
                 $year,

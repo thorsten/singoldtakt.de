@@ -29,7 +29,7 @@ export function TrainPage({ id }: { id: number }) {
   useEffect(() => {
     if (train.status === 'ok') {
       const info = train.data.train;
-      document.title = `${info.type} ${info.time} nach ${info.destination ?? '?'} – Singoldtakt`;
+      document.title = `${info.type} ${info.time} nach ${info.destination ?? '?'} – SingoldTakt`;
     }
   }, [train]);
 

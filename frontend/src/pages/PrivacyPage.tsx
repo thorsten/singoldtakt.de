@@ -4,7 +4,7 @@ export function PrivacyPage() {
   return (
     <ProsePage title="Datenschutz">
       <p>
-        Singoldtakt kommt ohne Cookies, ohne Tracking, ohne Analyse-Werkzeuge und ohne Skripte oder Schriften von Drittanbietern
+        SingoldTakt kommt ohne Cookies, ohne Tracking, ohne Analyse-Werkzeuge und ohne Skripte oder Schriften von Drittanbietern
         aus. Deshalb gibt es auch keinen Cookie-Banner.
       </p>
       <h2>Verantwortlicher</h2>

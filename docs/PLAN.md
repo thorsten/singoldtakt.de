@@ -1,4 +1,4 @@
-# Singoldtakt – Projektplan
+# SingoldTakt – Projektplan
 
 Pendlerportal für den Bahnhof Schwabmünchen: Welche Züge sind verlässlich, welche nicht, und wann
 lohnt es sich, einen früheren zu nehmen? Schwesterprojekt von Singoldstrom.

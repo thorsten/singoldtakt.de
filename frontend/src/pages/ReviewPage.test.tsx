@@ -63,7 +63,7 @@ describe('ReviewPage with the real trips of January to November 2026', () => {
     mockApi();
     render(<App path="/rueckblick/2026" />);
 
-    expect(document.title).toBe('Rückblick 2026 – Singoldtakt');
+    expect(document.title).toBe('Rückblick 2026 – SingoldTakt');
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
     const footer = screen.getByRole('navigation', { name: 'Weitere Seiten' });
     expect(within(footer).getByRole('link', { name: 'Rückblick 2026' })).toHaveAttribute('href', '/rueckblick/2026');

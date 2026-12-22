@@ -9,7 +9,7 @@ test.describe('PWA', () => {
 
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
     const manifest = await (await request.get('/manifest.webmanifest')).json();
-    expect(manifest.short_name).toBe('Singoldtakt');
+    expect(manifest.short_name).toBe('SingoldTakt');
     expect(manifest.display).toBe('standalone');
     for (const icon of manifest.icons as Array<{ src: string }>) {
       expect((await request.get(icon.src)).ok()).toBe(true);

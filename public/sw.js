@@ -1,5 +1,5 @@
 /*
- * Service Worker von Singoldtakt: macht die Seite installierbar und offline lesbar.
+ * Service Worker von SingoldTakt: macht die Seite installierbar und offline lesbar.
  * Liegt bewusst außerhalb von Vite in public/, damit sein Scope die ganze Seite ist.
  *
  * - Seiten: erst Netz, offline die zuletzt geladene Fassung (sonst die Startseite; React routet per Pfad)

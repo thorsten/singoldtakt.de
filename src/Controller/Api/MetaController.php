@@ -27,7 +27,7 @@ final readonly class MetaController
     {
         $lastSuccess = $this->health->lastSuccess();
         $response = new JsonResponse([
-            'name' => 'Singoldtakt',
+            'name' => 'SingoldTakt',
             'build' => null === $this->buildId || '' === $this->buildId ? null : $this->buildId,
             'collector' => [
                 'lastSuccess' => $lastSuccess?->format(DateTimeInterface::ATOM),
