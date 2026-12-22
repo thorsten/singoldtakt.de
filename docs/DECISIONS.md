@@ -399,3 +399,16 @@ Die Kachel für die Startseite von Singoldstrom ist am 22.12.2026 auf Wunsch ges
 ## Keine weiteren Bahnhöfe (Phase 7)
 
 Weitere Bahnhöfe nach dem Muster „Singoldstrom für jeden Ort“ sind am 22.12.2026 auf Wunsch gestrichen worden.
+
+## PWA (Phase 7)
+
+- Auf Wunsch am 22.12.2026: installierbar und offline lesbar, ohne Push. Übernommen aus Singoldstrom: `public/sw.js`,
+  `public/manifest.webmanifest`, `frontend/src/lib/serviceWorker.ts` samt Test, die Vorbereitung in `public/.htaccess`.
+- Service Worker: Seiten und `/api/*` erst Netz, offline die zuletzt geladene Fassung; `/build/*` erst Cache. Anders als
+  in Singoldstrom liegt auch `/favicon.svg` im Cache, sonst meldet der Browser offline einen Fehler. `/api/internal/*`
+  läuft am Service Worker vorbei.
+- Ohne Netz zeigt die Seite unter dem Kopf „Keine Verbindung. Angezeigt wird der zuletzt geladene Stand.“
+  (`OfflineNote`), weil der Stand im Kopf erst ab mittlerer Breite sichtbar ist.
+- Icons aus `public/favicon.svg` mit `make icons` (`frontend/scripts/icons.mjs`): 192 und 512 mit Rundung, maskable 512
+  und Apple-Touch 180 randlos mit Sicherheitszone.
+- Datenschutzerklärung um den Cache des Service Workers ergänzt (Wortlaut wie Singoldstrom).

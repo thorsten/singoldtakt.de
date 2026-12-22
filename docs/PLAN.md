@@ -249,6 +249,7 @@ Cronjob darauf laufen. Die Tabelle `stops` hat dasselbe Format und wird später 
         Import, Auswertung vor dem Start des Sammlers; erster Lauf des Workflows noch offen
   - [x] API und Seite (`/api/connections`, `/anschluss`)
   - [x] Zweiter Umstieg in Buchloe, wählbar auf `/anschluss`, mit Archiv (`docs/DECISIONS.md`); erster Import offen
+- PWA: installierbar und offline lesbar (`docs/DECISIONS.md`)
 - Benachrichtigung für den eigenen Zug
 
 ---
