@@ -277,8 +277,9 @@ Wie in der `CLAUDE.md` von Singoldstrom, soweit übertragbar. Besonders:
 
 - ~~Feldnamen und Basisadresse der Timetables-Schnittstelle gegen die Dokumentation prüfen (3.1).~~ Ersetzt: OpenBoards
   gegen echte Antworten prüfen. Geklärt am 21.12.2026: Nummer `8005444` ohne Null, Zugarten `RE` und `BRB`.
-- ~~Lizenz und Quellenangabe für OpenBoards klären.~~ Geklärt am 22.12.2026: Open Data ohne eigene Lizenz, es gelten
-  die Nutzungsbedingungen der Web-Bahnhofstafel (`docs/DECISIONS.md`).
+- ~~Lizenz und Quellenangabe für OpenBoards klären.~~ Geklärt am 22.12.2026: keine eigene Lizenz, es gelten die
+  Nutzungsbedingungen der Web-Bahnhofstafel; „Open Data“ ist nicht bestätigt, Quellenangabe „Quelle: DB InfraGO AG,
+  OpenBoards“ (`docs/DECISIONS.md`).
 - Kürzestes Cron-Intervall im KAS klären; Singoldstrom nutzt zehn Minuten.
 - Stabilität der Zugnummern über das Jahr prüfen (5.3).
 - ~~Liefert `/fchg` einen Halt auch noch kurz nach der Abfahrt?~~ Geklärt laut Spezifikation: OpenBoards liefert bis

@@ -46,6 +46,6 @@ Referenz-Entwurf der Startseite: https://claude.ai/artifact/SUvhnojXS6z2hctaod2x
 - Interne Endpoints (`/api/internal/*`) nur mit Token; Tokenvergleich mit `hash_equals`.
 - Zugangsdaten, API-Schlüssel und Tokens nur in `.env.local` und in den Secrets von GitHub. Nie auslesen, nie ausgeben,
   nie in Dateien schreiben, die ins Repository gehen.
-- Quellenangaben (DB OpenBoards: Open Data ohne eigene Lizenz, Nutzungsbedingungen der Web-Bahnhofstafel; Archiv
+- Quellenangaben (OpenBoards: „Quelle: DB InfraGO AG, OpenBoards“, nicht „Open Data“, das ist nicht bestätigt; Archiv
   `piebro/deutsche-bahn-data`, CC BY 4.0) immer im Footer.
 - Vor Unumkehrbarem fragen: Repository veröffentlichen, auf `main` pushen, deployen, Daten löschen.
