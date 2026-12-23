@@ -6,11 +6,13 @@ namespace App\Controller\Api;
 
 use App\Entity\Stop;
 use App\Entity\TrainStat;
+use App\Monitoring\CollectorHealth;
 use App\Repository\StopRepository;
 use App\Repository\TrainStatRepository;
 use App\Stats\Direction;
 use App\Stats\StatsView;
 use App\Stats\TrainMatcher;
+use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Symfony\Component\Clock\ClockInterface;
@@ -30,6 +32,7 @@ final readonly class BoardController
         private TrainMatcher $matcher,
         private TrainStatRepository $stats,
         private ClockInterface $clock,
+        private CollectorHealth $health,
         #[Autowire('%app.station.eva%')]
         private string $eva,
         #[Autowire('%app.timezone%')]
@@ -55,9 +58,28 @@ final readonly class BoardController
 
         return new JsonResponse([
             'generatedAt' => $now->format(DateTimeInterface::ATOM),
+            'collectedAt' => $this->collectedAt($departures)?->format(DateTimeInterface::ATOM),
             'minTrips' => $this->minTrips,
             'departures' => array_map(fn(Stop $stop): array => $this->departure($stop, $overall), $departures),
         ]);
+    }
+
+    /**
+     * When the collector fetched the data in this answer (docs/DECISIONS.md, "Alter der Abfahrten"): the oldest
+     * departure board that still contributes a departure, because the answer is only as fresh as its oldest part.
+     * Rows from before dep_seen_at existed count with their last update. Without departures it is the last
+     * successful departure board, and null if there was none.
+     *
+     * @param list<Stop> $departures
+     */
+    private function collectedAt(array $departures): ?DateTimeImmutable
+    {
+        $seen = array_map(
+            static fn(Stop $stop): DateTimeImmutable => $stop->depSeenAt ?? $stop->updatedAt,
+            $departures,
+        );
+
+        return [] === $seen ? $this->health->lastSuccess() : min($seen);
     }
 
     /**

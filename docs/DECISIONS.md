@@ -457,3 +457,26 @@ bewusst so entschieden.
   Anteil an allen Fahrten. Rot ab 16 Minuten und bei Ausfällen.
 - Unterzeile „Wer in 9 von 10 Fällen pünktlich sein will, plant X Minuten Puffer ein“; unter sechs Minuten „Puffer braucht
   es kaum“.
+
+## Alter der Abfahrten: `collectedAt` in `/api/board`
+
+- Auf Wunsch am 23.12.2026, für SingoldStau: `generatedAt` ist der Zeitpunkt der Antwort. Steht der Sammler, während die
+  API weiter antwortet, sehen Abfahrten damit frisch aus. Das neue Feld `collectedAt` sagt, wann der Sammler die
+  ausgelieferten Abfahrten geholt hat. ISO 8601 in UTC wie `generatedAt`, `null`, wenn es noch keinen erfolgreichen Lauf
+  gibt. Rein additiv, `generatedAt` bleibt.
+- **Erfolgreich** heißt wie bei Warnmail, Watchdog und `/status`: Antwort mit HTTP 200, auch ohne Einträge. Andere
+  Antworten ändern an `stops` nichts.
+- **Pro Abfahrt gespeichert:** neue Spalte `stops.dep_seen_at`, gesetzt, wenn eine Abfahrtstafel (200) den Zug enthält.
+  `updated_at` reicht nicht, weil im selben Lauf auch die Ankunftstafel den Zug anfasst; fällt nur die Abfahrtstafel
+  aus, wäre `updated_at` frisch und die Abfahrtszeiten alt.
+- **Ältester Lauf, der noch beiträgt:** `collectedAt` ist der kleinste `dep_seen_at` unter den ausgelieferten Abfahrten.
+  Die Antwort ist nur so frisch wie ihr ältester Teil; nähme man den neuesten Lauf, verschwiege das Feld eine Abfahrt,
+  die seitdem nicht mehr aktualisiert wurde.
+- Bekannte Folge: Liefert die Bahn einen Zug im Fenster nicht mehr (z. B. gestrichen statt als Ausfall gemeldet), bleibt
+  seine Zeile stehen, und `collectedAt` ist bis zu dessen Abfahrt alt, obwohl der Sammler läuft. Das ist gewollt: Diese
+  Abfahrt ist tatsächlich alt.
+- Ohne Abfahrten in der Antwort gilt der letzte erfolgreiche Abruf der Abfahrtstafel aus `fetch_log`
+  (`CollectorHealth::lastSuccess()`).
+- Übergang: Zeilen von vor der Spalte haben `dep_seen_at = NULL`. Die Migration füllt nichts nach, weil der Zeitpunkt
+  nicht bekannt ist; für die Antwort zählt bei ihnen `updated_at`. Nach dem ersten Lauf nach dem Deployment tragen alle
+  Abfahrten im Fenster den Wert.

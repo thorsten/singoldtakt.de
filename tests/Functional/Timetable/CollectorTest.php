@@ -294,6 +294,82 @@ final class CollectorTest extends WebTestCase
         static::assertSame(30, $after['collector']['staleAfterMinutes']);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    private function board(): array
+    {
+        $this->client->request('GET', '/api/board');
+        static::assertResponseIsSuccessful();
+
+        /** @var array<string, mixed> */
+        return json_decode((string) $this->client->getResponse()->getContent(), true);
+    }
+
+    public function testBoardWithoutAnyRunHasNoCollectedAt(): void
+    {
+        $data = $this->board();
+
+        static::assertArrayHasKey('collectedAt', $data);
+        static::assertNull($data['collectedAt']);
+        static::assertSame([], $data['departures']);
+        static::assertSame('2026-12-21T06:05:00+00:00', $data['generatedAt']);
+    }
+
+    public function testBoardNamesTheRunItsDeparturesComeFrom(): void
+    {
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+        // Only a departure board carries the departure side; a train that ends here has none
+        static::assertSame('2026-12-21 06:05', $this->stop('syn-journey-2')->depSeenAt?->format('Y-m-d H:i'));
+        static::assertNull($this->stop('syn-journey-3')->depSeenAt);
+
+        // The departure board fails, the arrival board still answers: the departures stay those of 06:05
+        self::mockTime(new \DateTimeImmutable('2026-12-21 06:20:00', new \DateTimeZone('UTC')));
+        $this->answers['/departures'] = ['status' => 503, 'body' => ''];
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+
+        $data = $this->board();
+
+        static::assertSame(['07:37', '07:50'], array_column($data['departures'], 'time'));
+        static::assertSame('2026-12-21T06:20:00+00:00', $data['generatedAt']);
+        static::assertSame('2026-12-21T06:05:00+00:00', $data['collectedAt']);
+        static::assertMatchesRegularExpression('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00$/', $data['collectedAt']);
+    }
+
+    public function testBoardTakesTheOldestRunThatStillContributes(): void
+    {
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+
+        // At 06:15 the answer no longer carries syn-journey-2, its row stays from 06:05
+        self::mockTime(new \DateTimeImmutable('2026-12-21 06:15:00', new \DateTimeZone('UTC')));
+        /** @var array{departures: list<array{journeyId?: string}>} $answer */
+        $answer = json_decode($this->answers['/departures']['body'], true);
+        $answer['departures'] = array_values(array_filter(
+            $answer['departures'],
+            static fn(array $departure): bool => 'syn-journey-2' !== ($departure['journeyId'] ?? null),
+        ));
+        $this->answers['/departures'] = ['status' => 200, 'body' => (string) json_encode($answer)];
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+        static::assertSame('2026-12-21 06:15', $this->stop('syn-journey-4')->depSeenAt?->format('Y-m-d H:i'));
+
+        static::assertSame('2026-12-21T06:05:00+00:00', $this->board()['collectedAt']);
+    }
+
+    public function testBoardWithoutDeparturesNamesTheLastSuccessfulRun(): void
+    {
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+        self::mockTime(new \DateTimeImmutable('2026-12-21 06:10:00', new \DateTimeZone('UTC')));
+        $this->answers['/departures'] = ['status' => 503, 'body' => ''];
+        $this->client->request('GET', '/api/internal/cron/timetable?token=test-cron-token');
+
+        // Long after the last train of the fixture
+        self::mockTime(new \DateTimeImmutable('2026-12-21 12:00:00', new \DateTimeZone('UTC')));
+        $data = $this->board();
+
+        static::assertSame([], $data['departures']);
+        static::assertSame('2026-12-21T06:05:00+00:00', $data['collectedAt']);
+    }
+
     public function testCommandCollectsAndReportsFailure(): void
     {
         $kernel = $this->client->getKernel();

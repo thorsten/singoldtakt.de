@@ -267,6 +267,8 @@ final class StatsApiTest extends WebTestCase
         $data = $this->get('/api/board');
 
         static::assertSame(['20:50', '21:04'], array_column($data['departures'], 'time'));
+        // Rows from before dep_seen_at count with their last update
+        static::assertSame('2026-12-21T19:00:00+00:00', $data['collectedAt']);
         /** @var list<array<string, mixed>> $departures */
         $departures = $data['departures'];
         [$first, $second] = $departures;
