@@ -83,6 +83,13 @@ class Stop
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     public DateTimeImmutable $updatedAt;
 
+    /**
+     * When a departure board last carried this train, i.e. how old the departure values are. updated_at does not tell
+     * that, because the arrival board of the same run touches it too. Null for rows from before this column existed.
+     */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    public ?DateTimeImmutable $depSeenAt = null;
+
     public function __construct(
         #[ORM\Id]
         #[ORM\Column(type: Types::STRING, length: 128)]
@@ -105,6 +112,9 @@ class Stop
         $this->mergePlatforms($stop);
         $this->mergeArrival($stop);
         $this->mergeDeparture($stop);
+        if (null !== $stop->depPlanned) {
+            $this->depSeenAt = $now;
+        }
         $this->updatedAt = $now;
     }
 

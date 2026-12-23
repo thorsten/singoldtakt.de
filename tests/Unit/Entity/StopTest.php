@@ -53,6 +53,21 @@ final class StopTest extends TestCase
         static::assertSame('PREVIEW', $stop->depTimeType);
         static::assertSame($first, $stop->firstSeen);
         static::assertSame($later, $stop->updatedAt);
+        static::assertSame($first, $stop->depSeenAt);
+    }
+
+    public function testOnlyADepartureBoardRefreshesDepSeenAt(): void
+    {
+        $first = new DateTimeImmutable('2026-12-21 05:00:00');
+        $later = new DateTimeImmutable('2026-12-21 05:00:05');
+        $stop = new Stop('a', '8005444', $first);
+        static::assertNull($stop->depSeenAt);
+
+        $stop->merge(new ParsedStop('a', depPlanned: new DateTimeImmutable('2026-12-21 06:00:00')), $first);
+        $stop->merge(new ParsedStop('a', arrPlanned: new DateTimeImmutable('2026-12-21 05:58:00')), $later);
+
+        static::assertSame($first, $stop->depSeenAt);
+        static::assertSame($later, $stop->updatedAt);
     }
 
     public function testStatusOfACoveredSideIsTakenAsIs(): void

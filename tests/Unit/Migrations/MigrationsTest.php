@@ -26,6 +26,7 @@ final class MigrationsTest extends TestCase
         yield 'trips' => ['CREATE TABLE trips'];
         yield 'train stats' => ['CREATE TABLE train_stats'];
         yield 'average delay' => ['ALTER TABLE train_stats ADD delay_sum'];
+        yield 'departure seen at' => ['ALTER TABLE stops ADD dep_seen_at'];
     }
 
     #[DataProvider('statements')]
