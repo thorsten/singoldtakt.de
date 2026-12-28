@@ -480,3 +480,21 @@ bewusst so entschieden.
 - Übergang: Zeilen von vor der Spalte haben `dep_seen_at = NULL`. Die Migration füllt nichts nach, weil der Zeitpunkt
   nicht bekannt ist; für die Antwort zählt bei ihnen `updated_at`. Nach dem ersten Lauf nach dem Deployment tragen alle
   Abfahrten im Fenster den Wert.
+
+## Dependabot: 7 Tage Wartezeit, Patch und Minor mergen von selbst
+
+- Auf Wunsch am 28.12.2026. `cooldown: default-days: 7` in allen fünf Blöcken von `.github/dependabot.yml`: Eine neue
+  Version wird erst sieben Tage nach ihrer Veröffentlichung vorgeschlagen. Schutz vor kompromittierten Releases, die
+  meist in den ersten Tagen auffallen und zurückgezogen werden.
+- `default-days` statt der `semver-*-days`, weil Docker, Docker Compose und GitHub Actions nur `default-days` kennen
+  und die Frist überall gleich sein soll.
+- **Sicherheits-Updates** nimmt Dependabot von der Wartezeit aus, das lässt sich nicht einstellen. Sie mergen bei Patch
+  und Minor ebenfalls von selbst.
+- Der Job `automerge` in `ci.yml` hängt per `needs` an Commitlint, Backend und Frontend und läuft nur für PRs von
+  `dependabot[bot]`. Er merged damit erst nach grüner CI, auch ohne Branch-Schutz auf `main`. `gh pr merge --auto`
+  wartet zusätzlich, falls ein Branch-Schutz weitere Bedingungen stellt; dafür muss im Repository „Allow auto-merge“
+  eingeschaltet sein.
+- Gemerged wird nur, wenn `dependabot/fetch-metadata` den Sprung als Patch oder Minor erkennt. Bei Gruppen zählt der
+  größte Sprung. Major-Updates und Tags ohne erkennbare Version bleiben offen.
+- **Kein automatisches Deployment:** Ein Merge mit dem `GITHUB_TOKEN` löst keinen weiteren Workflow aus, also weder CI
+  auf `main` noch Deploy. Die Updates gehen mit dem nächsten Push von Hand oder per `workflow_dispatch` live.

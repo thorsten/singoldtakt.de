@@ -98,3 +98,29 @@ jobs:
         run: npm run e2e
       - name: Lighthouse budget
         run: npm run lighthouse
+
+  # Dependabot-PRs mit Patch- oder Minor-Updates nach grüner CI von selbst mergen. Major-Updates und
+  # alles, dessen Versionssprung sich nicht bestimmen lässt, bleiben für die Durchsicht von Hand offen.
+  # Die Wartezeit von 7 Tagen nach einem Release steht in .github/dependabot.yml (cooldown).
+  automerge:
+    name: Dependabot auto-merge
+    needs: [commitlint, backend, frontend]
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.repository == 'thorsten/singoldtakt.de'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge patch and minor updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+          || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
