@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import type { ConnectionHub, ConnectionRow, ConnectionTrain, ConnectionsResponse } from '../api/types';
 import { useApi } from '../api/useApi';
 import { Bar } from '../components/home/Bars';
 import { Pending } from '../components/home/Section';
-import { decimal, percent, shortStation } from '../lib/format';
+import { decimal, shortStation } from '../lib/format';
+import { useQueryParam } from '../lib/useQueryParam';
 import { ProsePage } from './ProsePage';
 
 type Way = 'hin' | 'rueck';
@@ -31,29 +31,30 @@ export function share(row: ConnectionRow): string {
 /** Umstieg in Augsburg Hbf oder Buchloe nach und aus München (docs/PLAN.md Phase 7) */
 export function ConnectionPage() {
   const data = useApi<ConnectionsResponse>('/api/connections');
-  const [way, setWay] = useState<Way>('hin');
-  const [hubKey, setHubKey] = useState<string | null>(null);
 
   return (
     <ProsePage title="Umstieg nach München">
       {data.status !== 'ok' ? (
         <Pending failed={data.status === 'error'} height={420} />
       ) : (
-        <Hubs data={data.data} way={way} setWay={setWay} hubKey={hubKey} setHubKey={setHubKey} />
+        <Hubs data={data.data} />
       )}
     </ProsePage>
   );
 }
 
-interface HubsProps {
-  data: ConnectionsResponse;
-  way: Way;
-  setWay: (way: Way) => void;
-  hubKey: string | null;
-  setHubKey: (key: string) => void;
-}
-
-function Hubs({ data, way, setWay, hubKey, setHubKey }: HubsProps) {
+/** Umstiegsbahnhof und Richtung stehen in der URL (?umstieg=…&richtung=rueck) */
+function Hubs({ data }: { data: ConnectionsResponse }) {
+  const [way, setWay] = useQueryParam<Way>(
+    'richtung',
+    WAYS.map((item) => item.value),
+    'hin',
+  );
+  const [hubKey, setHubKey] = useQueryParam(
+    'umstieg',
+    data.hubs.map((item) => item.key),
+    data.hubs[0]?.key ?? '',
+  );
   const hub = data.hubs.find((item) => item.key === hubKey) ?? data.hubs[0];
   if (hub === undefined) {
     return <p>Noch keine ausgewerteten Umstiege.</p>;
@@ -169,7 +170,6 @@ function Table({ rows, way, hub }: { rows: ConnectionRow[]; way: Way; hub: Conne
                     </div>
                     <span className={red ? 'font-bold text-problem' : ''}>{share(row)}</span>
                   </div>
-                  {row.reachedRate !== null && <span className="text-xs text-muted">{percent(row.reachedRate)}</span>}
                 </td>
                 <td className="py-3 text-right">{row.avgWait === null ? '–' : `${decimal(row.avgWait)} min`}</td>
               </tr>

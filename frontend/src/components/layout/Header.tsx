@@ -7,26 +7,26 @@ const NAV = [
   { href: '/#heute', label: 'Heute' },
   { href: '/#rangliste', label: 'Rangliste' },
   { href: '/#vergleich', label: 'BRB gegen RE' },
-  { href: '/anschluss', label: 'Anschluss' },
-  { href: '/methodik', label: 'Methode' },
+  { href: '/anschluss', label: 'Umstieg' },
+  { href: '/methodik', label: 'Methodik' },
 ];
 
 /**
- * Stand des Sammlers: letzter erfolgreicher Abruf, rot wenn veraltet. Erst ab sm sichtbar; der Platz ist schon vor
- * der Antwort reserviert, damit die Kopfzeile nicht springt.
+ * Stand des Sammlers: letzter erfolgreicher Abruf, mit rotem Punkt wenn veraltet. Der Platz ist schon vor der Antwort
+ * reserviert, damit die Kopfzeile nicht springt.
  */
 export function CollectorStatus() {
   const meta = useApi<MetaResponse>('/api/meta');
   const lastSuccess = meta.status === 'ok' ? meta.data.collector.lastSuccess : null;
   const stale = meta.status === 'ok' && meta.data.collector.stale;
   return (
-    <p className="hidden items-center gap-2 font-figures tabular-nums text-xs text-hero-muted sm:flex">
-      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${stale ? 'bg-problem' : 'bg-[#4ade80]'} ${lastSuccess === null ? 'invisible' : ''}`} />
+    <p className="flex items-center gap-2 font-figures tabular-nums text-xs text-hero-muted">
+      {stale && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-problem" />}
       {lastSuccess === null ? (
-        <span className="invisible">Schwabmünchen · Stand 00:00</span>
+        <span className="invisible">Stand 00:00</span>
       ) : (
         <span>
-          Schwabmünchen · {stale ? 'veraltet, Stand' : 'Stand'} {clock(lastSuccess)}
+          {stale ? 'Veraltet, Stand' : 'Stand'} {clock(lastSuccess)}
         </span>
       )}
     </p>

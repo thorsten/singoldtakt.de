@@ -8,6 +8,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
   window.localStorage.clear();
+  window.history.replaceState(null, '', '/');
   document.documentElement.removeAttribute('data-theme');
 });
 

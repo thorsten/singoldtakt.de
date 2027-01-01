@@ -1,13 +1,15 @@
-import { useState } from 'react';
 import type { Direction, RankingResponse } from '../../api/types';
 import { type ApiState, useApi } from '../../api/useApi';
 import { RED } from '../../home/thresholds';
 import { numberWord, percent } from '../../lib/format';
+import { useQueryParam } from '../../lib/useQueryParam';
 import { Bar } from './Bars';
-import { Pending, Section } from './Section';
+import { Pending, ROW_LINK, Section } from './Section';
 
-const FILTERS: Array<{ value: Direction | ''; label: string }> = [
-  { value: '', label: 'Alle' },
+type Filter = Direction | 'alle';
+
+const FILTERS: Array<{ value: Filter; label: string }> = [
+  { value: 'alle', label: 'Alle' },
   { value: 'augsburg', label: 'Nach Augsburg' },
   { value: 'sued', label: 'Ins Allgäu' },
 ];
@@ -27,13 +29,17 @@ export function northShare(ranking: RankingResponse): string | null {
   return `${subject} ${count === 1 ? 'fährt' : 'fahren'} nach Augsburg.`;
 }
 
-/** Die ungefilterte Liste lädt die Startseite schon (all), die Richtungen erst auf Klick */
+/** Die ungefilterte Liste lädt die Startseite schon (all), die Richtungen erst auf Klick; der Filter steht in der URL */
 export function RankingSection({ all, months }: { all: ApiState<RankingResponse>; months: number | null }) {
-  const [direction, setDirection] = useState<Direction | ''>('');
-  const filtered = useApi<RankingResponse>(direction === '' ? null : `/api/ranking?limit=${RANKING_LIMIT}&direction=${direction}`);
-  const ranking = direction === '' ? all : filtered;
+  const [direction, setDirection] = useQueryParam<Filter>(
+    'richtung',
+    FILTERS.map((filter) => filter.value),
+    'alle',
+  );
+  const filtered = useApi<RankingResponse>(direction === 'alle' ? null : `/api/ranking?limit=${RANKING_LIMIT}&direction=${direction}`);
+  const ranking = direction === 'alle' ? all : filtered;
   const span = months === null ? '' : ` in ${months} Monaten`;
-  const share = ranking.status === 'ok' && direction === '' ? northShare(ranking.data) : null;
+  const share = ranking.status === 'ok' && direction === 'alle' ? northShare(ranking.data) : null;
 
   return (
     <Section
@@ -65,10 +71,10 @@ export function RankingSection({ all, months }: { all: ApiState<RankingResponse>
           {ranking.data.trains.map((row, index) => {
             const red = (row.problemRate ?? 0) >= RED.train;
             return (
-              <li key={row.train.id} className="flex items-center gap-4 border-b border-line py-4">
+              <li key={row.train.id} className="relative flex items-center gap-4 border-b border-line py-4">
                 <span className={`w-8 font-display text-4xl font-bold ${index === 0 ? 'text-problem' : ''}`}>{index + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <a href={`/zug/${row.train.id}`} className="flex flex-wrap items-baseline gap-x-2 hover:underline">
+                  <a href={`/zug/${row.train.id}`} className={`flex flex-wrap items-baseline gap-x-2 after:absolute after:inset-0 ${ROW_LINK}`}>
                     <span className="font-figures tabular-nums text-lg font-semibold">{row.train.time}</span>
                     <span className="text-sm">{row.train.destination}</span>
                   </a>

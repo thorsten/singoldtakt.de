@@ -76,6 +76,13 @@ Spitznamen nach der Abfahrt: zur vollen Stunde „der Siebener“, bis zehn nach
   für Screenreader.
 - Fokus sichtbar über `:focus-visible`, „Zum Inhalt springen“ als erster Link.
 - Auf schmalen Bildschirmen steht die Zugart in der Tafel beim Ziel, statt des Balkens nur die Zahl.
+- Umschalter stehen in der URL (`?tageszeit=abends`, `?richtung=sued`, auf `/anschluss` `?umstieg=…&richtung=rueck`),
+  damit eine Ansicht teilbar ist und ein Neuladen übersteht (`frontend/src/lib/useQueryParam.ts`). Der Standardwert
+  steht nicht in der URL.
+- Die Stunden einer Tageszeit stehen als Tooltip am Knopf, nicht als Zeile über der Zahl.
+- Keine Versalien, keine Zeilen über Überschriften, keine Trennpunkte zwischen Wörtern. Ein Punkt oder Rahmen nur für
+  die Ausnahme (Sammler veraltet), nicht für den Normalfall.
+- Links in Tafel und Rangliste sind unterstrichen; in der Rangliste ist die ganze Zeile klickbar.
 
 ## Ladeverhalten
 

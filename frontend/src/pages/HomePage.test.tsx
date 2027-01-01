@@ -26,7 +26,6 @@ describe('HomePage with the real API answers', () => {
     expect(within(board).getAllByRole('row')).toHaveLength(5);
     expect(within(board).getByText('19:26')).toBeInTheDocument();
     expect(within(board).getByText('+7 min')).toBeInTheDocument();
-    expect(screen.getByText('Live · Stand 19:13')).toBeInTheDocument();
 
     expect(await screen.findByText(/Fünf der ersten sechs fahren nach Augsburg\./)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Der RE bringt die Verspätung aus dem Allgäu mit.' })).toBeInTheDocument();
@@ -75,7 +74,7 @@ describe('board status', () => {
 
   it('reads the display', () => {
     expect(status({ ...base, canceled: true })).toEqual({ text: 'fällt aus', red: true });
-    expect(status({ ...base, delayMin: 7, platformChanged: '3' })).toEqual({ text: '+7 min · Gleis 3', red: true });
+    expect(status({ ...base, delayMin: 7, platformChanged: '3' })).toEqual({ text: '+7 min, Gleis 3', red: true });
     expect(status({ ...base, delayMin: 0, timeType: 'PREVIEW', platformChanged: null })).toEqual({ text: 'pünktlich', red: false });
     expect(status({ ...base, delayMin: null, timeType: 'SCHEDULE', platformChanged: null })).toEqual({ text: 'nach Plan', red: false });
     expect(status({ ...base, delayMin: 3, platformChanged: null })).toEqual({ text: '+3 min', red: false });

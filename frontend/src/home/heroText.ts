@@ -3,7 +3,6 @@ import { decimal, nickname, numberWord, percent, shortStation, tenths, weekdayAd
 import { HEADLINE } from './thresholds';
 
 export interface HeroText {
-  kicker: string;
   /** Große Zahl, schon formatiert, oder null ohne Daten */
   figure: string | null;
   headline: string;
@@ -17,11 +16,11 @@ export const PERIOD_LABELS: Record<PeriodName, string> = {
   night: 'Nachts',
 };
 
-const KICKERS: Record<PeriodName, string> = {
-  morning: 'Guten Morgen · 5 bis 10 Uhr',
-  midday: 'Mahlzeit · 10 bis 16 Uhr',
-  evening: 'Feierabend · 16 bis 22 Uhr',
-  night: 'Gute Nacht · ab 22 Uhr',
+export const PERIOD_HOURS: Record<PeriodName, string> = {
+  morning: '5 bis 10 Uhr',
+  midday: '10 bis 16 Uhr',
+  evening: '16 bis 22 Uhr',
+  night: 'ab 22 Uhr',
 };
 
 const EMPTY = 'Für diese Tageszeit gibt es noch zu wenig Fahrten für eine Aussage.';
@@ -34,21 +33,18 @@ const EMPTY = 'Für diese Tageszeit gibt es noch zu wenig Fahrten für eine Auss
  * @param stationRate Problemquote des ganzen Bahnhofs (für die Mittagsfassung)
  */
 export function heroText(hero: HeroResponse, period: PeriodName, months: number | null, stationRate: number | null): HeroText {
-  const kicker = KICKERS[period];
   const span = months === null ? 'bisher' : `in ${months} Monaten`;
   switch (period) {
     case 'morning':
-      return { kicker, ...morning(hero.periods.morning.train, hero.periods.morning.worstWeekday, span) };
+      return morning(hero.periods.morning.train, hero.periods.morning.worstWeekday, span);
     case 'midday':
-      return { kicker, ...midday(hero.periods.midday.bestHour, stationRate) };
+      return midday(hero.periods.midday.bestHour, stationRate);
     case 'evening':
-      return { kicker, ...evening(hero.periods.evening.train, hero.periods.evening.alternative) };
+      return evening(hero.periods.evening.train, hero.periods.evening.alternative);
     case 'night':
-      return { kicker, ...night(hero.periods.night.trains) };
+      return night(hero.periods.night.trains);
   }
 }
-
-type Body = Omit<HeroText, 'kicker'>;
 
 function rateOf(counts: Counts): number {
   return counts.problemRate ?? 0;
@@ -58,7 +54,7 @@ function trainName(train: RankedTrain): string {
   return `${train.train.type} um ${train.train.time}`;
 }
 
-function morning(train: RankedTrain | null, weekday: (Counts & { weekday: number }) | null, span: string): Body {
+function morning(train: RankedTrain | null, weekday: (Counts & { weekday: number }) | null, span: string): HeroText {
   if (train === null) {
     return { figure: null, headline: 'Morgens noch ohne Rangliste.', text: EMPTY };
   }
@@ -85,7 +81,7 @@ function morning(train: RankedTrain | null, weekday: (Counts & { weekday: number
   return { figure: percent(rate), headline, text };
 }
 
-function midday(best: (Counts & { hour: number }) | null, stationRate: number | null): Body {
+function midday(best: (Counts & { hour: number }) | null, stationRate: number | null): HeroText {
   if (best === null) {
     return { figure: null, headline: 'Mittags noch ohne Zahlen.', text: EMPTY };
   }
@@ -101,7 +97,7 @@ function midday(best: (Counts & { hour: number }) | null, stationRate: number | 
   return { figure: percent(rate), headline, text };
 }
 
-function evening(train: RankedTrain | null, alternative: RankedTrain | null): Body {
+function evening(train: RankedTrain | null, alternative: RankedTrain | null): HeroText {
   if (train === null) {
     return { figure: null, headline: 'Abends noch ohne Rangliste.', text: EMPTY };
   }
@@ -124,7 +120,7 @@ function evening(train: RankedTrain | null, alternative: RankedTrain | null): Bo
   return { figure: percent(rate), headline, text };
 }
 
-function night(trains: RankedTrain[]): Body {
+function night(trains: RankedTrain[]): HeroText {
   const [first, second] = trains;
   if (first === undefined) {
     return { figure: null, headline: 'Nachts noch ohne Rangliste.', text: EMPTY };

@@ -8,19 +8,19 @@ describe('CollectorStatus', () => {
   it('shows the last successful fetch', async () => {
     mockApi();
     render(<CollectorStatus />);
-    expect(await screen.findByText('Schwabmünchen · Stand 19:13')).toBeInTheDocument();
+    expect(await screen.findByText('Stand 19:13')).toBeInTheDocument();
   });
 
   it('says when the collector is stale', async () => {
     const meta = fixture<MetaResponse>('/api/meta');
     mockApi({ '/api/meta': { ...meta, collector: { ...meta.collector, stale: true } } });
     render(<CollectorStatus />);
-    expect(await screen.findByText('Schwabmünchen · veraltet, Stand 19:13')).toBeInTheDocument();
+    expect(await screen.findByText('Veraltet, Stand 19:13')).toBeInTheDocument();
   });
 
   it('keeps its place while loading', () => {
     mockApi();
     render(<CollectorStatus />);
-    expect(screen.getByText('Schwabmünchen · Stand 00:00')).toHaveClass('invisible');
+    expect(screen.getByText('Stand 00:00')).toHaveClass('invisible');
   });
 });

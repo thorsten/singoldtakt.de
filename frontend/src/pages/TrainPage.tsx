@@ -61,10 +61,7 @@ export function TrainPage({ id }: { id: number }) {
     <>
       <div className="bg-hero pb-14 pt-6 text-white">
         <div className="container-page">
-          <p className="font-figures tabular-nums text-xs uppercase tracking-widest text-sun">
-            Ab Schwabmünchen · {info.direction === 'augsburg' ? 'nach Augsburg' : 'Richtung Süden'}
-          </p>
-          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
+          <h1 className="text-4xl font-bold sm:text-5xl">
             {info.type} {info.time} nach {shortStation(info.destination)}
           </h1>
           <div className="mt-8 grid items-end gap-8 lg:grid-cols-2">
@@ -148,10 +145,10 @@ export function TrainPage({ id }: { id: number }) {
           </div>
         </Section>
 
-        <Section title="Die letzten Fahrten" lead="Planmäßige Abfahrt und was daraus wurde. Ab sechs Minuten zählt eine Fahrt als zu spät.">
+        <Section title="Die letzten Fahrten" lead="Ab sechs Minuten zählt eine Fahrt als zu spät.">
           <table className="w-full border-t-2 border-hero text-left dark:border-line">
             <thead>
-              <tr className="font-figures tabular-nums text-[11px] uppercase tracking-widest text-muted">
+              <tr className="text-sm text-muted">
                 <th scope="col" className="py-3 font-semibold">Tag</th>
                 <th scope="col" className="py-3 font-semibold">Ab</th>
                 <th scope="col" className="py-3 font-semibold">Ergebnis</th>

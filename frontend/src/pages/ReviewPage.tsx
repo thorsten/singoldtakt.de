@@ -59,8 +59,7 @@ function Review({ review }: { review: ReviewReady }) {
     <>
       <div className="bg-hero pb-14 pt-6 text-white">
         <div className="container-page">
-          <p className="font-figures tabular-nums text-xs uppercase tracking-widest text-sun">Rückblick {year} · Ab Schwabmünchen</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold sm:text-5xl">{reviewHeadline(total)}</h1>
+          <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">{reviewHeadline(total)}</h1>
           <div className="mt-8 grid items-end gap-8 lg:grid-cols-2">
             <p>
               <span className="block font-display text-[96px] font-bold leading-none text-sun sm:text-[140px]">
@@ -144,7 +143,7 @@ function Review({ review }: { review: ReviewReady }) {
 function TrainCard({ label, train, dark }: { label: string; train: RankedTrain | null; dark: boolean }) {
   return (
     <div className={dark ? 'bg-hero p-8 text-white' : 'border-2 border-hero p-8 dark:border-line'}>
-      <h3 className={`font-figures tabular-nums text-xs uppercase tracking-widest ${dark ? 'text-sun' : 'text-muted'}`}>{label}</h3>
+      <h3 className={`font-sans text-sm font-semibold ${dark ? 'text-sun' : 'text-muted'}`}>{label}</h3>
       {train === null ? (
         <p className="mt-4">Kein Zug hat genug Fahrten.</p>
       ) : (

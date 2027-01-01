@@ -53,7 +53,7 @@ export function CompareSection({ compare, months }: { compare: CompareResponse; 
 function Card({ dark, title, brb, re, note }: { dark: boolean; title: string; brb: number | null; re: number | null; note: string | null }) {
   return (
     <div className={dark ? 'bg-hero p-8 text-white' : 'border-2 border-hero p-8 dark:border-line'}>
-      <h3 className={`font-figures tabular-nums text-xs uppercase tracking-widest ${dark ? 'text-sun' : 'text-muted'}`}>{title}</h3>
+      <h3 className={`font-sans text-sm font-semibold ${dark ? 'text-sun' : 'text-muted'}`}>{title}</h3>
       <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
         <div className="flex flex-col-reverse">
           <dt className="text-sm">BRB</dt>

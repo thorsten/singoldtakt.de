@@ -20,6 +20,11 @@ test.describe('Startseite', () => {
 
     await page.getByRole('button', { name: 'Ins Allgäu' }).click();
     await expect(page.getByRole('list', { name: 'Rangliste' }).getByRole('listitem').first()).toContainText('23:53');
+    await expect(page).toHaveURL(/\?tageszeit=morgens&richtung=sued$/);
+
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Morgens' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Ins Allgäu' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('passt ohne waagerechtes Scrollen in die Breite', async ({ page }) => {
@@ -51,7 +56,7 @@ test.describe('Startseite', () => {
 
   test('erklärt die Methodik', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('banner').getByRole('link', { name: 'Methode' }).click();
+    await page.getByRole('banner').getByRole('link', { name: 'Methodik' }).click();
 
     await expect(page).toHaveURL(/\/methodik$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Methodik');
@@ -60,12 +65,13 @@ test.describe('Startseite', () => {
 
   test('zeigt den Umstieg nach München', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('banner').getByRole('link', { name: 'Anschluss' }).click();
+    await page.getByRole('banner').getByRole('link', { name: 'Umstieg' }).click();
 
     await expect(page).toHaveURL(/\/anschluss$/);
     await expect(page.getByRole('table')).toContainText('RE9 22:37');
     await page.getByRole('button', { name: 'Aus München' }).click();
     await expect(page.getByRole('columnheader', { name: 'Aus München' })).toBeVisible();
+    await expect(page).toHaveURL(/\/anschluss\?richtung=rueck$/);
   });
 
   test('führt über den Footer zum Rückblick', async ({ page }) => {

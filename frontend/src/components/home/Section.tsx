@@ -31,6 +31,9 @@ export function Section({
   );
 }
 
+/** Link einer Zeile auf die Zugseite: schon ohne Hover als Link erkennbar */
+export const ROW_LINK = 'underline decoration-muted/50 underline-offset-4 hover:decoration-current';
+
 /** Platzhalter beim Laden oder Hinweis bei Fehlern, mit fester Höhe gegen Layoutsprünge */
 export function Pending({ failed, height }: { failed: boolean; height: number }) {
   return (

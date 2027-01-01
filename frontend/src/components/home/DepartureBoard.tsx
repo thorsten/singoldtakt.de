@@ -1,9 +1,9 @@
 import type { BoardResponse, Departure, PeriodName } from '../../api/types';
 import { useApi } from '../../api/useApi';
 import { RED } from '../../home/thresholds';
-import { clock, percent } from '../../lib/format';
+import { percent } from '../../lib/format';
 import { Bar } from './Bars';
-import { Pending, Section } from './Section';
+import { Pending, ROW_LINK, Section } from './Section';
 
 const TITLES: Record<PeriodName, string> = {
   morning: 'Heute Morgen ab Gleis',
@@ -27,25 +27,14 @@ export function status(departure: Departure): { text: string; red: boolean } {
   if (departure.platformChanged !== null) {
     parts.push(`Gleis ${departure.platformChanged}`);
   }
-  return { text: parts.join(' · '), red: delay !== null && delay >= 6 };
+  return { text: parts.join(', '), red: delay !== null && delay >= 6 };
 }
 
 export function DepartureBoard({ period }: { period: PeriodName }) {
   const board = useApi<BoardResponse>('/api/board');
 
   return (
-    <Section
-      id="heute"
-      title={TITLES[period]}
-      lead="Was die Anzeige sagt, und was der Zug übers Jahr wirklich gemacht hat."
-      aside={
-        board.status === 'ok' ? (
-          <span className="border-2 border-hero px-2 py-1 font-figures tabular-nums text-xs font-bold dark:border-line">
-            Live · Stand {clock(board.data.generatedAt)}
-          </span>
-        ) : undefined
-      }
-    >
+    <Section id="heute" title={TITLES[period]}>
       {board.status !== 'ok' ? (
         <Pending failed={board.status === 'error'} height={240} />
       ) : board.data.departures.length === 0 ? (
@@ -54,7 +43,7 @@ export function DepartureBoard({ period }: { period: PeriodName }) {
         <div>
           <table className="w-full border-t-2 border-hero text-left dark:border-line">
             <thead>
-              <tr className="font-figures tabular-nums text-[11px] uppercase tracking-widest text-muted">
+              <tr className="text-sm text-muted">
                 <th scope="col" className="py-3 font-semibold">Ab</th>
                 <th scope="col" className="hidden py-3 font-semibold sm:table-cell">Zug</th>
                 <th scope="col" className="py-3 font-semibold">Ziel</th>
@@ -90,7 +79,7 @@ function Row({ departure, minTrips }: { departure: Departure; minTrips: number }
         {departure.history === null ? (
           (departure.destination ?? '?')
         ) : (
-          <a href={`/zug/${departure.history.id}`} className="hover:underline">
+          <a href={`/zug/${departure.history.id}`} className={ROW_LINK}>
             {departure.destination ?? '?'}
           </a>
         )}

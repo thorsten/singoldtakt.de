@@ -13,7 +13,6 @@ function withRate(train: RankedTrain, problemRate: number, time?: string): Ranke
 describe('heroText with the real figures', () => {
   it('morning: the Siebener', () => {
     const text = heroText(hero, 'morning', 13, 15.4);
-    expect(text.kicker).toBe('Guten Morgen · 5 bis 10 Uhr');
     expect(text.figure).toBe('61 %');
     expect(text.headline).toBe('Der Siebener nach Augsburg kommt. Nur selten um sieben.');
     expect(text.text).toBe(
